@@ -1,0 +1,8 @@
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_eng_Latn_short.jsonl
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_eng_Latn_long.jsonl
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_hin_Deva_short.jsonl
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_hin_Deva_long.jsonl
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_hin_Latn_short.jsonl
+00:23:13 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_f16_hin_Latn_long.jsonl
+00:23:14 INFO 06_belebele: wrote results\tables\ttft.csv (192 rows)
+00:23:14 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

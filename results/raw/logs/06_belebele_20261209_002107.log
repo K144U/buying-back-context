@@ -1,0 +1,6 @@
+00:21:09 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 20480 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+00:21:10 INFO server: ready: qwen25_3b (q8_0, ctx 20480) log=qwen25_3b_q8_0_c20480_belebele_np4check_20261209_002107.log
+00:21:10 INFO 06_belebele: qwen25_3b q8_0 hin_Deva short_np4check: 900 questions
+00:22:52 INFO 06_belebele: qwen25_3b_q8_0_hin_Deva_short_np4check.jsonl: accuracy 0.550, invalid 0.000, 100 s (0.11 s/question)
+00:22:52 INFO 06_belebele: wrote results\tables\ttft.csv (192 rows)
+00:22:52 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

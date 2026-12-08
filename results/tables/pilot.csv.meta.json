@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-08T23:41:53+05:30",
+  "time": "2026-12-09T01:08:22+05:30",
   "script": "06_belebele.py",
   "argv": [
     "scripts\\06_belebele.py",
@@ -7,10 +7,9 @@
     "phi4_mini",
     "--kv",
     "f16",
-    "--pilot",
-    "100"
+    "--rerun"
   ],
-  "git_commit": "6ed66aca7474f6590a09abf364a848b3f0b4dcee-dirty",
+  "git_commit": "52b4ecd150ca183c1b2589b9c8e9e99f20ed9640",
   "machine": {
     "hostname": "TANK",
     "os": "Windows-11-10.0.26300-SP0",

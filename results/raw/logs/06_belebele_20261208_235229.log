@@ -1,0 +1,52 @@
+23:52:32 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 12288 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:52:34 INFO server: ready: llama32_3b (q4_0, ctx 12288) log=llama32_3b_q4_0_c12288_belebele_20261208_235229.log
+23:52:34 INFO 06_belebele: llama32_3b q4_0 eng_Latn short: 900 questions
+23:53:05 INFO 06_belebele: llama32_3b_q4_0_eng_Latn_short.jsonl: accuracy 0.854, invalid 0.000, 29 s (0.03 s/question)
+23:53:05 INFO 06_belebele: llama32_3b q4_0 eng_Latn long: 900 questions
+23:53:08 INFO 06_belebele:   group 0 done (74 questions, first prefill 4605 tokens in 909 ms)
+23:53:11 INFO 06_belebele:   group 1 done (75 questions, first prefill 4086 tokens in 796 ms)
+23:53:14 INFO 06_belebele:   group 2 done (80 questions, first prefill 4115 tokens in 811 ms)
+23:53:18 INFO 06_belebele:   group 3 done (76 questions, first prefill 4306 tokens in 852 ms)
+23:53:21 INFO 06_belebele:   group 4 done (74 questions, first prefill 4402 tokens in 872 ms)
+23:53:24 INFO 06_belebele:   group 5 done (75 questions, first prefill 4455 tokens in 882 ms)
+23:53:28 INFO 06_belebele:   group 6 done (75 questions, first prefill 4279 tokens in 846 ms)
+23:53:31 INFO 06_belebele:   group 7 done (76 questions, first prefill 4492 tokens in 893 ms)
+23:53:34 INFO 06_belebele:   group 8 done (77 questions, first prefill 4002 tokens in 782 ms)
+23:53:37 INFO 06_belebele:   group 9 done (69 questions, first prefill 4210 tokens in 833 ms)
+23:53:41 INFO 06_belebele:   group 10 done (76 questions, first prefill 4183 tokens in 827 ms)
+23:53:44 INFO 06_belebele:   group 11 done (73 questions, first prefill 4168 tokens in 825 ms)
+23:53:44 INFO 06_belebele: llama32_3b_q4_0_eng_Latn_long.jsonl: accuracy 0.734, invalid 0.000, 39 s (0.04 s/question)
+23:53:44 INFO 06_belebele: llama32_3b q4_0 hin_Deva short: 900 questions
+23:54:34 INFO 06_belebele: llama32_3b_q4_0_hin_Deva_short.jsonl: accuracy 0.629, invalid 0.000, 50 s (0.06 s/question)
+23:54:34 INFO 06_belebele: llama32_3b q4_0 hin_Deva long: 900 questions
+23:54:41 INFO 06_belebele:   group 0 done (74 questions, first prefill 11007 tokens in 2654 ms)
+23:54:48 INFO 06_belebele:   group 1 done (75 questions, first prefill 9981 tokens in 2344 ms)
+23:54:55 INFO 06_belebele:   group 2 done (80 questions, first prefill 9960 tokens in 2343 ms)
+23:55:02 INFO 06_belebele:   group 3 done (76 questions, first prefill 10633 tokens in 2546 ms)
+23:55:09 INFO 06_belebele:   group 4 done (74 questions, first prefill 10845 tokens in 2612 ms)
+23:55:16 INFO 06_belebele:   group 5 done (75 questions, first prefill 10909 tokens in 2625 ms)
+23:55:23 INFO 06_belebele:   group 6 done (75 questions, first prefill 10441 tokens in 2482 ms)
+23:55:30 INFO 06_belebele:   group 7 done (76 questions, first prefill 10680 tokens in 2548 ms)
+23:55:37 INFO 06_belebele:   group 8 done (77 questions, first prefill 9797 tokens in 2295 ms)
+23:55:44 INFO 06_belebele:   group 9 done (69 questions, first prefill 10040 tokens in 2356 ms)
+23:55:51 INFO 06_belebele:   group 10 done (76 questions, first prefill 10230 tokens in 2409 ms)
+23:55:58 INFO 06_belebele:   group 11 done (73 questions, first prefill 10224 tokens in 2409 ms)
+23:55:58 INFO 06_belebele: llama32_3b_q4_0_hin_Deva_long.jsonl: accuracy 0.429, invalid 0.000, 84 s (0.09 s/question)
+23:55:58 INFO 06_belebele: llama32_3b q4_0 hin_Latn short: 900 questions
+23:56:38 INFO 06_belebele: llama32_3b_q4_0_hin_Latn_short.jsonl: accuracy 0.526, invalid 0.000, 41 s (0.05 s/question)
+23:56:38 INFO 06_belebele: llama32_3b q4_0 hin_Latn long: 900 questions
+23:56:44 INFO 06_belebele:   group 0 done (74 questions, first prefill 8356 tokens in 1871 ms)
+23:56:49 INFO 06_belebele:   group 1 done (75 questions, first prefill 7655 tokens in 1676 ms)
+23:56:54 INFO 06_belebele:   group 2 done (80 questions, first prefill 7446 tokens in 1618 ms)
+23:57:00 INFO 06_belebele:   group 3 done (76 questions, first prefill 8043 tokens in 1780 ms)
+23:57:05 INFO 06_belebele:   group 4 done (74 questions, first prefill 8348 tokens in 1870 ms)
+23:57:11 INFO 06_belebele:   group 5 done (75 questions, first prefill 8372 tokens in 1877 ms)
+23:57:16 INFO 06_belebele:   group 6 done (75 questions, first prefill 7868 tokens in 1733 ms)
+23:57:21 INFO 06_belebele:   group 7 done (76 questions, first prefill 8082 tokens in 1796 ms)
+23:57:27 INFO 06_belebele:   group 8 done (77 questions, first prefill 7718 tokens in 1699 ms)
+23:57:32 INFO 06_belebele:   group 9 done (69 questions, first prefill 7766 tokens in 1710 ms)
+23:57:37 INFO 06_belebele:   group 10 done (76 questions, first prefill 7789 tokens in 1714 ms)
+23:57:42 INFO 06_belebele:   group 11 done (73 questions, first prefill 7727 tokens in 1700 ms)
+23:57:43 INFO 06_belebele: llama32_3b_q4_0_hin_Latn_long.jsonl: accuracy 0.364, invalid 0.000, 64 s (0.07 s/question)
+23:57:43 INFO 06_belebele: wrote results\tables\ttft.csv (108 rows)
+23:57:43 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

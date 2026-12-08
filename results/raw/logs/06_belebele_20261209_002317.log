@@ -1,0 +1,37 @@
+00:23:17 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_q4_0_eng_Latn_short.jsonl
+00:23:17 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_q4_0_eng_Latn_long.jsonl
+00:23:17 INFO 06_belebele: complete, skipping (use --force): qwen25_3b_q4_0_hin_Deva_short.jsonl
+00:23:19 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 20480 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+00:23:21 INFO server: ready: qwen25_3b (q4_0, ctx 20480) log=qwen25_3b_q4_0_c20480_belebele_20261209_002317.log
+00:23:21 INFO 06_belebele: qwen25_3b q4_0 hin_Deva long: 900 questions
+00:23:35 INFO 06_belebele:   group 0 done (74 questions, first prefill 19418 tokens in 4920 ms)
+00:23:47 INFO 06_belebele:   group 1 done (75 questions, first prefill 17574 tokens in 4323 ms)
+00:24:01 INFO 06_belebele:   group 2 done (80 questions, first prefill 17514 tokens in 4310 ms)
+00:24:15 INFO 06_belebele:   group 3 done (76 questions, first prefill 18750 tokens in 4722 ms)
+00:24:29 INFO 06_belebele:   group 4 done (74 questions, first prefill 19129 tokens in 4859 ms)
+00:24:43 INFO 06_belebele:   group 5 done (75 questions, first prefill 19272 tokens in 4900 ms)
+00:24:56 INFO 06_belebele:   group 6 done (75 questions, first prefill 18387 tokens in 4614 ms)
+00:25:10 INFO 06_belebele:   group 7 done (76 questions, first prefill 18683 tokens in 4713 ms)
+00:25:24 INFO 06_belebele:   group 8 done (77 questions, first prefill 17464 tokens in 4312 ms)
+00:25:37 INFO 06_belebele:   group 9 done (69 questions, first prefill 17915 tokens in 4449 ms)
+00:25:51 INFO 06_belebele:   group 10 done (76 questions, first prefill 18231 tokens in 4555 ms)
+00:26:04 INFO 06_belebele:   group 11 done (73 questions, first prefill 18111 tokens in 4518 ms)
+00:26:06 INFO 06_belebele: qwen25_3b_q4_0_hin_Deva_long.jsonl: accuracy 0.273, invalid 0.026, 163 s (0.18 s/question)
+00:26:06 INFO 06_belebele: qwen25_3b q4_0 hin_Latn short: 900 questions
+00:27:09 INFO 06_belebele: qwen25_3b_q4_0_hin_Latn_short.jsonl: accuracy 0.342, invalid 0.001, 62 s (0.07 s/question)
+00:27:09 INFO 06_belebele: qwen25_3b q4_0 hin_Latn long: 900 questions
+00:27:16 INFO 06_belebele:   group 0 done (74 questions, first prefill 8593 tokens in 1772 ms)
+00:27:23 INFO 06_belebele:   group 1 done (75 questions, first prefill 7835 tokens in 1595 ms)
+00:27:30 INFO 06_belebele:   group 2 done (80 questions, first prefill 7636 tokens in 1548 ms)
+00:27:36 INFO 06_belebele:   group 3 done (76 questions, first prefill 8243 tokens in 1695 ms)
+00:27:43 INFO 06_belebele:   group 4 done (74 questions, first prefill 8519 tokens in 1753 ms)
+00:27:50 INFO 06_belebele:   group 5 done (75 questions, first prefill 8531 tokens in 1761 ms)
+00:27:57 INFO 06_belebele:   group 6 done (75 questions, first prefill 8077 tokens in 1649 ms)
+00:28:04 INFO 06_belebele:   group 7 done (76 questions, first prefill 8318 tokens in 1710 ms)
+00:28:11 INFO 06_belebele:   group 8 done (77 questions, first prefill 7878 tokens in 1605 ms)
+00:28:18 INFO 06_belebele:   group 9 done (69 questions, first prefill 7959 tokens in 1620 ms)
+00:28:25 INFO 06_belebele:   group 10 done (76 questions, first prefill 7951 tokens in 1621 ms)
+00:28:31 INFO 06_belebele:   group 11 done (73 questions, first prefill 7913 tokens in 1614 ms)
+00:28:31 INFO 06_belebele: qwen25_3b_q4_0_hin_Latn_long.jsonl: accuracy 0.228, invalid 0.014, 83 s (0.09 s/question)
+00:28:32 INFO 06_belebele: wrote results\tables\ttft.csv (216 rows)
+00:28:32 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

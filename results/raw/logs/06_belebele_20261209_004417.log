@@ -1,0 +1,52 @@
+00:44:19 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+00:44:21 INFO server: ready: phi4_mini (q8_0, ctx 8192) log=phi4_mini_q8_0_c8192_belebele_20261209_004417.log
+00:44:21 INFO 06_belebele: phi4_mini q8_0 eng_Latn short: 900 questions
+00:45:26 INFO 06_belebele: phi4_mini_q8_0_eng_Latn_short.jsonl: accuracy 0.877, invalid 0.000, 62 s (0.07 s/question)
+00:45:26 INFO 06_belebele: phi4_mini q8_0 eng_Latn long: 900 questions
+00:45:32 INFO 06_belebele:   group 0 done (74 questions, first prefill 4538 tokens in 1190 ms)
+00:45:39 INFO 06_belebele:   group 1 done (75 questions, first prefill 4021 tokens in 905 ms)
+00:45:46 INFO 06_belebele:   group 2 done (80 questions, first prefill 4041 tokens in 917 ms)
+00:45:52 INFO 06_belebele:   group 3 done (76 questions, first prefill 4237 tokens in 967 ms)
+00:45:59 INFO 06_belebele:   group 4 done (74 questions, first prefill 4326 tokens in 993 ms)
+00:46:06 INFO 06_belebele:   group 5 done (75 questions, first prefill 4368 tokens in 1001 ms)
+00:46:12 INFO 06_belebele:   group 6 done (75 questions, first prefill 4214 tokens in 961 ms)
+00:46:19 INFO 06_belebele:   group 7 done (76 questions, first prefill 4433 tokens in 1018 ms)
+00:46:25 INFO 06_belebele:   group 8 done (77 questions, first prefill 3942 tokens in 888 ms)
+00:46:32 INFO 06_belebele:   group 9 done (69 questions, first prefill 4133 tokens in 942 ms)
+00:46:38 INFO 06_belebele:   group 10 done (76 questions, first prefill 4113 tokens in 939 ms)
+00:46:44 INFO 06_belebele:   group 11 done (73 questions, first prefill 4091 tokens in 920 ms)
+00:46:45 INFO 06_belebele: phi4_mini_q8_0_eng_Latn_long.jsonl: accuracy 0.829, invalid 0.000, 79 s (0.09 s/question)
+00:46:45 INFO 06_belebele: phi4_mini q8_0 hin_Deva short: 900 questions
+00:47:56 INFO 06_belebele: phi4_mini_q8_0_hin_Deva_short.jsonl: accuracy 0.618, invalid 0.000, 71 s (0.08 s/question)
+00:47:56 INFO 06_belebele: phi4_mini q8_0 hin_Deva long: 900 questions
+00:48:04 INFO 06_belebele:   group 0 done (74 questions, first prefill 6798 tokens in 1672 ms)
+00:48:13 INFO 06_belebele:   group 1 done (75 questions, first prefill 6191 tokens in 1498 ms)
+00:48:21 INFO 06_belebele:   group 2 done (80 questions, first prefill 6179 tokens in 1495 ms)
+00:48:30 INFO 06_belebele:   group 3 done (76 questions, first prefill 6524 tokens in 1592 ms)
+00:48:38 INFO 06_belebele:   group 4 done (74 questions, first prefill 6709 tokens in 1649 ms)
+00:48:47 INFO 06_belebele:   group 5 done (75 questions, first prefill 6725 tokens in 1652 ms)
+00:48:55 INFO 06_belebele:   group 6 done (75 questions, first prefill 6535 tokens in 1602 ms)
+00:49:04 INFO 06_belebele:   group 7 done (76 questions, first prefill 6652 tokens in 1620 ms)
+00:49:12 INFO 06_belebele:   group 8 done (77 questions, first prefill 6018 tokens in 1453 ms)
+00:49:20 INFO 06_belebele:   group 9 done (69 questions, first prefill 6237 tokens in 1507 ms)
+00:49:28 INFO 06_belebele:   group 10 done (76 questions, first prefill 6234 tokens in 1508 ms)
+00:49:37 INFO 06_belebele:   group 11 done (73 questions, first prefill 6330 tokens in 1536 ms)
+00:49:37 INFO 06_belebele: phi4_mini_q8_0_hin_Deva_long.jsonl: accuracy 0.511, invalid 0.000, 101 s (0.11 s/question)
+00:49:37 INFO 06_belebele: phi4_mini q8_0 hin_Latn short: 900 questions
+00:50:49 INFO 06_belebele: phi4_mini_q8_0_hin_Latn_short.jsonl: accuracy 0.426, invalid 0.000, 72 s (0.08 s/question)
+00:50:49 INFO 06_belebele: phi4_mini q8_0 hin_Latn long: 900 questions
+00:50:57 INFO 06_belebele:   group 0 done (74 questions, first prefill 7580 tokens in 1908 ms)
+00:51:06 INFO 06_belebele:   group 1 done (75 questions, first prefill 6918 tokens in 1710 ms)
+00:51:14 INFO 06_belebele:   group 2 done (80 questions, first prefill 6797 tokens in 1675 ms)
+00:51:23 INFO 06_belebele:   group 3 done (76 questions, first prefill 7328 tokens in 1832 ms)
+00:51:31 INFO 06_belebele:   group 4 done (74 questions, first prefill 7527 tokens in 1891 ms)
+00:51:40 INFO 06_belebele:   group 5 done (75 questions, first prefill 7541 tokens in 1898 ms)
+00:51:48 INFO 06_belebele:   group 6 done (75 questions, first prefill 7104 tokens in 1755 ms)
+00:51:57 INFO 06_belebele:   group 7 done (76 questions, first prefill 7291 tokens in 1822 ms)
+00:52:05 INFO 06_belebele:   group 8 done (77 questions, first prefill 6982 tokens in 1725 ms)
+00:52:13 INFO 06_belebele:   group 9 done (69 questions, first prefill 6983 tokens in 1726 ms)
+00:52:22 INFO 06_belebele:   group 10 done (76 questions, first prefill 7094 tokens in 1757 ms)
+00:52:30 INFO 06_belebele:   group 11 done (73 questions, first prefill 6994 tokens in 1734 ms)
+00:52:30 INFO 06_belebele: phi4_mini_q8_0_hin_Latn_long.jsonl: accuracy 0.384, invalid 0.000, 101 s (0.11 s/question)
+00:52:31 INFO 06_belebele: wrote results\tables\ttft.csv (288 rows)
+00:52:31 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

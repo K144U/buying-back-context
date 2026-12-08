@@ -1,0 +1,18 @@
+00:19:13 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 12288 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+00:19:15 INFO server: ready: llama32_3b (q4_0, ctx 12288) log=llama32_3b_q4_0_c12288_belebele_np4check_20261209_001911.log
+00:19:15 INFO 06_belebele: llama32_3b q4_0 hin_Deva long_np4check: 900 questions
+00:19:24 INFO 06_belebele:   group 0 done (74 questions, first prefill 11007 tokens in 2629 ms)
+00:19:33 INFO 06_belebele:   group 1 done (75 questions, first prefill 9981 tokens in 2313 ms)
+00:19:42 INFO 06_belebele:   group 2 done (80 questions, first prefill 9960 tokens in 2318 ms)
+00:19:52 INFO 06_belebele:   group 3 done (76 questions, first prefill 10633 tokens in 2524 ms)
+00:20:01 INFO 06_belebele:   group 4 done (74 questions, first prefill 10845 tokens in 2600 ms)
+00:20:10 INFO 06_belebele:   group 5 done (75 questions, first prefill 10909 tokens in 2620 ms)
+00:20:19 INFO 06_belebele:   group 6 done (75 questions, first prefill 10441 tokens in 2471 ms)
+00:20:28 INFO 06_belebele:   group 7 done (76 questions, first prefill 10680 tokens in 2541 ms)
+00:20:37 INFO 06_belebele:   group 8 done (77 questions, first prefill 9797 tokens in 2289 ms)
+00:20:46 INFO 06_belebele:   group 9 done (69 questions, first prefill 10040 tokens in 2355 ms)
+00:20:55 INFO 06_belebele:   group 10 done (76 questions, first prefill 10230 tokens in 2409 ms)
+00:21:04 INFO 06_belebele:   group 11 done (73 questions, first prefill 10224 tokens in 2409 ms)
+00:21:05 INFO 06_belebele: llama32_3b_q4_0_hin_Deva_long_np4check.jsonl: accuracy 0.429, invalid 0.000, 109 s (0.12 s/question)
+00:21:06 INFO 06_belebele: wrote results\tables\ttft.csv (192 rows)
+00:21:06 INFO 06_belebele: wrote results\tables\pilot.csv; rule 5 (hin_Deva short >= 0.40): {'llama32_3b': True, 'phi4_mini': True, 'qwen25_3b': True}

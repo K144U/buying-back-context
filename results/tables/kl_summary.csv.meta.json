@@ -1,0 +1,83 @@
+{
+  "time": "2026-12-09T01:08:46+05:30",
+  "script": "07_analysis.py",
+  "argv": [
+    "scripts\\07_analysis.py"
+  ],
+  "git_commit": "52b4ecd150ca183c1b2589b9c8e9e99f20ed9640-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "runs_present": [
+    [
+      "llama32_3b",
+      "f16",
+      "main"
+    ],
+    [
+      "llama32_3b",
+      "f16",
+      "rerun"
+    ],
+    [
+      "llama32_3b",
+      "q4_0",
+      "main"
+    ],
+    [
+      "llama32_3b",
+      "q8_0",
+      "main"
+    ],
+    [
+      "phi4_mini",
+      "f16",
+      "main"
+    ],
+    [
+      "phi4_mini",
+      "f16",
+      "rerun"
+    ],
+    [
+      "phi4_mini",
+      "q4_0",
+      "main"
+    ],
+    [
+      "phi4_mini",
+      "q8_0",
+      "main"
+    ],
+    [
+      "qwen25_3b",
+      "f16",
+      "main"
+    ],
+    [
+      "qwen25_3b",
+      "f16",
+      "rerun"
+    ],
+    [
+      "qwen25_3b",
+      "q4_0",
+      "main"
+    ],
+    [
+      "qwen25_3b",
+      "q8_0",
+      "main"
+    ]
+  ],
+  "bootstrap_reps": 10000
+}
