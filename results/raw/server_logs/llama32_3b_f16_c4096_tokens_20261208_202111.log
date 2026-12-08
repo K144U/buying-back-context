@@ -1,0 +1,18 @@
+# 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 4096 -np 1 --cache-ram 0 --seed 20261208 --host 127.0.0.1 --port 8089
+0.00.128.478 I srv  llama_server: initializing ...
+0.00.128.488 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.129.134 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.143.950 I srv    load_model: loading model 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf'
+0.01.496.293 I cmn          init: llama threadpool init, n_threads = 8
+0.01.554.667 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.554.727 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.01.559.327 I srv  server_run_i: model loaded
+0.01.559.400 I srv  server_on_li: listening on http://127.0.0.1:8089
+0.03.531.876 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.531.913 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.03.596.437 I slot print_timing: id  0 | task 0 | prompt eval time =      63.73 ms /   231 tokens (    0.28 ms per token,  3624.78 tokens per second)
+0.03.596.446 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.03.596.447 I slot print_timing: id  0 | task 0 |       total time =      63.73 ms /   232 tokens
+0.03.596.449 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.03.596.450 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.03.596.498 I slot      release: id  0 | task 0 | stop processing: n_tokens = 231, truncated = 0

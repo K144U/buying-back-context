@@ -1,0 +1,5 @@
+model,cond,max_prompt_tokens,max_by_script,ctx_needed,n_ctx_train,vocab_size,ctx,fits
+llama32_3b,long,11092,"{""eng_Latn"": 4621, ""hin_Deva"": 11092, ""hin_Latn"": 8490}",12288,131072,128256,12288,True
+llama32_3b,short,949,"{""eng_Latn"": 416, ""hin_Deva"": 949, ""hin_Latn"": 718}",2048,131072,128256,2048,True
+qwen25_3b,long,19594,"{""eng_Latn"": 4756, ""hin_Deva"": 19594, ""hin_Latn"": 8650}",20480,32768,151936,20480,True
+qwen25_3b,short,1638,"{""eng_Latn"": 411, ""hin_Deva"": 1638, ""hin_Latn"": 720}",3072,32768,151936,3072,True

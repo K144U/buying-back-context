@@ -1,0 +1,17 @@
+20:19:49 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 4096 -np 1 --cache-ram 0 --seed 20261208 --host 127.0.0.1 --port 8089
+20:19:51 INFO server: ready: qwen25_3b (f16, ctx 4096) log=qwen25_3b_f16_c4096_tokens_20261208_201947.log
+20:19:52 INFO 02_tokens: qwen25_3b: wrapper frozen (pre 115 chars, post 33 chars, prompt_n check 225 == 225)
+20:20:07 INFO 02_tokens: qwen25_3b eng_Latn: counted in 13 s
+20:20:28 INFO 02_tokens: qwen25_3b hin_Deva: counted in 20 s
+20:20:41 INFO 02_tokens: qwen25_3b hin_Latn: counted in 14 s
+20:20:42 INFO 02_tokens: wrote results\raw\tokens\qwen25_3b.json
+20:20:48 INFO 02_tokens: tokens.csv (passages):
+    model   script  tokens  tok_per_own_word  t_ew  premium
+qwen25_3b eng_Latn   48219             1.258 1.258    1.000
+qwen25_3b hin_Deva  214510             4.767 5.596    4.449
+qwen25_3b hin_Latn   92923             2.097 2.424    1.927
+20:20:48 INFO 02_tokens: ctx_plan.csv:
+    model  cond  max_prompt_tokens   ctx  n_ctx_train  fits
+qwen25_3b  long              19594 20480        32768  True
+qwen25_3b short               1638  3072        32768  True
+20:20:48 WARNING 02_tokens: tables are INCOMPLETE: no token counts yet for llama32_3b, phi4_mini, llama31_8b

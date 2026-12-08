@@ -1,0 +1,11 @@
+{
+ "model_id": "llama32_3b",
+ "pre": "<|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 08 Dec 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+ "post": "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+ "prefill": "Answer: (",
+ "built": "2026-12-08T20:21:15+05:30",
+ "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+ "gguf_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+ "bos_stripped": "",
+ "probe_prompt_tokens": 231
+}

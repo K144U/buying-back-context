@@ -1,0 +1,19 @@
+# 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 4096 -np 1 --cache-ram 0 --seed 20261208 --host 127.0.0.1 --port 8089
+0.00.139.188 I srv  llama_server: initializing ...
+0.00.139.198 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.139.923 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.156.397 I srv    load_model: loading model 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf'
+0.00.500.198 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.421.421 I cmn          init: llama threadpool init, n_threads = 8
+0.01.484.837 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.484.942 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.01.489.440 I srv  server_run_i: model loaded
+0.01.489.554 I srv  server_on_li: listening on http://127.0.0.1:8089
+0.02.913.858 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.913.892 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.02.983.967 I slot print_timing: id  0 | task 0 | prompt eval time =      67.79 ms /   225 tokens (    0.30 ms per token,  3318.93 tokens per second)
+0.02.983.974 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.02.983.975 I slot print_timing: id  0 | task 0 |       total time =      67.79 ms /   226 tokens
+0.02.983.976 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.02.983.977 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.02.984.023 I slot      release: id  0 | task 0 | stop processing: n_tokens = 225, truncated = 0

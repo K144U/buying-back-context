@@ -480,6 +480,92 @@ def parse_kv_log(text: str) -> dict:
     return info
 
 
+# --------------------------------------------------------------------------
+# Prompts (PLAN.md section 5, Exp 3). 02_tokens.py and 06_belebele.py both use
+# these, so token counts and task runs see exactly the same strings.
+# --------------------------------------------------------------------------
+
+LETTERS = "ABCD"
+INSTR_SHORT = "Read the passage and answer the question. Choose one option."
+REPLY_LINE = "Reply with only the letter of the correct option."
+
+
+def _options_block(rec: dict) -> str:
+    return "\n".join(f"({L}) {o}" for L, o in zip(LETTERS, rec["options"]))
+
+
+def short_user_message(rec: dict) -> str:
+    return (f"{INSTR_SHORT}\n\nPassage:\n{rec['passage']}\n\n"
+            f"Question: {rec['question']}\n{_options_block(rec)}\n\n{REPLY_LINE}")
+
+
+def long_prefix(passages: list[str]) -> tuple[str, list[tuple[int, int]]]:
+    """Shared part of a long-condition message: the instruction and all articles.
+
+    Returns the text and, for each article (1-based order), the (start, end)
+    character offsets of its passage text inside the returned string.
+    """
+    n = len(passages)
+    out = f"Below are {n} short articles. Read them and answer a question about one of them. Choose one option.\n\n"
+    spans = []
+    for i, p in enumerate(passages, start=1):
+        out += f"[Article {i}]\n"
+        spans.append((len(out), len(out) + len(p)))
+        out += p + "\n\n"
+    return out, spans
+
+
+def long_suffix(rec: dict, article: int) -> str:
+    return f"Question about Article {article}: {rec['question']}\n{_options_block(rec)}\n\n{REPLY_LINE}"
+
+
+def long_user_message(prefix: str, rec: dict, article: int) -> str:
+    return prefix + long_suffix(rec, article)
+
+
+def chat_wrap_path(cfg: dict, model_id: str) -> Path:
+    return rpath(cfg["paths"]["data_dir"]) / "prompts" / f"{model_id}_chat.json"
+
+
+def load_chat_wrap(cfg: dict, model_id: str) -> dict:
+    """The frozen chat wrapper written by 02_tokens.py: {'pre', 'post', 'prefill', ...}."""
+    p = chat_wrap_path(cfg, model_id)
+    check(p.exists(), f"{p} missing: run 02_tokens.py for {model_id} first")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def full_prompt(wrap: dict, user_message: str) -> str:
+    """Chat-formatted prompt sent to /completion: pre + user + post + 'Answer: ('."""
+    return wrap["pre"] + user_message + wrap["post"] + wrap["prefill"]
+
+
+# --------------------------------------------------------------------------
+# GGUF metadata
+# --------------------------------------------------------------------------
+
+def gguf_metadata(path: Path) -> dict:
+    """Scalar and string metadata of a GGUF file, plus vocab_size (length of the token list)."""
+    from gguf import GGUFReader, GGUFValueType
+    rd = GGUFReader(str(path), "r")
+    meta: dict[str, Any] = {}
+    for name, field in rd.fields.items():
+        if name.startswith("GGUF."):
+            continue
+        try:
+            if field.types and field.types[0] == GGUFValueType.ARRAY:
+                if name == "tokenizer.ggml.tokens":
+                    meta["vocab_size"] = len(field.data)
+                continue
+            if field.types and field.types[0] == GGUFValueType.STRING:
+                meta[name] = bytes(field.parts[field.data[0]]).decode("utf-8", errors="replace")
+            else:
+                v = field.parts[field.data[0]]
+                meta[name] = v.item() if hasattr(v, "item") and getattr(v, "size", 1) == 1 else v.tolist()
+        except Exception:
+            continue
+    return meta
+
+
 def nvidia_smi_used_mib() -> int | None:
     try:
         out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],

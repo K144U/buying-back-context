@@ -1,0 +1,11 @@
+{
+ "model_id": "qwen25_3b",
+ "pre": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+ "post": "<|im_end|>\n<|im_start|>assistant\n",
+ "prefill": "Answer: (",
+ "built": "2026-12-08T20:19:51+05:30",
+ "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+ "gguf_sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+ "bos_stripped": "",
+ "probe_prompt_tokens": 225
+}

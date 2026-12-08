@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-08T20:22:11+05:30",
+  "script": "02_tokens.py",
+  "argv": [
+    "scripts\\02_tokens.py",
+    "--models",
+    "llama32_3b"
+  ],
+  "git_commit": "71fb8e2752a38170010cff419ba843fadd11ca25-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "raw_files": [
+    "results\\raw\\tokens\\llama32_3b.json",
+    "results\\raw\\tokens\\qwen25_3b.json"
+  ]
+}
