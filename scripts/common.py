@@ -13,6 +13,7 @@ import datetime as _dt
 import hashlib
 import json
 import logging
+import math
 import os
 import platform
 import re
@@ -326,6 +327,7 @@ class LlamaServer:
             "-np", str(s["parallel_slots"]),
             "--cache-ram", str(s.get("cache_ram_mib", 0)),
             "--seed", str(cfg["seed"]),
+            "-lv", str(s.get("log_verbosity", 4)),
             "--host", self.host, "--port", str(self.port),
         ] + list(extra_args or [])
         self.proc: subprocess.Popen | None = None
@@ -437,7 +439,10 @@ class LlamaServer:
         return {"command_line": self.command_line(), "server_log": str(self.log_path.relative_to(ROOT)),
                 "kv_type_k": self.kv, "kv_type_v": self.kv, "ctx": self.ctx,
                 "flash_attn": self.cfg["flash_attn"], "parallel_slots": self.cfg["server"]["parallel_slots"],
-                "cache_ram_mib": self.cfg["server"].get("cache_ram_mib", 0), **model_meta(self.model)}
+                "cache_ram_mib": self.cfg["server"].get("cache_ram_mib", 0),
+                "env_LLAMA_ATTN_ROT_DISABLE": os.environ.get("LLAMA_ATTN_ROT_DISABLE"),
+                "kv_log": parse_kv_log(self.log_text()) if self.log_path.exists() else None,
+                **model_meta(self.model)}
 
 
 _NUM = r"([0-9]+(?:\.[0-9]+)?)"
@@ -465,6 +470,15 @@ def parse_kv_log(text: str) -> dict:
     m = re.search(r"KV buffer size\s*=\s*" + _NUM + r"\s*MiB", text)
     if m:
         info["kv_buffer_mib"] = float(m.group(1))
+    # b12977 rotates K/V before quantizing them (quantized cache types only);
+    # LLAMA_ATTN_ROT_DISABLE turns it off. Record what the log says.
+    m = re.search(r"n_rot_k\s*=\s*(\d+)", text)
+    if m:
+        info["n_rot_k"] = int(m.group(1))
+    m = re.search(r"n_rot_v\s*=\s*(\d+)", text)
+    if m:
+        info["n_rot_v"] = int(m.group(1))
+    info["kv_rotation"] = "init_rotation" in text
     m = re.search(r"n_swa\s*=\s*(\d+)", text)
     if m:
         info["n_swa"] = int(m.group(1))
@@ -537,6 +551,45 @@ def load_chat_wrap(cfg: dict, model_id: str) -> dict:
 def full_prompt(wrap: dict, user_message: str) -> str:
     """Chat-formatted prompt sent to /completion: pre + user + post + 'Answer: ('."""
     return wrap["pre"] + user_message + wrap["post"] + wrap["prefill"]
+
+
+def top_logprobs(resp: dict) -> list[dict]:
+    """[{'token', 'logprob'}, ...] for the first generated position of a /completion response."""
+    cps = resp.get("completion_probabilities") or []
+    check(len(cps) >= 1, f"no completion_probabilities in response: {str(resp)[:300]}")
+    first = cps[0]
+    if "top_logprobs" in first:
+        return [{"token": t["token"], "logprob": float(t["logprob"])} for t in first["top_logprobs"]]
+    if "probs" in first:   # older format: probabilities instead of log-probabilities
+        return [{"token": t["tok_str"], "logprob": math.log(max(float(t["prob"]), 1e-45))} for t in first["probs"]]
+    raise CheckFailed(f"unknown completion_probabilities format: {str(first)[:300]}")
+
+
+def letter_of(token: str) -> str | None:
+    """Map a token to A-D: strip spaces and brackets, upper-case (PLAN.md Exp 3 scoring step 4)."""
+    t = token.strip().strip("()[]").strip().upper()
+    return t if len(t) == 1 and t in LETTERS else None
+
+
+def letter_scores(resp: dict) -> dict:
+    """Letter log-probabilities (variants combined by log-sum-exp), prediction, margin, invalid flag."""
+    acc: dict[str, list[float]] = {L: [] for L in LETTERS}
+    for t in top_logprobs(resp):
+        L = letter_of(t["token"])
+        if L:
+            acc[L].append(t["logprob"])
+    lp = {}
+    for L, v in acc.items():
+        if v:
+            mx = max(v)
+            lp[L] = mx + math.log(sum(math.exp(x - mx) for x in v))
+        else:
+            lp[L] = None
+    present = sorted(((v, L) for L, v in lp.items() if v is not None), reverse=True)
+    if not present:
+        return {"letter_logprobs": lp, "pred": None, "margin": None, "invalid": True}
+    margin = present[0][0] - present[1][0] if len(present) > 1 else None
+    return {"letter_logprobs": lp, "pred": present[0][1], "margin": margin, "invalid": False}
 
 
 # --------------------------------------------------------------------------

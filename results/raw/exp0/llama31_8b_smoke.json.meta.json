@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-08T23:34:36+05:30",
+  "script": "00_smoke.py",
+  "argv": [
+    "scripts\\00_smoke.py",
+    "--models",
+    "qwen25_3b",
+    "phi4_mini",
+    "llama31_8b"
+  ],
+  "git_commit": "2c60b66826bb00c9ba36d489010aabec20228b4d-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "model": {
+    "model_id": "llama31_8b",
+    "model_name": "Llama-3.1-8B-Instruct",
+    "hf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "gguf": "models\\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "quant": "Q4_K_M"
+  }
+}

@@ -99,6 +99,7 @@ server:
   parallel_slots: 1
   cache_ram_mib: 0              # b12977 keeps a host-RAM prompt cache by default (8192 MiB); off, so runs match
   ready_timeout_s: 300
+  log_verbosity: 4              # b12977 default (3) hides the KV cache, n_swa and flash-attention lines
   n_probs: 50
   temperature: 0
   assistant_prefill: "Answer: ("

@@ -1,0 +1,27 @@
+23:34:48 INFO 00_smoke: exists, skipping (use --force): D:\my research papers\piyush2\mpcon2027-kv-hindi\results\raw\exp0\llama32_3b_smoke.json
+23:34:48 INFO 00_smoke: exists, skipping (use --force): D:\my research papers\piyush2\mpcon2027-kv-hindi\results\raw\exp0\qwen25_3b_smoke.json
+23:34:48 INFO 00_smoke: exists, skipping (use --force): D:\my research papers\piyush2\mpcon2027-kv-hindi\results\raw\exp0\phi4_mini_smoke.json
+23:34:48 INFO 00_smoke: exists, skipping (use --force): D:\my research papers\piyush2\mpcon2027-kv-hindi\results\raw\exp0\llama31_8b_smoke.json
+23:34:50 INFO 00_smoke: exp0_smoke.csv:
+                                               0          1          2           3
+model                                 llama32_3b  qwen25_3b  phi4_mini  llama31_8b
+q4_0_k_q4_0                                 True       True       True        True
+q4_0_v_q4_0                                 True       True       True        True
+q4_0_flash_attn_on                          True       True       True        True
+q4_0_n_swa_0                                True       True       True        True
+q4_0_kv_size_within_2pct                    True       True       True        True
+q4_0_answer_letter_found                    True       True       True        True
+kv_mib_log                                 252.0       81.0      288.0       288.0
+kv_mib_formula                             252.0       81.0      288.0       288.0
+kv_rotation_q4_0                            True       True       True        True
+n_rot_k                                      128        128        128         128
+n_rot_v                                       64         64         64          64
+short_fresh_vs_cachehit_same_pred           True       True       True         NaN
+short_fresh_vs_cachehit_max_diff        0.087578   0.077225   0.071517         NaN
+short_fresh_vs_nocache_same_pred            True       True       True         NaN
+short_fresh_vs_nocache_max_diff              0.0        0.0        0.0         NaN
+long_fresh_vs_prefix_reuse_same_pred        True       True       True         NaN
+long_fresh_vs_prefix_reuse_max_diff     0.132227   1.280908   0.130874         NaN
+long_prompt_tokens                        4597.0     4733.0     4528.0         NaN
+long_reuse_prompt_n                         77.0       79.0       72.0         NaN
+long_prefill_ms                          864.398    871.458    977.909         NaN

@@ -1,0 +1,703 @@
+{
+ "model_id": "llama32_3b",
+ "q4_0": {
+  "server": {
+   "command_line": "'D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\bin\\llama-b12977\\llama-server.exe' -m 'D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089",
+   "server_log": "results\\raw\\server_logs\\llama32_3b_q4_0_c8192_smoke_20261208_233319.log",
+   "kv_type_k": "q4_0",
+   "kv_type_v": "q4_0",
+   "ctx": 8192,
+   "flash_attn": "on",
+   "parallel_slots": 1,
+   "cache_ram_mib": 0,
+   "env_LLAMA_ATTN_ROT_DISABLE": null,
+   "kv_log": {
+    "k_type": "q4_0",
+    "k_mib": 126.0,
+    "v_type": "q4_0",
+    "v_mib": 126.0,
+    "kv_mib": 252.0,
+    "kv_buffer_mib": 252.0,
+    "n_rot_k": 128,
+    "n_rot_v": 64,
+    "kv_rotation": true,
+    "n_swa": 0,
+    "flash_attn": "enabled",
+    "n_ctx": 8192,
+    "n_ctx_train": 131072
+   },
+   "model_id": "llama32_3b",
+   "model_name": "Llama-3.2-3B-Instruct",
+   "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+   "gguf": "models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+   "quant": "Q4_K_M"
+  },
+  "kv_log": {
+   "k_type": "q4_0",
+   "k_mib": 126.0,
+   "v_type": "q4_0",
+   "v_mib": 126.0,
+   "kv_mib": 252.0,
+   "kv_buffer_mib": 252.0,
+   "n_rot_k": 128,
+   "n_rot_v": 64,
+   "kv_rotation": true,
+   "n_swa": 0,
+   "flash_attn": "enabled",
+   "n_ctx": 8192,
+   "n_ctx_train": 131072
+  },
+  "raw_response": {
+   "index": 0,
+   "content": "A",
+   "tokens": [],
+   "id_slot": 0,
+   "stop": true,
+   "model": "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "tokens_predicted": 1,
+   "tokens_evaluated": 231,
+   "generation_settings": {
+    "seed": 20261208,
+    "temperature": 0.0,
+    "dynatemp_range": 0.0,
+    "dynatemp_exponent": 1.0,
+    "top_k": 40,
+    "top_p": 0.949999988079071,
+    "min_p": 0.05000000074505806,
+    "top_n_sigma": -1.0,
+    "xtc_probability": 0.0,
+    "xtc_threshold": 0.10000000149011612,
+    "typical_p": 1.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "dry_multiplier": 0.0,
+    "dry_base": 1.75,
+    "dry_allowed_length": 2,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+     "\n",
+     ":",
+     "\"",
+     "*"
+    ],
+    "mirostat": 0,
+    "mirostat_tau": 5.0,
+    "mirostat_eta": 0.10000000149011612,
+    "adaptive_target": -1.0,
+    "adaptive_decay": 0.8999999761581421,
+    "stop": [],
+    "max_tokens": 1,
+    "n_predict": 1,
+    "n_keep": 0,
+    "n_discard": 0,
+    "ignore_eos": false,
+    "stream": false,
+    "logit_bias": [],
+    "n_probs": 50,
+    "min_keep": 0,
+    "grammar": "",
+    "grammar_lazy": false,
+    "grammar_triggers": [],
+    "preserved_tokens": [],
+    "chat_format": "Content-only",
+    "reasoning_format": "deepseek",
+    "reasoning_in_content": false,
+    "generation_prompt": "",
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "speculative.types": "none",
+    "timings_per_token": false,
+    "post_sampling_probs": false,
+    "backend_sampling": false,
+    "lora": []
+   },
+   "prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 08 Dec 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nRead the passage and answer the question. Choose one option.\n\nPassage:\nMake sure your hand is as relaxed as possible while still hitting all the notes correctly - also try not to make much extraneous motion with your fingers. This way, you will tire yourself out as little as possible. Remember there's no need to hit the keys with a lot of force for extra volume like on the piano. On the accordion, to get extra volume, you use the bellows with more pressure or speed.\n\nQuestion: According to the passage, what would not be considered an accurate tip for successfully playing the accordion?\n(A) For additional volume, increase the force with which you hit the keys\n(B) Keep unnecessary movement to a minimum in order to preserve your stamina\n(C) Be mindful of hitting the notes while maintaining a relaxed hand\n(D) Increase the speed with which you operate the bellows to achieve extra volume\n\nReply with only the letter of the correct option.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nAnswer: (",
+   "has_new_line": false,
+   "truncated": false,
+   "stop_type": "limit",
+   "stopping_word": "",
+   "tokens_cached": 231,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 231,
+    "prompt_ms": 67.454,
+    "prompt_per_token_ms": 0.292008658008658,
+    "prompt_per_second": 3424.5559937142352,
+    "predicted_n": 1,
+    "predicted_ms": 0.001,
+    "predicted_per_token_ms": 0.0,
+    "predicted_per_second": 0.0
+   },
+   "completion_probabilities": [
+    {
+     "id": 32,
+     "token": "A",
+     "bytes": [
+      65
+     ],
+     "logprob": -0.00134618254378438,
+     "top_logprobs": [
+      {
+       "id": 32,
+       "token": "A",
+       "bytes": [
+        65
+       ],
+       "logprob": -0.00134618254378438
+      },
+      {
+       "id": 34,
+       "token": "C",
+       "bytes": [
+        67
+       ],
+       "logprob": -6.939589977264404
+      },
+      {
+       "id": 33,
+       "token": "B",
+       "bytes": [
+        66
+       ],
+       "logprob": -8.659798622131348
+      },
+      {
+       "id": 35,
+       "token": "D",
+       "bytes": [
+        68
+       ],
+       "logprob": -8.680665969848633
+      },
+      {
+       "id": 64,
+       "token": "a",
+       "bytes": [
+        97
+       ],
+       "logprob": -10.905677795410156
+      },
+      {
+       "id": 16,
+       "token": "1",
+       "bytes": [
+        49
+       ],
+       "logprob": -12.295791625976562
+      },
+      {
+       "id": 36,
+       "token": "E",
+       "bytes": [
+        69
+       ],
+       "logprob": -13.744182586669922
+      },
+      {
+       "id": 9290,
+       "token": "Note",
+       "bytes": [
+        78,
+        111,
+        116,
+        101
+       ],
+       "logprob": -14.397762298583984
+      },
+      {
+       "id": 19,
+       "token": "4",
+       "bytes": [
+        52
+       ],
+       "logprob": -14.50136947631836
+      },
+      {
+       "id": 39,
+       "token": "H",
+       "bytes": [
+        72
+       ],
+       "logprob": -14.58137321472168
+      },
+      {
+       "id": 17,
+       "token": "2",
+       "bytes": [
+        50
+       ],
+       "logprob": -14.599384307861328
+      },
+      {
+       "id": 37,
+       "token": "F",
+       "bytes": [
+        70
+       ],
+       "logprob": -14.657437324523926
+      },
+      {
+       "id": 43,
+       "token": "L",
+       "bytes": [
+        76
+       ],
+       "logprob": -14.70567512512207
+      },
+      {
+       "id": 18,
+       "token": "3",
+       "bytes": [
+        51
+       ],
+       "logprob": -14.717269897460938
+      },
+      {
+       "id": 40,
+       "token": "I",
+       "bytes": [
+        73
+       ],
+       "logprob": -14.723401069641113
+      },
+      {
+       "id": 38,
+       "token": "G",
+       "bytes": [
+        71
+       ],
+       "logprob": -14.79398250579834
+      },
+      {
+       "id": 37255,
+       "token": "А",
+       "bytes": [
+        208,
+        144
+       ],
+       "logprob": -14.838071823120117
+      },
+      {
+       "id": 50,
+       "token": "S",
+       "bytes": [
+        83
+       ],
+       "logprob": -14.927321434020996
+      },
+      {
+       "id": 15836,
+       "token": "AI",
+       "bytes": [
+        65,
+        73
+       ],
+       "logprob": -15.070588111877441
+      },
+      {
+       "id": 15,
+       "token": "0",
+       "bytes": [
+        48
+       ],
+       "logprob": -15.125225067138672
+      },
+      {
+       "id": 44,
+       "token": "M",
+       "bytes": [
+        77
+       ],
+       "logprob": -15.228140830993652
+      },
+      {
+       "id": 66,
+       "token": "c",
+       "bytes": [
+        99
+       ],
+       "logprob": -15.230690956115723
+      },
+      {
+       "id": 51,
+       "token": "T",
+       "bytes": [
+        84
+       ],
+       "logprob": -15.329216003417969
+      },
+      {
+       "id": 1950,
+       "token": "AS",
+       "bytes": [
+        65,
+        83
+       ],
+       "logprob": -15.360074996948242
+      },
+      {
+       "id": 5454,
+       "token": "Option",
+       "bytes": [
+        79,
+        112,
+        116,
+        105,
+        111,
+        110
+       ],
+       "logprob": -15.37441349029541
+      },
+      {
+       "id": 47,
+       "token": "P",
+       "bytes": [
+        80
+       ],
+       "logprob": -15.441858291625977
+      },
+      {
+       "id": 45,
+       "token": "N",
+       "bytes": [
+        78
+       ],
+       "logprob": -15.44373893737793
+      },
+      {
+       "id": 67,
+       "token": "d",
+       "bytes": [
+        100
+       ],
+       "logprob": -15.468499183654785
+      },
+      {
+       "id": 41,
+       "token": "J",
+       "bytes": [
+        74
+       ],
+       "logprob": -15.571693420410156
+      },
+      {
+       "id": 1741,
+       "token": "AC",
+       "bytes": [
+        65,
+        67
+       ],
+       "logprob": -15.594995498657227
+      },
+      {
+       "id": 1905,
+       "token": "AB",
+       "bytes": [
+        65,
+        66
+       ],
+       "logprob": -15.649253845214844
+      },
+      {
+       "id": 49,
+       "token": "R",
+       "bytes": [
+        82
+       ],
+       "logprob": -15.847989082336426
+      },
+      {
+       "id": 20,
+       "token": "5",
+       "bytes": [
+        53
+       ],
+       "logprob": -16.05913543701172
+      },
+      {
+       "id": 46,
+       "token": "O",
+       "bytes": [
+        79
+       ],
+       "logprob": -16.069440841674805
+      },
+      {
+       "id": 65,
+       "token": "b",
+       "bytes": [
+        98
+       ],
+       "logprob": -16.131649017333984
+      },
+      {
+       "id": 21,
+       "token": "6",
+       "bytes": [
+        54
+       ],
+       "logprob": -16.134111404418945
+      },
+      {
+       "id": 11487,
+       "token": "CI",
+       "bytes": [
+        67,
+        73
+       ],
+       "logprob": -16.156448364257812
+      },
+      {
+       "id": 42,
+       "token": "K",
+       "bytes": [
+        75
+       ],
+       "logprob": -16.17825698852539
+      },
+      {
+       "id": 1929,
+       "token": "AG",
+       "bytes": [
+        65,
+        71
+       ],
+       "logprob": -16.196910858154297
+      },
+      {
+       "id": 52,
+       "token": "U",
+       "bytes": [
+        85
+       ],
+       "logprob": -16.201263427734375
+      },
+      {
+       "id": 2599,
+       "token": "AP",
+       "bytes": [
+        65,
+        80
+       ],
+       "logprob": -16.205738067626953
+      },
+      {
+       "id": 72,
+       "token": "i",
+       "bytes": [
+        105
+       ],
+       "logprob": -16.211122512817383
+      },
+      {
+       "id": 2688,
+       "token": "Not",
+       "bytes": [
+        78,
+        111,
+        116
+       ],
+       "logprob": -16.406084060668945
+      },
+      {
+       "id": 23845,
+       "token": "\tA",
+       "bytes": [
+        9,
+        65
+       ],
+       "logprob": -16.46571159362793
+      },
+      {
+       "id": 984,
+       "token": "AL",
+       "bytes": [
+        65,
+        76
+       ],
+       "logprob": -16.518333435058594
+      },
+      {
+       "id": 55,
+       "token": "X",
+       "bytes": [
+        88
+       ],
+       "logprob": -16.580738067626953
+      },
+      {
+       "id": 1962,
+       "token": "not",
+       "bytes": [
+        110,
+        111,
+        116
+       ],
+       "logprob": -16.596410751342773
+      },
+      {
+       "id": 2091,
+       "token": "option",
+       "bytes": [
+        111,
+        112,
+        116,
+        105,
+        111,
+        110
+       ],
+       "logprob": -16.681636810302734
+      },
+      {
+       "id": 23,
+       "token": "8",
+       "bytes": [
+        56
+       ],
+       "logprob": -16.70316505432129
+      },
+      {
+       "id": 53,
+       "token": "V",
+       "bytes": [
+        86
+       ],
+       "logprob": -16.772727966308594
+      }
+     ]
+    }
+   ]
+  },
+  "letters": {
+   "letter_logprobs": {
+    "A": -0.001327733528816245,
+    "B": -8.659229909199812,
+    "C": -6.9393392704407795,
+    "D": -8.679539195913145
+   },
+   "pred": "A",
+   "margin": 6.938011536911963,
+   "invalid": false
+  },
+  "checks": {
+   "k_q4_0": true,
+   "v_q4_0": true,
+   "flash_attn_on": true,
+   "n_swa_0": true,
+   "kv_size_within_2pct": true,
+   "answer_letter_found": true
+  },
+  "kv_formula_mib": 252.0
+ },
+ "determinism": {
+  "ctx": 12288,
+  "server": {
+   "command_line": "'D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\bin\\llama-b12977\\llama-server.exe' -m 'D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 12288 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089",
+   "server_log": "results\\raw\\server_logs\\llama32_3b_f16_c12288_determinism_20261208_233323.log",
+   "kv_type_k": "f16",
+   "kv_type_v": "f16",
+   "ctx": 12288,
+   "flash_attn": "on",
+   "parallel_slots": 1,
+   "cache_ram_mib": 0,
+   "env_LLAMA_ATTN_ROT_DISABLE": null,
+   "kv_log": {
+    "k_type": "f16",
+    "k_mib": 672.0,
+    "v_type": "f16",
+    "v_mib": 672.0,
+    "kv_mib": 1344.0,
+    "kv_buffer_mib": 1344.0,
+    "n_rot_k": 0,
+    "n_rot_v": 0,
+    "kv_rotation": false,
+    "n_swa": 0,
+    "flash_attn": "enabled",
+    "n_ctx": 12288,
+    "n_ctx_train": 131072
+   },
+   "model_id": "llama32_3b",
+   "model_name": "Llama-3.2-3B-Instruct",
+   "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+   "gguf": "models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+   "quant": "Q4_K_M"
+  },
+  "short_fresh_vs_cachehit": {
+   "same_pred": true,
+   "pred_a": "B",
+   "pred_b": "B",
+   "same_top_token": true,
+   "max_letter_logprob_diff": 0.08757837055433715,
+   "prompt_n_a": 526,
+   "prompt_n_b": 1
+  },
+  "short_fresh_vs_nocache": {
+   "same_pred": true,
+   "pred_a": "B",
+   "pred_b": "B",
+   "same_top_token": true,
+   "max_letter_logprob_diff": 0.0,
+   "prompt_n_a": 526,
+   "prompt_n_b": 526
+  },
+  "long_fresh_vs_prefix_reuse": {
+   "same_pred": true,
+   "pred_a": "D",
+   "pred_b": "D",
+   "same_top_token": true,
+   "max_letter_logprob_diff": 0.13222696055115812,
+   "prompt_n_a": 4597,
+   "prompt_n_b": 77
+  },
+  "long_prompt_tokens": 4597,
+  "long_prefill_ms": 864.398,
+  "long_reuse_prompt_n": 77,
+  "long_a_letters": {
+   "letter_logprobs": {
+    "A": -0.45901836037815363,
+    "B": -3.82107722239112,
+    "C": -1.0748445081913338,
+    "D": -5.398205251585972
+   },
+   "pred": "A",
+   "margin": 0.6158261478131801,
+   "invalid": false
+  }
+ },
+ "summary": {
+  "model": "llama32_3b",
+  "q4_0_k_q4_0": true,
+  "q4_0_v_q4_0": true,
+  "q4_0_flash_attn_on": true,
+  "q4_0_n_swa_0": true,
+  "q4_0_kv_size_within_2pct": true,
+  "q4_0_answer_letter_found": true,
+  "kv_mib_log": 252.0,
+  "kv_mib_formula": 252.0,
+  "kv_rotation_q4_0": true,
+  "n_rot_k": 128,
+  "n_rot_v": 64,
+  "short_fresh_vs_cachehit_same_pred": true,
+  "short_fresh_vs_cachehit_max_diff": 0.08757837055433715,
+  "short_fresh_vs_nocache_same_pred": true,
+  "short_fresh_vs_nocache_max_diff": 0.0,
+  "long_fresh_vs_prefix_reuse_same_pred": true,
+  "long_fresh_vs_prefix_reuse_max_diff": 0.13222696055115812,
+  "long_prompt_tokens": 4597,
+  "long_reuse_prompt_n": 77,
+  "long_prefill_ms": 864.398
+ }
+}

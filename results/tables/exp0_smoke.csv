@@ -1,0 +1,5 @@
+model,q4_0_k_q4_0,q4_0_v_q4_0,q4_0_flash_attn_on,q4_0_n_swa_0,q4_0_kv_size_within_2pct,q4_0_answer_letter_found,kv_mib_log,kv_mib_formula,kv_rotation_q4_0,n_rot_k,n_rot_v,short_fresh_vs_cachehit_same_pred,short_fresh_vs_cachehit_max_diff,short_fresh_vs_nocache_same_pred,short_fresh_vs_nocache_max_diff,long_fresh_vs_prefix_reuse_same_pred,long_fresh_vs_prefix_reuse_max_diff,long_prompt_tokens,long_reuse_prompt_n,long_prefill_ms
+llama32_3b,True,True,True,True,True,True,252.0,252.0,True,128,64,True,0.08757837055433715,True,0.0,True,0.13222696055115812,4597.0,77.0,864.398
+qwen25_3b,True,True,True,True,True,True,81.0,81.0,True,128,64,True,0.07722465589874883,True,0.0,True,1.2809081627154724,4733.0,79.0,871.458
+phi4_mini,True,True,True,True,True,True,288.0,288.0,True,128,64,True,0.0715174674987793,True,0.0,True,0.13087378464555943,4528.0,72.0,977.909
+llama31_8b,True,True,True,True,True,True,288.0,288.0,True,128,64,,,,,,,,,

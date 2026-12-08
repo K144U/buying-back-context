@@ -1,0 +1,42 @@
+23:33:47 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:33:53 INFO server: ready: qwen25_3b (q4_0, ctx 8192) log=qwen25_3b_q4_0_c8192_smoke_20261208_233345.log
+23:33:54 INFO 00_smoke: qwen25_3b q4_0: KV 81.0 MiB (formula 81.0), rotation True, checks {'k_q4_0': True, 'v_q4_0': True, 'flash_attn_on': True, 'n_swa_0': True, 'kv_size_within_2pct': True, 'answer_letter_found': True}, top tokens [('D', -0.01), ('A', -5.0), ('B', -13.24), ('C', -14.69), ('E', -16.49)]
+23:33:56 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 20480 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:33:57 INFO server: ready: qwen25_3b (f16, ctx 20480) log=qwen25_3b_f16_c20480_determinism_20261208_233354.log
+23:33:59 INFO 00_smoke: qwen25_3b f16 short_fresh_vs_cachehit: {'same_pred': True, 'pred_a': 'C', 'pred_b': 'C', 'same_top_token': True, 'max_letter_logprob_diff': 0.07722465589874883, 'prompt_n_a': 877, 'prompt_n_b': 1}
+23:33:59 INFO 00_smoke: qwen25_3b f16 short_fresh_vs_nocache: {'same_pred': True, 'pred_a': 'C', 'pred_b': 'C', 'same_top_token': True, 'max_letter_logprob_diff': 0.0, 'prompt_n_a': 877, 'prompt_n_b': 877}
+23:33:59 INFO 00_smoke: qwen25_3b f16 long_fresh_vs_prefix_reuse: {'same_pred': True, 'pred_a': 'C', 'pred_b': 'C', 'same_top_token': True, 'max_letter_logprob_diff': 1.2809081627154724, 'prompt_n_a': 4733, 'prompt_n_b': 79}
+23:34:09 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:34:18 INFO server: ready: phi4_mini (q4_0, ctx 8192) log=phi4_mini_q4_0_c8192_smoke_20261208_233407.log
+23:34:18 INFO 00_smoke: phi4_mini q4_0: KV 288.0 MiB (formula 288.0), rotation True, checks {'k_q4_0': True, 'v_q4_0': True, 'flash_attn_on': True, 'n_swa_0': True, 'kv_size_within_2pct': True, 'answer_letter_found': True}, top tokens [('A', -0.0), ('D', -10.76), ('B', -11.59), ('C', -11.63), ('a', -14.35)]
+23:34:20 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:34:22 INFO server: ready: phi4_mini (f16, ctx 8192) log=phi4_mini_f16_c8192_determinism_20261208_233418.log
+23:34:24 INFO 00_smoke: phi4_mini f16 short_fresh_vs_cachehit: {'same_pred': True, 'pred_a': 'A', 'pred_b': 'A', 'same_top_token': True, 'max_letter_logprob_diff': 0.0715174674987793, 'prompt_n_a': 304, 'prompt_n_b': 1}
+23:34:24 INFO 00_smoke: phi4_mini f16 short_fresh_vs_nocache: {'same_pred': True, 'pred_a': 'A', 'pred_b': 'A', 'same_top_token': True, 'max_letter_logprob_diff': 0.0, 'prompt_n_a': 304, 'prompt_n_b': 304}
+23:34:24 INFO 00_smoke: phi4_mini f16 long_fresh_vs_prefix_reuse: {'same_pred': True, 'pred_a': 'C', 'pred_b': 'C', 'same_top_token': True, 'max_letter_logprob_diff': 0.13087378464555943, 'prompt_n_a': 4528, 'prompt_n_b': 72}
+23:34:32 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+23:34:36 INFO server: ready: llama31_8b (q4_0, ctx 8192) log=llama31_8b_q4_0_c8192_smoke_20261208_233430.log
+23:34:36 INFO 00_smoke: llama31_8b q4_0: KV 288.0 MiB (formula 288.0), rotation True, checks {'k_q4_0': True, 'v_q4_0': True, 'flash_attn_on': True, 'n_swa_0': True, 'kv_size_within_2pct': True, 'answer_letter_found': True}, top tokens [('A', -0.0), ('B', -9.48), ('C', -9.49), ('D', -10.13), ('a', -14.54)]
+23:34:36 INFO 00_smoke: exp0_smoke.csv:
+                                              0          1           2
+model                                 qwen25_3b  phi4_mini  llama31_8b
+q4_0_k_q4_0                                True       True        True
+q4_0_v_q4_0                                True       True        True
+q4_0_flash_attn_on                         True       True        True
+q4_0_n_swa_0                               True       True        True
+q4_0_kv_size_within_2pct                   True       True        True
+q4_0_answer_letter_found                   True       True        True
+kv_mib_log                                 81.0      288.0       288.0
+kv_mib_formula                             81.0      288.0       288.0
+kv_rotation_q4_0                           True       True        True
+n_rot_k                                     128        128         128
+n_rot_v                                      64         64          64
+short_fresh_vs_cachehit_same_pred          True       True         NaN
+short_fresh_vs_cachehit_max_diff       0.077225   0.071517         NaN
+short_fresh_vs_nocache_same_pred           True       True         NaN
+short_fresh_vs_nocache_max_diff             0.0        0.0         NaN
+long_fresh_vs_prefix_reuse_same_pred       True       True         NaN
+long_fresh_vs_prefix_reuse_max_diff    1.280908   0.130874         NaN
+long_prompt_tokens                       4733.0     4528.0         NaN
+long_reuse_prompt_n                        79.0       72.0         NaN
+long_prefill_ms                         871.458    977.909         NaN
