@@ -224,6 +224,8 @@ def main() -> None:
     ap.parse_args()
     cfg = C.load_config()
     log = C.get_logger("08_figures", cfg)
+    import logging
+    logging.getLogger("fontTools").setLevel(logging.WARNING)
     setup()
     for fn in (fig1, fig2, fig3):
         fn(cfg, log)
