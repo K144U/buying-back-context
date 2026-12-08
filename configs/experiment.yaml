@@ -108,6 +108,8 @@ server:
   ready_timeout_s: 300
   log_verbosity: 4              # b12977 default (3) hides the KV cache, n_swa and flash-attention lines
   n_probs: 50
+  n_predict: 4                  # only position 0 is scored; 4 tokens complete any UTF-8 character, else the
+                                # server drops the probabilities (seen with Qwen2.5 q4_0 on Hindi, 2026-12-09)
   temperature: 0
   assistant_prefill: "Answer: ("
 

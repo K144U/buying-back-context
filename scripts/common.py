@@ -575,7 +575,15 @@ def letter_of(token: str) -> str | None:
 
 
 def letter_scores(resp: dict) -> dict:
-    """Letter log-probabilities (variants combined by log-sum-exp), prediction, margin, invalid flag."""
+    """Letter log-probabilities (variants combined by log-sum-exp), prediction, margin, invalid flag.
+
+    A response without completion_probabilities (the server drops them when the
+    generated text ends inside an incomplete UTF-8 character) counts as invalid,
+    with no_probs=True, as PLAN.md says for 'no letter appears'.
+    """
+    if not resp.get("completion_probabilities"):
+        return {"letter_logprobs": {L: None for L in LETTERS}, "pred": None, "margin": None, "invalid": True,
+                "no_probs": True}
     acc: dict[str, list[float]] = {L: [] for L in LETTERS}
     for t in top_logprobs(resp):
         L = letter_of(t["token"])
@@ -590,9 +598,9 @@ def letter_scores(resp: dict) -> dict:
             lp[L] = None
     present = sorted(((v, L) for L, v in lp.items() if v is not None), reverse=True)
     if not present:
-        return {"letter_logprobs": lp, "pred": None, "margin": None, "invalid": True}
+        return {"letter_logprobs": lp, "pred": None, "margin": None, "invalid": True, "no_probs": False}
     margin = present[0][0] - present[1][0] if len(present) > 1 else None
-    return {"letter_logprobs": lp, "pred": present[0][1], "margin": margin, "invalid": False}
+    return {"letter_logprobs": lp, "pred": present[0][1], "margin": margin, "invalid": False, "no_probs": False}
 
 
 # --------------------------------------------------------------------------

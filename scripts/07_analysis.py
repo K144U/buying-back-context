@@ -73,6 +73,8 @@ def load_runs(cfg: dict) -> pd.DataFrame:
         if not side_f.exists() or "_pilot" in f.name:
             continue
         side = json.loads(side_f.read_text(encoding="utf-8"))
+        if side.get("suffix") not in ("", "_rerun"):
+            continue                       # check runs (--tag) are not results
         run = "rerun" if side.get("suffix") == "_rerun" else "main"
         for r in C.read_jsonl(f):
             rows.append({"model": side["model_id"], "kv": side["kv_type_k"], "script": side["script_name"],

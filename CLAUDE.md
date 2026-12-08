@@ -57,7 +57,8 @@ Update this list as work finishes. Add the date and time and one line on the out
 - [ ] Exp 1: llama-bench GPU speed
 - [ ] Exp 1: optional CPU-only laptop speed
 - [ ] Exp 2: KL runs (C1 512, C1 4096, C2) with null floor checks
-- [ ] Exp 3: pilot timing confirmed
+- [x] Exp 3: pilot timing confirmed. 2026-12-08 23:42: 0.03 to 0.6 s/question; full queue about 1 h (`scripts/run_exp3.ps1`).
+- Exp 3 note, 2026-12-09 00:23: Qwen2.5 q4_0 hin_Deva long crashed the scorer: the top token was an incomplete UTF-8 byte and the server drops probabilities then. Fix: `server.n_predict: 4` (only position 0 is scored); a missing-probabilities answer now counts as invalid (`no_probs`). Verified on two completed runs (`*_np4check.jsonl`): letter logprobs bit-identical 900/900, so runs done with n_predict 1 stand. Qwen2.5 q4_0 degrades strongly even in English (long eng acc f16 0.779, q8_0 0.777, q4_0 0.398, from the run sidecars): real result (Qwen2.5 key outliers), discuss in the paper.
 - [ ] Exp 3: 54 runs plus 18 null reruns
 - [ ] Analysis: task summary, DiD, KL summary
 - [ ] Figures 1 to 3, Tables I to III

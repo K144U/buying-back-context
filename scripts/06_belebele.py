@@ -55,8 +55,10 @@ def run_one(cfg: dict, srv: C.LlamaServer, wrap: dict, recs: list[dict], groups:
     by_p = {r["passage_key"]: r["passage"] for r in recs}
     out = []
 
+    n_predict = int(cfg["server"].get("n_predict", 1))
+
     def ask(prompt: str, fresh: bool) -> dict:
-        return srv.completion(prompt, n_predict=1, cache_prompt=not fresh)
+        return srv.completion(prompt, n_predict=n_predict, cache_prompt=not fresh)
 
     def record(r: dict, resp: dict, group, article, fresh: bool) -> dict:
         sc = C.letter_scores(resp)
@@ -65,7 +67,9 @@ def run_one(cfg: dict, srv: C.LlamaServer, wrap: dict, recs: list[dict], groups:
                 "gold_to_question_tokens": gap_tokens.get(r["qkey"]),
                 "gold": r["gold_letter"], "pred": sc["pred"], "correct": sc["pred"] == r["gold_letter"],
                 "letter_logprobs": sc["letter_logprobs"], "margin": sc["margin"], "invalid": sc["invalid"],
-                "top_token": C.top_logprobs(resp)[0]["token"],
+                "no_probs": sc["no_probs"],
+                "top_token": (C.top_logprobs(resp)[0]["token"] if not sc["no_probs"] else None),
+                "content": resp.get("content"),
                 "prompt_n": t.get("prompt_n"), "prompt_ms": t.get("prompt_ms"), "fresh_prefill": fresh,
                 "passage_replaced": r.get("passage_replaced", False)}
 
@@ -162,6 +166,7 @@ def main() -> None:
     ap.add_argument("--pilot", type=int, default=0, help="only N sampled questions (suffix _pilotN)")
     ap.add_argument("--rerun", action="store_true", help="f16 null rerun in a fresh server (suffix _rerun)")
     ap.add_argument("--ctx", type=int, help="override the server context (default: ctx_plan.csv long ctx)")
+    ap.add_argument("--tag", help="extra file suffix for check runs (ignored by 07_analysis.py)")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
 
@@ -182,6 +187,8 @@ def main() -> None:
     only = pilot_keys(cfg, [r["qkey"] for r in recs[scripts[0]]], a.pilot) if a.pilot else None
     n_expected = a.pilot or cfg["belebele"]["expected_questions"]
     suffix = "_rerun" if a.rerun else (f"_pilot{a.pilot}" if a.pilot else "")
+    if a.tag:
+        suffix += f"_{a.tag}"
     max_invalid = cfg.get("belebele_run", {}).get("max_invalid_rate", 0.05)
 
     bd = C.raw_dir(cfg) / "belebele"
@@ -224,6 +231,8 @@ def main() -> None:
                                             n_records=len(rows), accuracy=acc, invalid_rate=inv,
                                             elapsed_s=round(el, 1), s_per_question=round(el / len(rows), 3),
                                             n_probs=cfg["server"]["n_probs"], temperature=cfg["server"]["temperature"],
+                                            n_predict=int(cfg["server"].get("n_predict", 1)),
+                                            no_probs_count=sum(r["no_probs"] for r in rows),
                                             prefill=wrap["prefill"], pilot_n=a.pilot or None))
             log.info("%s: accuracy %.3f, invalid %.3f, %.0f s (%.2f s/question)", out.name, acc, inv, el, el / len(rows))
             C.check(inv <= max_invalid, f"{out.name}: invalid rate {inv:.3f} above {max_invalid}: inspect before going on")
