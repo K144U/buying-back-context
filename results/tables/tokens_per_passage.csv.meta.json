@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-08T20:22:11+05:30",
+  "time": "2026-12-08T21:56:16+05:30",
   "script": "02_tokens.py",
   "argv": [
     "scripts\\02_tokens.py",
     "--models",
-    "llama32_3b"
+    "llama31_8b"
   ],
-  "git_commit": "71fb8e2752a38170010cff419ba843fadd11ca25-dirty",
+  "git_commit": "89f0b6999fb34c26c131ef18a2bd53054c9db9bc",
   "machine": {
     "hostname": "TANK",
     "os": "Windows-11-10.0.26300-SP0",
@@ -21,6 +21,8 @@
   "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
   "raw_files": [
     "results\\raw\\tokens\\llama32_3b.json",
-    "results\\raw\\tokens\\qwen25_3b.json"
+    "results\\raw\\tokens\\qwen25_3b.json",
+    "results\\raw\\tokens\\phi4_mini.json",
+    "results\\raw\\tokens\\llama31_8b.json"
   ]
 }

@@ -1,0 +1,11 @@
+{
+ "model_id": "phi4_mini",
+ "pre": "<|user|>",
+ "post": "<|end|><|assistant|>",
+ "prefill": "Answer: (",
+ "built": "2026-12-08T20:29:40+05:30",
+ "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+ "gguf_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+ "bos_stripped": "",
+ "probe_prompt_tokens": 198
+}

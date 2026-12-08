@@ -1,0 +1,7 @@
+20:29:38 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 4096 -np 1 --cache-ram 0 --seed 20261208 --host 127.0.0.1 --port 8089
+20:29:40 INFO server: ready: phi4_mini (f16, ctx 4096) log=phi4_mini_f16_c4096_tokens_20261208_202936.log
+20:29:42 INFO 02_tokens: phi4_mini: wrapper frozen (pre 8 chars, post 20 chars, prompt_n check 198 == 198)
+20:30:01 INFO 02_tokens: phi4_mini eng_Latn: counted in 17 s
+20:30:25 INFO 02_tokens: phi4_mini hin_Deva: counted in 24 s
+20:30:41 INFO 02_tokens: phi4_mini hin_Latn: counted in 17 s
+20:30:42 INFO 02_tokens: wrote results\raw\tokens\phi4_mini.json

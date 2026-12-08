@@ -3,3 +3,7 @@ llama32_3b,long,11092,"{""eng_Latn"": 4621, ""hin_Deva"": 11092, ""hin_Latn"": 8
 llama32_3b,short,949,"{""eng_Latn"": 416, ""hin_Deva"": 949, ""hin_Latn"": 718}",2048,131072,128256,2048,True
 qwen25_3b,long,19594,"{""eng_Latn"": 4756, ""hin_Deva"": 19594, ""hin_Latn"": 8650}",20480,32768,151936,20480,True
 qwen25_3b,short,1638,"{""eng_Latn"": 411, ""hin_Deva"": 1638, ""hin_Latn"": 720}",3072,32768,151936,3072,True
+phi4_mini,long,7644,"{""eng_Latn"": 4554, ""hin_Deva"": 6843, ""hin_Latn"": 7644}",8192,131072,200064,8192,True
+phi4_mini,short,618,"{""eng_Latn"": 377, ""hin_Deva"": 552, ""hin_Latn"": 618}",2048,131072,200064,2048,True
+llama31_8b,long,11092,"{""eng_Latn"": 4621, ""hin_Deva"": 11092, ""hin_Latn"": 8490}",12288,131072,128256,12288,True
+llama31_8b,short,949,"{""eng_Latn"": 416, ""hin_Deva"": 949, ""hin_Latn"": 718}",2048,131072,128256,2048,True

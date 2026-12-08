@@ -1,0 +1,32 @@
+21:54:54 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 4096 -np 1 --cache-ram 0 --seed 20261208 --host 127.0.0.1 --port 8089
+21:55:09 INFO server: ready: llama31_8b (f16, ctx 4096) log=llama31_8b_f16_c4096_tokens_20261208_215452.log
+21:55:13 INFO 02_tokens: llama31_8b: wrapper frozen (pre 159 chars, post 57 chars, prompt_n check 231 == 231)
+21:55:23 INFO 02_tokens: llama31_8b eng_Latn: counted in 9 s
+21:55:37 INFO 02_tokens: llama31_8b hin_Deva: counted in 13 s
+21:55:49 INFO 02_tokens: llama31_8b hin_Latn: counted in 12 s
+21:55:50 INFO 02_tokens: wrote results\raw\tokens\llama31_8b.json
+21:56:16 INFO 02_tokens: tokens.csv (passages):
+     model   script  tokens  tok_per_own_word  t_ew  premium
+llama31_8b eng_Latn   47383             1.236 1.236    1.000
+llama31_8b hin_Deva  119869             2.664 3.127    2.530
+llama31_8b hin_Latn   90961             2.052 2.373    1.920
+llama32_3b eng_Latn   47383             1.236 1.236    1.000
+llama32_3b hin_Deva  119869             2.664 3.127    2.530
+llama32_3b hin_Latn   90961             2.052 2.373    1.920
+ phi4_mini eng_Latn   46922             1.224 1.224    1.000
+ phi4_mini hin_Deva   73380             1.631 1.914    1.564
+ phi4_mini hin_Latn   82369             1.859 2.149    1.755
+ qwen25_3b eng_Latn   48219             1.258 1.258    1.000
+ qwen25_3b hin_Deva  214510             4.767 5.596    4.449
+ qwen25_3b hin_Latn   92923             2.097 2.424    1.927
+21:56:16 INFO 02_tokens: ctx_plan.csv:
+     model  cond  max_prompt_tokens   ctx  n_ctx_train  fits
+llama32_3b  long              11092 12288       131072  True
+llama32_3b short                949  2048       131072  True
+ qwen25_3b  long              19594 20480        32768  True
+ qwen25_3b short               1638  3072        32768  True
+ phi4_mini  long               7644  8192       131072  True
+ phi4_mini short                618  2048       131072  True
+llama31_8b  long              11092 12288       131072  True
+llama31_8b short                949  2048       131072  True
+21:56:16 INFO 02_tokens: every model and script covered
