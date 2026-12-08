@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-08T23:41:53+05:30",
+  "script": "06_belebele.py",
+  "argv": [
+    "scripts\\06_belebele.py",
+    "--model",
+    "phi4_mini",
+    "--kv",
+    "f16",
+    "--pilot",
+    "100"
+  ],
+  "git_commit": "6ed66aca7474f6590a09abf364a848b3f0b4dcee-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "rule5": "hin_Deva short f16 accuracy >= 0.4"
+}

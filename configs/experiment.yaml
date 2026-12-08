@@ -21,6 +21,10 @@ paths:
   kld_dir: "results/kld"
   figures_dir: "figures"
 
+# Final model list (Exp 0, 2026-12-08 23:42): all three core models kept. Every one passed the
+# smoke checks (results/tables/exp0_smoke.csv) and selection rule 5 (results/tables/pilot.csv).
+final_models: [llama32_3b, qwen25_3b, phi4_mini]
+
 # Core models (Exp 0 to Exp 3). Swap per PLAN.md section 4.3 if a selection rule fails.
 # All GGUFs from bartowski, so every model has Q4_K_M from the same quantizer (imatrix).
 # sha256 = Hugging Face LFS hash; 00_check_env.py verifies the local file against it.
@@ -82,6 +86,9 @@ belebele:
     hin_Latn: "data/hin_Latn.jsonl"
   expected_questions: 900
   expected_passages: 488
+
+belebele_run:
+  max_invalid_rate: 0.05        # stop and inspect if more answers than this have no A-D letter
 
 pilot:
   n_questions: 100

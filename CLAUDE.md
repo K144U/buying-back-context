@@ -49,8 +49,8 @@ Update this list as work finishes. Add the date and time and one line on the out
 - [x] Phase 0: GGUFs downloaded, SHA256 recorded in `configs/experiment.yaml`. 2026-12-08 21:56: all four (bartowski Q4_K_M) match; `00_check_env.py` passes.
 - [x] Phase 0: Belebele eng_Latn, hin_Deva, hin_Latn downloaded and aligned (900 keys). 2026-12-08 20:04: revision c8e56b6, 900 keys and answers match, 488 passages. hin_Latn has 13 passages whose two questions carry different text (12 transliteration variants, 1 question carrying the Golf passage); one canonical text per passage, flagged `passage_replaced`, listed in `data/belebele/passage_fixes.json`. Mention in the paper's data section.
 - [x] Phase 0: git initialised, PLAN.md committed. 2026-12-08 19:59: commit 9a81474.
-- [ ] Exp 0: smoke tests pass for every model (q4_0 K and V in the log, flash attention on, n_swa 0)
-- [ ] Exp 0: pilot done, final model list written to `configs/experiment.yaml`
+- [x] Exp 0: smoke tests pass for every model (q4_0 K and V in the log, flash attention on, n_swa 0). 2026-12-08 23:34: `00_smoke.py`, all 4 models; KV size = formula exactly. Server runs at `-lv 4`. **b12977 rotates K/V before quantizing (q8_0/q4_0 only, not f16); kept on (default behaviour), recorded in sidecars; say so in the paper's method.** f16 determinism: full reprocess bit-identical; cache hit / prefix reuse moves letter logprobs up to 0.09 to 0.13 (Qwen long 1.28 on one letter), predicted letter unchanged.
+- [x] Exp 0: pilot done, final model list written to `configs/experiment.yaml`. 2026-12-08 23:42: `06_belebele.py --pilot 100`; hin_Deva short f16: Llama 0.62, Qwen 0.57, Phi 0.57, all pass rule 5; 0 invalid answers. `results/tables/pilot.csv`. Exp 3 is fast: 0.04 to 0.6 s/question.
 - [x] Exp 1: tokens, premium, t_ew. 2026-12-08 21:56: `02_tokens.py`, all 4 models; hin_Deva premium Qwen 4.45, Llama 2.53, Phi 1.56; chat wrappers frozen in `data/prompts/`; `ctx_plan.csv` written.
 - [ ] Exp 1: KV bytes per token (formula agrees with logs within 2%)
 - [ ] Exp 1: capacity table (including llama31_8b)
