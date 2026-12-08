@@ -1,0 +1,6 @@
+# Keep line endings stable: text in the repo and on checkout is LF.
+* text=auto eol=lf
+# Data and raw results are stored byte-exact (token counts and SHA256 depend on them).
+data/** -text
+results/raw/** -text
+*.gguf binary
