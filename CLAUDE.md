@@ -52,16 +52,16 @@ Update this list as work finishes. Add the date and time and one line on the out
 - [x] Exp 0: smoke tests pass for every model (q4_0 K and V in the log, flash attention on, n_swa 0). 2026-12-08 23:34: `00_smoke.py`, all 4 models; KV size = formula exactly. Server runs at `-lv 4`. **b12977 rotates K/V before quantizing (q8_0/q4_0 only, not f16); kept on (default behaviour), recorded in sidecars; say so in the paper's method.** f16 determinism: full reprocess bit-identical; cache hit / prefix reuse moves letter logprobs up to 0.09 to 0.13 (Qwen long 1.28 on one letter), predicted letter unchanged.
 - [x] Exp 0: pilot done, final model list written to `configs/experiment.yaml`. 2026-12-08 23:42: `06_belebele.py --pilot 100`; hin_Deva short f16: Llama 0.62, Qwen 0.57, Phi 0.57, all pass rule 5; 0 invalid answers. `results/tables/pilot.csv`. Exp 3 is fast: 0.04 to 0.6 s/question.
 - [x] Exp 1: tokens, premium, t_ew. 2026-12-08 21:56: `02_tokens.py`, all 4 models; hin_Deva premium Qwen 4.45, Llama 2.53, Phi 1.56; chat wrappers frozen in `data/prompts/`; `ctx_plan.csv` written.
-- [ ] Exp 1: KV bytes per token (formula agrees with logs within 2%)
-- [ ] Exp 1: capacity table (including llama31_8b)
-- [ ] Exp 1: llama-bench GPU speed
+- [x] Exp 1: KV bytes per token (formula agrees with logs within 2%). 2026-12-09 01:11: exact for all 12 (model, kv).
+- [x] Exp 1: capacity table (including llama31_8b). 2026-12-09 01:11: server check at the computed context passed for all 4 (all layers on GPU). Use the `dedicated` columns in the paper: the desktop's VRAM use changed between models (baseline 1871 to 211 MiB), so `this_machine` depends on the moment. Qwen2.5 is capped by its 32,768-token trained window at every cache type.
+- [x] Exp 1: llama-bench GPU speed. 2026-12-09 01:16: 216 rows, no failed points (`bench_gpu.csv`).
 - [ ] Exp 1: optional CPU-only laptop speed
-- [ ] Exp 2: KL runs (C1 512, C1 4096, C2) with null floor checks
+- [x] Exp 2: KL runs (C1 512, C1 4096, C2) with null floor checks. 2026-12-09 01:35: 27 cells, 81 rows; null KL exactly 0 everywhere (Fig. 2 caption must say so); q4_0 > q8_0 > null in every cell; base files deleted.
 - [x] Exp 3: pilot timing confirmed. 2026-12-08 23:42: 0.03 to 0.6 s/question; full queue about 1 h (`scripts/run_exp3.ps1`).
 - Exp 3 note, 2026-12-09 00:23: Qwen2.5 q4_0 hin_Deva long crashed the scorer: the top token was an incomplete UTF-8 byte and the server drops probabilities then. Fix: `server.n_predict: 4` (only position 0 is scored); a missing-probabilities answer now counts as invalid (`no_probs`). Verified on two completed runs (`*_np4check.jsonl`): letter logprobs bit-identical 900/900, so runs done with n_predict 1 stand. Qwen2.5 q4_0 degrades strongly even in English (long eng acc f16 0.779, q8_0 0.777, q4_0 0.398, from the run sidecars): real result (Qwen2.5 key outliers), discuss in the paper.
-- [ ] Exp 3: 54 runs plus 18 null reruns
-- [ ] Analysis: task summary, DiD, KL summary
-- [ ] Figures 1 to 3, Tables I to III
+- [x] Exp 3: 54 runs plus 18 null reruns. 2026-12-09 01:08: all 72 present; max invalid 0.026 (Qwen q4_0 hin_Deva long). f16 reruns: 0 flips (deterministic). Primary DiD (q4_0, long, flips): Llama and Phi positive (+5.0 to +9.6 pp, Holm p 0.0006); Qwen negative (-8.0, -7.4 pp) because q4_0 collapses Qwen in every script (hin_Latn long 0.23, chance 0.25): floor effect, say so. q8_0 flips 1 to 3%, small positive DiD for Phi and Qwen: H3 (within f16 noise floor) fails as written. Commit 5557048.
+- [x] Analysis: task summary, DiD, KL summary. 2026-12-09 01:35: `07_analysis.py`. Open: the Holm p-value choice (cluster-bootstrap p) needs Sankalp's OK; optional exploratory check of flips by f16 confidence (margin) not run yet.
+- [ ] Figures 1 to 3, Tables I to III. 2026-12-09 01:36: Figures 1 to 3 done (`figures/*.pdf`, checked by eye). Tables I to III (LaTeX) not built yet.
 - [ ] Results frozen (git tag `results-v1`)
 - [ ] Paper drafted
 - [ ] Finishing checklist done

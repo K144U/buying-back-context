@@ -1,0 +1,13 @@
+model,kv,bytes_per_token,kv_mib_formula_8192,kv_mib_log_8192,rel_err,within_2pct,k_type_log,v_type_log,kv_rotation
+llama32_3b,f16,114688.0,896.0,896.0,0.0,True,f16,f16,False
+llama32_3b,q8_0,60928.0,476.0,476.0,0.0,True,q8_0,q8_0,True
+llama32_3b,q4_0,32256.0,252.0,252.0,0.0,True,q4_0,q4_0,True
+qwen25_3b,f16,36864.0,288.0,288.0,0.0,True,f16,f16,False
+qwen25_3b,q8_0,19584.0,153.0,153.0,0.0,True,q8_0,q8_0,True
+qwen25_3b,q4_0,10368.0,81.0,81.0,0.0,True,q4_0,q4_0,True
+phi4_mini,f16,131072.0,1024.0,1024.0,0.0,True,f16,f16,False
+phi4_mini,q8_0,69632.0,544.0,544.0,0.0,True,q8_0,q8_0,True
+phi4_mini,q4_0,36864.0,288.0,288.0,0.0,True,q4_0,q4_0,True
+llama31_8b,f16,131072.0,1024.0,1024.0,0.0,True,f16,f16,False
+llama31_8b,q8_0,69632.0,544.0,544.0,0.0,True,q8_0,q8_0,True
+llama31_8b,q4_0,36864.0,288.0,288.0,0.0,True,q4_0,q4_0,True

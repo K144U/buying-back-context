@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -117,13 +118,24 @@ def fig1(cfg: dict, log) -> None:
             for k, x in zip(kvs, xs):
                 marker(ax, x, y0 + off[s], s, k, size=4.5)
     ax.set_xscale("log")
+    lo, hi = df[df.model.isin(models)].eew_per_gib.min(), df[df.model.isin(models)].eew_per_gib.max()
+    ticks = [t for t in [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000] if lo / 1.5 <= t <= hi * 1.5]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t // 1000}k" for t in ticks])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_yticks(range(len(models)))
     ax.set_yticklabels([MODEL_LABEL.get(m, m) for m in reversed(models)])
     ax.set_ylim(-0.6, len(models) - 0.4)
     ax.set_xlabel("English-equivalent words of context per GiB of KV cache (log scale)")
     style_axes(ax)
-    legends(ax, scripts, kvs, loc_scripts="upper left", loc_kv="upper left",
-            anchor_s=(1.0, 1.0), anchor_k=(1.0, 0.45))
+    hs = [Line2D([], [], linestyle="none", marker=SCRIPT_STYLE[s]["marker"], color=SCRIPT_STYLE[s]["color"],
+                 markersize=4.5, label=SCRIPT_STYLE[s]["label"]) for s in scripts]
+    hk = [Line2D([], [], linestyle="none", marker="o", color=MUTED, markersize=4.5,
+                 fillstyle=("full" if KV_FILL[k] == "full" else ("left" if KV_FILL[k] == "left" else "none")),
+                 markerfacecoloralt="white", label=k) for k in kvs]
+    hd = [Line2D([], [], color=MUTED, linestyle=(0, (2, 2)), linewidth=0.8, label="English, f16")]
+    ax.legend(handles=hs + hk + hd, loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=4,
+              handletextpad=0.3, columnspacing=0.9, fontsize=6.5)
     save(fig, "fig1_capacity.pdf", cfg, ["results/tables/capacity.csv"], log)
 
 
@@ -168,7 +180,8 @@ def fig2(cfg: dict, log) -> None:
     hk = [Line2D([], [], linestyle="none", marker="o", color=MUTED, markersize=5,
                  fillstyle=("full" if KV_FILL[k] == "full" else "left"), markerfacecoloralt="white", label=k)
           for k in ["q8_0", "q4_0"]]
-    hk.append(Line2D([], [], linestyle="none", marker="x", color=MUTED, markersize=4, label="f16 null"))
+    if len(null_zero) < len(rows):
+        hk.append(Line2D([], [], linestyle="none", marker="x", color=MUTED, markersize=4, label="f16 null"))
     ax.legend(handles=hk, loc="upper left", bbox_to_anchor=(1.0, 1.0), handletextpad=0.3, title="KV cache",
               title_fontsize=7)
     if null_zero:

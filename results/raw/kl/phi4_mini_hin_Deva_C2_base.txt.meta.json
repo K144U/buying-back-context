@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-09T01:32:21+05:30",
+  "script": "05_kl.py",
+  "argv": [
+    "scripts\\05_kl.py"
+  ],
+  "git_commit": "5557048fbfd9ee16675c8b826848aa10a6a2fabc",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "command_line": "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\bin\\llama-b12977\\llama-perplexity.exe -m D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf -f D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\data\\text\\hin_Deva.txt -c 1792 --chunks 8 -ngl 99 -fa on -ctk f16 -ctv f16 --seed 20261208 -lv 4 --kl-divergence-base D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\kld\\phi4_mini_hin_Deva_C2.kld",
+  "returncode": 0,
+  "elapsed_s": 13.9,
+  "mode": "base",
+  "kv_type": "f16",
+  "ctx": 1792,
+  "chunks": 8,
+  "kv_log": {
+    "k_type": "f16",
+    "k_mib": 112.0,
+    "v_type": "f16",
+    "v_mib": 112.0,
+    "kv_mib": 224.0,
+    "kv_buffer_mib": 224.0,
+    "n_rot_k": 0,
+    "n_rot_v": 0,
+    "kv_rotation": false,
+    "layers_on_gpu": 33,
+    "layers_total": 33,
+    "n_swa": 0,
+    "flash_attn": "enabled",
+    "n_ctx": 1792,
+    "n_ctx_train": 131072
+  },
+  "model": {
+    "model_id": "phi4_mini",
+    "model_name": "Phi-4-mini-instruct",
+    "hf_repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+    "gguf": "models\\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+    "sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "quant": "Q4_K_M"
+  },
+  "script_name": "hin_Deva",
+  "cond": "C2",
+  "chunks_planned": 8,
+  "base_file_estimate_gb": 2.86
+}

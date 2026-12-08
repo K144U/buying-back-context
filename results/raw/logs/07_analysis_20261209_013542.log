@@ -1,0 +1,13 @@
+01:35:49 INFO 07_analysis: wrote task_summary.csv (72 rows)
+01:35:49 INFO 07_analysis: wrote did.csv (108 rows)
+01:35:49 INFO 07_analysis: wrote kl_summary.csv (54 rows)
+01:35:49 INFO 07_analysis: wrote acc_by_distance.csv (108 rows)
+01:35:49 INFO 07_analysis: primary tests:
+     model hindi_script  delta_hindi  delta_english     did  ci_low  ci_high  p_boot  p_holm  p_paired
+llama32_3b     hin_Deva       0.1178         0.0678  0.0500  0.0232   0.0765  0.0002  0.0006    0.0003
+llama32_3b     hin_Latn       0.1267         0.0678  0.0589  0.0313   0.0870  0.0001  0.0006    0.0001
+ phi4_mini     hin_Deva       0.1489         0.0689  0.0800  0.0525   0.1076  0.0001  0.0006    0.0000
+ phi4_mini     hin_Latn       0.1644         0.0689  0.0956  0.0660   0.1244  0.0001  0.0006    0.0000
+ qwen25_3b     hin_Deva       0.4344         0.5144 -0.0800 -0.1271  -0.0322  0.0008  0.0016    0.0009
+ qwen25_3b     hin_Latn       0.4400         0.5144 -0.0744 -0.1233  -0.0258  0.0026  0.0026    0.0020
+01:35:49 INFO 07_analysis: results present (model, kv, run): [('llama32_3b', 'f16', 'main'), ('llama32_3b', 'f16', 'rerun'), ('llama32_3b', 'q4_0', 'main'), ('llama32_3b', 'q8_0', 'main'), ('phi4_mini', 'f16', 'main'), ('phi4_mini', 'f16', 'rerun'), ('phi4_mini', 'q4_0', 'main'), ('phi4_mini', 'q8_0', 'main'), ('qwen25_3b', 'f16', 'main'), ('qwen25_3b', 'f16', 'rerun'), ('qwen25_3b', 'q4_0', 'main'), ('qwen25_3b', 'q8_0', 'main')]

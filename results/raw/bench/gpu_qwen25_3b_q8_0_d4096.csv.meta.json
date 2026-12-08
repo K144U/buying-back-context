@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-09T01:12:59+05:30",
+  "script": "04_bench.py",
+  "argv": [
+    "scripts\\04_bench.py"
+  ],
+  "git_commit": "5557048fbfd9ee16675c8b826848aa10a6a2fabc",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "command_line": "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\bin\\llama-b12977\\llama-bench.exe -m D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Qwen2.5-3B-Instruct-Q4_K_M.gguf -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -p 512 -n 128 -d 4096 -r 3 -o csv",
+  "returncode": 0,
+  "ok": true,
+  "model": {
+    "model_id": "qwen25_3b",
+    "model_name": "Qwen2.5-3B-Instruct",
+    "hf_repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "gguf": "models\\Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+    "sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+    "quant": "Q4_K_M"
+  },
+  "kv_type": "q8_0",
+  "depth": 4096,
+  "cpu": false,
+  "threads": null,
+  "env_LLAMA_ATTN_ROT_DISABLE": null
+}

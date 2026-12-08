@@ -1,0 +1,86 @@
+{
+ "model_id": "qwen25_3b",
+ "dims": {
+  "arch": "qwen2",
+  "n_layer": 36,
+  "n_head": 16,
+  "n_head_kv": 2,
+  "key_length": 128,
+  "value_length": 128,
+  "n_ctx_train": 32768,
+  "vocab_size": 151936,
+  "embedding_length": 2048
+ },
+ "gguf_bytes": 1929903264,
+ "kv_logs": {
+  "f16": {
+   "k_type": "f16",
+   "k_mib": 144.0,
+   "v_type": "f16",
+   "v_mib": 144.0,
+   "kv_mib": 288.0,
+   "kv_buffer_mib": 288.0,
+   "n_rot_k": 0,
+   "n_rot_v": 0,
+   "kv_rotation": false,
+   "layers_on_gpu": 37,
+   "layers_total": 37,
+   "n_swa": 0,
+   "flash_attn": "enabled",
+   "n_ctx": 8192,
+   "n_ctx_train": 32768
+  },
+  "q8_0": {
+   "k_type": "q8_0",
+   "k_mib": 76.5,
+   "v_type": "q8_0",
+   "v_mib": 76.5,
+   "kv_mib": 153.0,
+   "kv_buffer_mib": 153.03,
+   "n_rot_k": 128,
+   "n_rot_v": 64,
+   "kv_rotation": true,
+   "layers_on_gpu": 37,
+   "layers_total": 37,
+   "n_swa": 0,
+   "flash_attn": "enabled",
+   "n_ctx": 8192,
+   "n_ctx_train": 32768
+  },
+  "q4_0": {
+   "k_type": "q4_0",
+   "k_mib": 40.5,
+   "v_type": "q4_0",
+   "v_mib": 40.5,
+   "kv_mib": 81.0,
+   "kv_buffer_mib": 81.02,
+   "n_rot_k": 128,
+   "n_rot_v": 64,
+   "kv_rotation": true,
+   "layers_on_gpu": 37,
+   "layers_total": 37,
+   "n_swa": 0,
+   "flash_attn": "enabled",
+   "n_ctx": 8192,
+   "n_ctx_train": 32768
+  }
+ },
+ "params_b": 3.09,
+ "vram": {
+  "baseline_mib": 1027,
+  "after_load_mib": 3122,
+  "kv_mib_at_1024": 36.0,
+  "total_mib": 8192,
+  "fixed_mib": 2059.0
+ },
+ "verify": {
+  "ctx": 32768,
+  "kv": "q4_0",
+  "loaded": true,
+  "n_ctx_log": 32768,
+  "used_mib": 3452,
+  "layers_on_gpu": 37,
+  "layers_total": 37,
+  "ok": true
+ }
+}

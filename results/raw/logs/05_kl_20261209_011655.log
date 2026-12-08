@@ -1,0 +1,245 @@
+01:17:01 INFO 05_kl: llama32_3b_eng_Latn_C1_512: ctx 512, 32 windows, base file about 2.1 GB
+01:17:14 INFO 05_kl:   base f16 done in 11 s
+01:17:21 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:17:28 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:17:35 INFO 05_kl:   null f16 done in 7 s
+01:17:35 INFO 05_kl:   deleted llama32_3b_eng_Latn_C1_512.kld
+01:17:35 INFO 05_kl: llama32_3b_eng_Latn_C1_4096: ctx 4096, 4 windows, base file about 2.1 GB
+01:17:49 INFO 05_kl:   base f16 done in 14 s
+01:17:58 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:18:06 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:18:14 INFO 05_kl:   null f16 done in 8 s
+01:18:14 INFO 05_kl:   deleted llama32_3b_eng_Latn_C1_4096.kld
+01:18:14 INFO 05_kl: llama32_3b_eng_Latn_C2: ctx 1024, 8 windows, base file about 1.0 GB
+01:18:20 INFO 05_kl:   base f16 done in 6 s
+01:18:25 INFO 05_kl:   q8_0 q8_0 done in 4 s
+01:18:29 INFO 05_kl:   q4_0 q4_0 done in 4 s
+01:18:34 INFO 05_kl:   null f16 done in 4 s
+01:18:34 INFO 05_kl:   deleted llama32_3b_eng_Latn_C2.kld
+01:18:34 INFO 05_kl: llama32_3b_hin_Deva_C1_512: ctx 512, 32 windows, base file about 2.1 GB
+01:18:44 INFO 05_kl:   base f16 done in 10 s
+01:18:52 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:18:59 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:19:06 INFO 05_kl:   null f16 done in 7 s
+01:19:06 INFO 05_kl:   deleted llama32_3b_hin_Deva_C1_512.kld
+01:19:06 INFO 05_kl: llama32_3b_hin_Deva_C1_4096: ctx 4096, 4 windows, base file about 2.1 GB
+01:19:21 INFO 05_kl:   base f16 done in 15 s
+01:19:29 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:19:37 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:19:45 INFO 05_kl:   null f16 done in 8 s
+01:19:45 INFO 05_kl:   deleted llama32_3b_hin_Deva_C1_4096.kld
+01:19:45 INFO 05_kl: llama32_3b_hin_Deva_C2: ctx 2816, 8 windows, base file about 2.9 GB
+01:20:01 INFO 05_kl:   base f16 done in 16 s
+01:20:11 INFO 05_kl:   q8_0 q8_0 done in 10 s
+01:20:21 INFO 05_kl:   q4_0 q4_0 done in 10 s
+01:20:31 INFO 05_kl:   null f16 done in 10 s
+01:20:31 INFO 05_kl:   deleted llama32_3b_hin_Deva_C2.kld
+01:20:31 INFO 05_kl: llama32_3b_hin_Latn_C1_512: ctx 512, 32 windows, base file about 2.1 GB
+01:20:42 INFO 05_kl:   base f16 done in 11 s
+01:20:50 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:20:57 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:21:04 INFO 05_kl:   null f16 done in 7 s
+01:21:04 INFO 05_kl:   deleted llama32_3b_hin_Latn_C1_512.kld
+01:21:04 INFO 05_kl: llama32_3b_hin_Latn_C1_4096: ctx 4096, 4 windows, base file about 2.1 GB
+01:21:17 INFO 05_kl:   base f16 done in 13 s
+01:21:25 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:21:33 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:21:41 INFO 05_kl:   null f16 done in 8 s
+01:21:41 INFO 05_kl:   deleted llama32_3b_hin_Latn_C1_4096.kld
+01:21:41 INFO 05_kl: llama32_3b_hin_Latn_C2: ctx 2048, 8 windows, base file about 2.1 GB
+01:21:54 INFO 05_kl:   base f16 done in 12 s
+01:22:00 INFO 05_kl:   q8_0 q8_0 done in 6 s
+01:22:07 INFO 05_kl:   q4_0 q4_0 done in 6 s
+01:22:13 INFO 05_kl:   null f16 done in 6 s
+01:22:13 INFO 05_kl:   deleted llama32_3b_hin_Latn_C2.kld
+01:22:19 INFO 05_kl: qwen25_3b_eng_Latn_C1_512: ctx 512, 32 windows, base file about 2.5 GB
+01:22:31 INFO 05_kl:   base f16 done in 12 s
+01:22:38 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:22:45 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:22:53 INFO 05_kl:   null f16 done in 7 s
+01:22:53 INFO 05_kl:   deleted qwen25_3b_eng_Latn_C1_512.kld
+01:22:53 INFO 05_kl: qwen25_3b_eng_Latn_C1_4096: ctx 4096, 4 windows, base file about 2.5 GB
+01:23:09 INFO 05_kl:   base f16 done in 16 s
+01:23:17 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:23:26 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:23:34 INFO 05_kl:   null f16 done in 8 s
+01:23:34 INFO 05_kl:   deleted qwen25_3b_eng_Latn_C1_4096.kld
+01:23:34 INFO 05_kl: qwen25_3b_eng_Latn_C2: ctx 1024, 8 windows, base file about 1.2 GB
+01:23:43 INFO 05_kl:   base f16 done in 9 s
+01:23:47 INFO 05_kl:   q8_0 q8_0 done in 4 s
+01:23:52 INFO 05_kl:   q4_0 q4_0 done in 4 s
+01:23:56 INFO 05_kl:   null f16 done in 4 s
+01:23:56 INFO 05_kl:   deleted qwen25_3b_eng_Latn_C2.kld
+01:23:56 INFO 05_kl: qwen25_3b_hin_Deva_C1_512: ctx 512, 32 windows, base file about 2.5 GB
+01:24:09 INFO 05_kl:   base f16 done in 12 s
+01:24:16 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:24:23 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:24:30 INFO 05_kl:   null f16 done in 7 s
+01:24:31 INFO 05_kl:   deleted qwen25_3b_hin_Deva_C1_512.kld
+01:24:31 INFO 05_kl: qwen25_3b_hin_Deva_C1_4096: ctx 4096, 4 windows, base file about 2.5 GB
+01:24:46 INFO 05_kl:   base f16 done in 15 s
+01:24:54 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:25:02 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:25:10 INFO 05_kl:   null f16 done in 8 s
+01:25:11 INFO 05_kl:   deleted qwen25_3b_hin_Deva_C1_4096.kld
+01:25:11 INFO 05_kl: qwen25_3b_hin_Deva_C2: ctx 4608, 8 windows, base file about 5.6 GB
+01:25:39 INFO 05_kl:   base f16 done in 29 s
+01:25:55 INFO 05_kl:   q8_0 q8_0 done in 16 s
+01:26:11 INFO 05_kl:   q4_0 q4_0 done in 16 s
+01:26:27 INFO 05_kl:   null f16 done in 16 s
+01:26:27 INFO 05_kl:   deleted qwen25_3b_hin_Deva_C2.kld
+01:26:27 INFO 05_kl: qwen25_3b_hin_Latn_C1_512: ctx 512, 32 windows, base file about 2.5 GB
+01:26:40 INFO 05_kl:   base f16 done in 12 s
+01:26:47 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:26:54 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:27:02 INFO 05_kl:   null f16 done in 7 s
+01:27:02 INFO 05_kl:   deleted qwen25_3b_hin_Latn_C1_512.kld
+01:27:02 INFO 05_kl: qwen25_3b_hin_Latn_C1_4096: ctx 4096, 4 windows, base file about 2.5 GB
+01:27:18 INFO 05_kl:   base f16 done in 16 s
+01:27:27 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:27:35 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:27:43 INFO 05_kl:   null f16 done in 8 s
+01:27:43 INFO 05_kl:   deleted qwen25_3b_hin_Latn_C1_4096.kld
+01:27:43 INFO 05_kl: qwen25_3b_hin_Latn_C2: ctx 2048, 8 windows, base file about 2.5 GB
+01:27:56 INFO 05_kl:   base f16 done in 13 s
+01:28:03 INFO 05_kl:   q8_0 q8_0 done in 7 s
+01:28:10 INFO 05_kl:   q4_0 q4_0 done in 7 s
+01:28:16 INFO 05_kl:   null f16 done in 7 s
+01:28:17 INFO 05_kl:   deleted qwen25_3b_hin_Latn_C2.kld
+01:28:24 INFO 05_kl: phi4_mini_eng_Latn_C1_512: ctx 512, 32 windows, base file about 3.3 GB
+01:28:46 INFO 05_kl:   base f16 done in 22 s
+01:28:55 INFO 05_kl:   q8_0 q8_0 done in 9 s
+01:29:04 INFO 05_kl:   q4_0 q4_0 done in 9 s
+01:29:13 INFO 05_kl:   null f16 done in 9 s
+01:29:13 INFO 05_kl:   deleted phi4_mini_eng_Latn_C1_512.kld
+01:29:13 INFO 05_kl: phi4_mini_eng_Latn_C1_4096: ctx 4096, 4 windows, base file about 3.3 GB
+01:29:33 INFO 05_kl:   base f16 done in 20 s
+01:29:44 INFO 05_kl:   q8_0 q8_0 done in 11 s
+01:29:54 INFO 05_kl:   q4_0 q4_0 done in 11 s
+01:30:05 INFO 05_kl:   null f16 done in 10 s
+01:30:05 INFO 05_kl:   deleted phi4_mini_eng_Latn_C1_4096.kld
+01:30:05 INFO 05_kl: phi4_mini_eng_Latn_C2: ctx 1024, 8 windows, base file about 1.6 GB
+01:30:14 INFO 05_kl:   base f16 done in 9 s
+01:30:20 INFO 05_kl:   q8_0 q8_0 done in 5 s
+01:30:26 INFO 05_kl:   q4_0 q4_0 done in 5 s
+01:30:31 INFO 05_kl:   null f16 done in 5 s
+01:30:31 INFO 05_kl:   deleted phi4_mini_eng_Latn_C2.kld
+01:30:31 INFO 05_kl: phi4_mini_hin_Deva_C1_512: ctx 512, 32 windows, base file about 3.3 GB
+01:30:47 INFO 05_kl:   base f16 done in 16 s
+01:30:57 INFO 05_kl:   q8_0 q8_0 done in 9 s
+01:31:06 INFO 05_kl:   q4_0 q4_0 done in 9 s
+01:31:15 INFO 05_kl:   null f16 done in 9 s
+01:31:15 INFO 05_kl:   deleted phi4_mini_hin_Deva_C1_512.kld
+01:31:16 INFO 05_kl: phi4_mini_hin_Deva_C1_4096: ctx 4096, 4 windows, base file about 3.3 GB
+01:31:36 INFO 05_kl:   base f16 done in 20 s
+01:31:46 INFO 05_kl:   q8_0 q8_0 done in 10 s
+01:31:57 INFO 05_kl:   q4_0 q4_0 done in 10 s
+01:32:07 INFO 05_kl:   null f16 done in 10 s
+01:32:07 INFO 05_kl:   deleted phi4_mini_hin_Deva_C1_4096.kld
+01:32:07 INFO 05_kl: phi4_mini_hin_Deva_C2: ctx 1792, 8 windows, base file about 2.9 GB
+01:32:21 INFO 05_kl:   base f16 done in 14 s
+01:32:29 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:32:37 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:32:45 INFO 05_kl:   null f16 done in 8 s
+01:32:45 INFO 05_kl:   deleted phi4_mini_hin_Deva_C2.kld
+01:32:45 INFO 05_kl: phi4_mini_hin_Latn_C1_512: ctx 512, 32 windows, base file about 3.3 GB
+01:33:00 INFO 05_kl:   base f16 done in 15 s
+01:33:10 INFO 05_kl:   q8_0 q8_0 done in 9 s
+01:33:19 INFO 05_kl:   q4_0 q4_0 done in 9 s
+01:33:28 INFO 05_kl:   null f16 done in 9 s
+01:33:28 INFO 05_kl:   deleted phi4_mini_hin_Latn_C1_512.kld
+01:33:28 INFO 05_kl: phi4_mini_hin_Latn_C1_4096: ctx 4096, 4 windows, base file about 3.3 GB
+01:33:46 INFO 05_kl:   base f16 done in 18 s
+01:33:57 INFO 05_kl:   q8_0 q8_0 done in 10 s
+01:34:07 INFO 05_kl:   q4_0 q4_0 done in 10 s
+01:34:17 INFO 05_kl:   null f16 done in 10 s
+01:34:17 INFO 05_kl:   deleted phi4_mini_hin_Latn_C1_4096.kld
+01:34:18 INFO 05_kl: phi4_mini_hin_Latn_C2: ctx 2048, 8 windows, base file about 3.3 GB
+01:34:33 INFO 05_kl:   base f16 done in 16 s
+01:34:42 INFO 05_kl:   q8_0 q8_0 done in 8 s
+01:34:50 INFO 05_kl:   q4_0 q4_0 done in 8 s
+01:34:58 INFO 05_kl:   null f16 done in 8 s
+01:34:58 INFO 05_kl:   deleted phi4_mini_hin_Latn_C2.kld
+01:34:58 INFO 05_kl: kl.csv:
+     model   script    cond  ctx       kv  mean_kld  same_top_p_pct  kl_per_eew
+llama32_3b eng_Latn C1_4096 4096 f16_null -0.000000         100.000   -0.000000
+llama32_3b eng_Latn C1_4096 4096     q4_0  0.013252          94.174    0.016382
+llama32_3b eng_Latn C1_4096 4096     q8_0  0.000428          98.730    0.000529
+llama32_3b eng_Latn  C1_512  512 f16_null  0.000000         100.000    0.000000
+llama32_3b eng_Latn  C1_512  512     q4_0  0.012854          94.473    0.015890
+llama32_3b eng_Latn  C1_512  512     q8_0  0.000413          98.885    0.000511
+llama32_3b eng_Latn      C2 1024 f16_null  0.000000         100.000    0.000000
+llama32_3b eng_Latn      C2 1024     q4_0  0.012010          94.227    0.014846
+llama32_3b eng_Latn      C2 1024     q8_0  0.000399          98.728    0.000493
+llama32_3b hin_Deva C1_4096 4096 f16_null -0.000000          99.988   -0.000000
+llama32_3b hin_Deva C1_4096 4096     q4_0  0.013553          94.272    0.042383
+llama32_3b hin_Deva C1_4096 4096     q8_0  0.000459          98.693    0.001435
+llama32_3b hin_Deva  C1_512  512 f16_null -0.000000         100.000   -0.000000
+llama32_3b hin_Deva  C1_512  512     q4_0  0.015214          93.738    0.047577
+llama32_3b hin_Deva  C1_512  512     q8_0  0.000491          98.762    0.001535
+llama32_3b hin_Deva      C2 2816 f16_null -0.000000         100.000   -0.000000
+llama32_3b hin_Deva      C2 2816     q4_0  0.015232          93.532    0.047634
+llama32_3b hin_Deva      C2 2816     q8_0  0.000484          98.756    0.001514
+llama32_3b hin_Latn C1_4096 4096 f16_null  0.000000          99.976    0.000000
+llama32_3b hin_Latn C1_4096 4096     q4_0  0.026186          89.851    0.062140
+llama32_3b hin_Latn C1_4096 4096     q8_0  0.000976          97.765    0.002316
+llama32_3b hin_Latn  C1_512  512 f16_null -0.000000         100.000   -0.000000
+llama32_3b hin_Latn  C1_512  512     q4_0  0.028015          89.301    0.066481
+llama32_3b hin_Latn  C1_512  512     q8_0  0.001024          97.598    0.002430
+llama32_3b hin_Latn      C2 2048 f16_null  0.000000          99.988    0.000000
+llama32_3b hin_Latn      C2 2048     q4_0  0.027191          89.748    0.064525
+llama32_3b hin_Latn      C2 2048     q8_0  0.000936          98.253    0.002221
+ phi4_mini eng_Latn C1_4096 4096 f16_null -0.000000         100.000   -0.000000
+ phi4_mini eng_Latn C1_4096 4096     q4_0  0.016471          93.686    0.020163
+ phi4_mini eng_Latn C1_4096 4096     q8_0  0.001415          98.119    0.001732
+ phi4_mini eng_Latn  C1_512  512 f16_null  0.000000          99.975    0.000000
+ phi4_mini eng_Latn  C1_512  512     q4_0  0.018015          93.137    0.022053
+ phi4_mini eng_Latn  C1_512  512     q8_0  0.001447          97.586    0.001771
+ phi4_mini eng_Latn      C2 1024 f16_null  0.000000         100.000    0.000000
+ phi4_mini eng_Latn      C2 1024     q4_0  0.015638          93.249    0.019143
+ phi4_mini eng_Latn      C2 1024     q8_0  0.001421          97.701    0.001739
+ phi4_mini hin_Deva C1_4096 4096 f16_null  0.000000          99.988    0.000000
+ phi4_mini hin_Deva C1_4096 4096     q4_0  0.036688          87.592    0.070235
+ phi4_mini hin_Deva C1_4096 4096     q8_0  0.001713          97.044    0.003279
+ phi4_mini hin_Deva  C1_512  512 f16_null  0.000000         100.000    0.000000
+ phi4_mini hin_Deva  C1_512  512     q4_0  0.036826          87.365    0.070499
+ phi4_mini hin_Deva  C1_512  512     q8_0  0.001714          96.777    0.003281
+ phi4_mini hin_Deva      C2 1792 f16_null -0.000000          99.986   -0.000000
+ phi4_mini hin_Deva      C2 1792     q4_0  0.034842          87.947    0.066701
+ phi4_mini hin_Deva      C2 1792     q8_0  0.001666          97.207    0.003189
+ phi4_mini hin_Latn C1_4096 4096 f16_null -0.000000          99.976   -0.000000
+ phi4_mini hin_Latn C1_4096 4096     q4_0  0.044777          83.940    0.096221
+ phi4_mini hin_Latn C1_4096 4096     q8_0  0.003582          95.029    0.007697
+ phi4_mini hin_Latn  C1_512  512 f16_null -0.000000         100.000   -0.000000
+ phi4_mini hin_Latn  C1_512  512     q4_0  0.042914          84.743    0.092217
+ phi4_mini hin_Latn  C1_512  512     q8_0  0.003791          95.184    0.008146
+ phi4_mini hin_Latn      C2 2048 f16_null -0.000000          99.988   -0.000000
+ phi4_mini hin_Latn      C2 2048     q4_0  0.039402          85.203    0.084670
+ phi4_mini hin_Latn      C2 2048     q8_0  0.003633          94.856    0.007807
+ qwen25_3b eng_Latn C1_4096 4096 f16_null -0.000000          99.988   -0.000000
+ qwen25_3b eng_Latn C1_4096 4096     q4_0  1.380433          50.635    1.736534
+ qwen25_3b eng_Latn C1_4096 4096     q8_0  0.001399          98.168    0.001760
+ qwen25_3b eng_Latn  C1_512  512 f16_null -0.000000         100.000   -0.000000
+ qwen25_3b eng_Latn  C1_512  512     q4_0  0.861326          63.652    1.083517
+ qwen25_3b eng_Latn  C1_512  512     q8_0  0.001449          97.868    0.001823
+ qwen25_3b eng_Latn      C2 1024 f16_null  0.000000         100.000    0.000000
+ qwen25_3b eng_Latn      C2 1024     q4_0  1.036397          59.198    1.303750
+ qwen25_3b eng_Latn      C2 1024     q8_0  0.001403          97.970    0.001765
+ qwen25_3b hin_Deva C1_4096 4096 f16_null  0.000000         100.000    0.000000
+ qwen25_3b hin_Deva C1_4096 4096     q4_0  1.353683          50.843    7.575553
+ qwen25_3b hin_Deva C1_4096 4096     q8_0  0.002064          98.095    0.011551
+ qwen25_3b hin_Deva  C1_512  512 f16_null  0.000000          99.988    0.000000
+ qwen25_3b hin_Deva  C1_512  512     q4_0  1.082186          56.936    6.056187
+ qwen25_3b hin_Deva  C1_512  512     q8_0  0.002291          97.880    0.012821
+ qwen25_3b hin_Deva      C2 4608 f16_null  0.000000          99.989    0.000000
+ qwen25_3b hin_Deva      C2 4608     q4_0  1.310626          51.900    7.334596
+ qwen25_3b hin_Deva      C2 4608     q8_0  0.001923          97.861    0.010762
+ qwen25_3b hin_Latn C1_4096 4096 f16_null  0.000000         100.000    0.000000
+ qwen25_3b hin_Latn C1_4096 4096     q4_0  1.912945          28.078    4.637411
+ qwen25_3b hin_Latn C1_4096 4096     q8_0  0.003348          95.506    0.008116
+ qwen25_3b hin_Latn  C1_512  512 f16_null  0.000000          99.988    0.000000
+ qwen25_3b hin_Latn  C1_512  512     q4_0  1.297434          40.527    3.145273
+ qwen25_3b hin_Latn  C1_512  512     q8_0  0.003909          95.074    0.009476
+ qwen25_3b hin_Latn      C2 2048 f16_null  0.000000         100.000    0.000000
+ qwen25_3b hin_Latn      C2 2048     q4_0  1.606121          33.969    3.893600
+ qwen25_3b hin_Latn      C2 2048     q8_0  0.003362          95.247    0.008150

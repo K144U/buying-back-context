@@ -1,0 +1,5 @@
+model,name,params_b,gguf_gib,vocab_size,n_layer,n_head,n_head_kv,head_dim_k,head_dim_v,n_ctx_train,kv_bytes_per_token_f16,cost_only
+llama32_3b,Llama-3.2-3B-Instruct,3.21,1.880692034959793,128256,28,24,8,128,128,131072,114688.0,False
+qwen25_3b,Qwen2.5-3B-Instruct,3.09,1.7973624765872955,151936,36,16,2,128,128,32768,36864.0,False
+phi4_mini,Phi-4-mini-instruct,3.84,2.3207391500473022,200064,32,24,8,128,128,131072,131072.0,False
+llama31_8b,Llama-3.1-8B-Instruct,8.03,4.5827955305576324,128256,32,32,8,128,128,131072,131072.0,True

@@ -1,0 +1,112 @@
+01:08:47 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:08:49 INFO server: ready: llama32_3b (f16, ctx 8192) log=llama32_3b_f16_c8192_kvbytes_20261209_010844.log
+01:08:49 INFO 03_kv_capacity: llama32_3b f16: log KV 896.00 MiB, formula 896.00 MiB
+01:08:51 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:08:53 INFO server: ready: llama32_3b (q8_0, ctx 8192) log=llama32_3b_q8_0_c8192_kvbytes_20261209_010849.log
+01:08:53 INFO 03_kv_capacity: llama32_3b q8_0: log KV 476.00 MiB, formula 476.00 MiB
+01:08:55 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:08:57 INFO server: ready: llama32_3b (q4_0, ctx 8192) log=llama32_3b_q4_0_c8192_kvbytes_20261209_010853.log
+01:08:58 INFO 03_kv_capacity: llama32_3b q4_0: log KV 252.00 MiB, formula 252.00 MiB
+01:09:03 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 1024 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:04 INFO server: ready: llama32_3b (f16, ctx 1024) log=llama32_3b_f16_c1024_vram_20261209_010901.log
+01:09:09 INFO 03_kv_capacity: llama32_3b: VRAM baseline 1871 MiB, after load 4114 MiB, fixed 2131 MiB
+01:09:11 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 126208 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:14 INFO server: ready: llama32_3b (q4_0, ctx 126208) log=llama32_3b_q4_0_c126208_capacity_check_20261209_010909.log
+01:09:17 INFO 03_kv_capacity: llama32_3b check at ctx 126208 (q4_0): {'ctx': 126208, 'kv': 'q4_0', 'loaded': True, 'n_ctx_log': 126208, 'used_mib': 7624, 'layers_on_gpu': 29, 'layers_total': 29, 'ok': True}
+01:09:25 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:26 INFO server: ready: qwen25_3b (f16, ctx 8192) log=qwen25_3b_f16_c8192_kvbytes_20261209_010923.log
+01:09:26 INFO 03_kv_capacity: qwen25_3b f16: log KV 288.00 MiB, formula 288.00 MiB
+01:09:28 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:30 INFO server: ready: qwen25_3b (q8_0, ctx 8192) log=qwen25_3b_q8_0_c8192_kvbytes_20261209_010926.log
+01:09:30 INFO 03_kv_capacity: qwen25_3b q8_0: log KV 153.00 MiB, formula 153.00 MiB
+01:09:32 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:34 INFO server: ready: qwen25_3b (q4_0, ctx 8192) log=qwen25_3b_q4_0_c8192_kvbytes_20261209_010930.log
+01:09:34 INFO 03_kv_capacity: qwen25_3b q4_0: log KV 81.00 MiB, formula 81.00 MiB
+01:09:39 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 1024 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:41 INFO server: ready: qwen25_3b (f16, ctx 1024) log=qwen25_3b_f16_c1024_vram_20261209_010937.log
+01:09:44 INFO 03_kv_capacity: qwen25_3b: VRAM baseline 1027 MiB, after load 3122 MiB, fixed 2059 MiB
+01:09:46 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 32768 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:09:48 INFO server: ready: qwen25_3b (q4_0, ctx 32768) log=qwen25_3b_q4_0_c32768_capacity_check_20261209_010944.log
+01:09:51 INFO 03_kv_capacity: qwen25_3b check at ctx 32768 (q4_0): {'ctx': 32768, 'kv': 'q4_0', 'loaded': True, 'n_ctx_log': 32768, 'used_mib': 3452, 'layers_on_gpu': 37, 'layers_total': 37, 'ok': True}
+01:10:00 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:02 INFO server: ready: phi4_mini (f16, ctx 8192) log=phi4_mini_f16_c8192_kvbytes_20261209_010958.log
+01:10:03 INFO 03_kv_capacity: phi4_mini f16: log KV 1024.00 MiB, formula 1024.00 MiB
+01:10:05 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:07 INFO server: ready: phi4_mini (q8_0, ctx 8192) log=phi4_mini_q8_0_c8192_kvbytes_20261209_011003.log
+01:10:07 INFO 03_kv_capacity: phi4_mini q8_0: log KV 544.00 MiB, formula 544.00 MiB
+01:10:09 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:11 INFO server: ready: phi4_mini (q4_0, ctx 8192) log=phi4_mini_q4_0_c8192_kvbytes_20261209_011007.log
+01:10:12 INFO 03_kv_capacity: phi4_mini q4_0: log KV 288.00 MiB, formula 288.00 MiB
+01:10:17 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 1024 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:19 INFO server: ready: phi4_mini (f16, ctx 1024) log=phi4_mini_f16_c1024_vram_20261209_011015.log
+01:10:22 INFO 03_kv_capacity: phi4_mini: VRAM baseline 1027 MiB, after load 3736 MiB, fixed 2581 MiB
+01:10:24 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 121600 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:27 INFO server: ready: phi4_mini (q4_0, ctx 121600) log=phi4_mini_q4_0_c121600_capacity_check_20261209_011022.log
+01:10:31 INFO 03_kv_capacity: phi4_mini check at ctx 121600 (q4_0): {'ctx': 121600, 'kv': 'q4_0', 'loaded': True, 'n_ctx_log': 121600, 'used_mib': 7626, 'layers_on_gpu': 33, 'layers_total': 33, 'ok': True}
+01:10:39 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:43 INFO server: ready: llama31_8b (f16, ctx 8192) log=llama31_8b_f16_c8192_kvbytes_20261209_011037.log
+01:10:43 INFO 03_kv_capacity: llama31_8b f16: log KV 1024.00 MiB, formula 1024.00 MiB
+01:10:45 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:48 INFO server: ready: llama31_8b (q8_0, ctx 8192) log=llama31_8b_q8_0_c8192_kvbytes_20261209_011043.log
+01:10:49 INFO 03_kv_capacity: llama31_8b q8_0: log KV 544.00 MiB, formula 544.00 MiB
+01:10:51 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 8192 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:10:54 INFO server: ready: llama31_8b (q4_0, ctx 8192) log=llama31_8b_q4_0_c8192_kvbytes_20261209_011049.log
+01:10:55 INFO 03_kv_capacity: llama31_8b q4_0: log KV 288.00 MiB, formula 288.00 MiB
+01:11:00 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk f16 -ctv f16 -c 1024 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:11:03 INFO server: ready: llama31_8b (f16, ctx 1024) log=llama31_8b_f16_c1024_vram_20261209_011058.log
+01:11:06 INFO 03_kv_capacity: llama31_8b: VRAM baseline 211 MiB, after load 5010 MiB, fixed 4671 MiB
+01:11:09 INFO server: starting: 'D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-server.exe' -m 'D:\my research papers\piyush2\mpcon2027-kv-hindi\models\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 85248 -np 1 --cache-ram 0 --seed 20261208 -lv 4 --host 127.0.0.1 --port 8089
+01:11:12 INFO server: ready: llama31_8b (q4_0, ctx 85248) log=llama31_8b_q4_0_c85248_capacity_check_20261209_011106.log
+01:11:15 INFO 03_kv_capacity: llama31_8b check at ctx 85248 (q4_0): {'ctx': 85248, 'kv': 'q4_0', 'loaded': True, 'n_ctx_log': 85248, 'used_mib': 7968, 'layers_on_gpu': 33, 'layers_total': 33, 'ok': True}
+01:11:16 INFO 03_kv_capacity: kv_bytes.csv:
+     model   kv  bytes_per_token  kv_mib_formula_8192  kv_mib_log_8192  within_2pct
+llama32_3b  f16         114688.0                896.0            896.0         True
+llama32_3b q8_0          60928.0                476.0            476.0         True
+llama32_3b q4_0          32256.0                252.0            252.0         True
+ qwen25_3b  f16          36864.0                288.0            288.0         True
+ qwen25_3b q8_0          19584.0                153.0            153.0         True
+ qwen25_3b q4_0          10368.0                 81.0             81.0         True
+ phi4_mini  f16         131072.0               1024.0           1024.0         True
+ phi4_mini q8_0          69632.0                544.0            544.0         True
+ phi4_mini q4_0          36864.0                288.0            288.0         True
+llama31_8b  f16         131072.0               1024.0           1024.0         True
+llama31_8b q8_0          69632.0                544.0            544.0         True
+llama31_8b q4_0          36864.0                288.0            288.0         True
+01:11:16 INFO 03_kv_capacity: capacity.csv (EEW per GiB, dedicated max EEW):
+     model   script   kv  eew_per_gib  dedicated_max_eew  dedicated_capped_by_ctx_train
+llama32_3b eng_Latn  f16       7574.0            42556.0                          False
+llama32_3b eng_Latn q8_0      14256.0            80106.0                          False
+llama32_3b eng_Latn q4_0      26929.0           106032.0                           True
+llama32_3b hin_Deva  f16       2994.0            16822.0                          False
+llama32_3b hin_Deva q8_0       5635.0            31665.0                          False
+llama32_3b hin_Deva q4_0      10645.0            41913.0                           True
+llama32_3b hin_Latn  f16       3945.0            22168.0                          False
+llama32_3b hin_Latn q8_0       7426.0            41728.0                          False
+llama32_3b hin_Latn q4_0      14028.0            55234.0                           True
+ qwen25_3b eng_Latn  f16      23154.0            26048.0                           True
+ qwen25_3b eng_Latn q8_0      43584.0            26048.0                           True
+ qwen25_3b eng_Latn q4_0      82326.0            26048.0                           True
+ qwen25_3b hin_Deva  f16       5205.0             5855.0                           True
+ qwen25_3b hin_Deva q8_0       9797.0             5855.0                           True
+ qwen25_3b hin_Deva q4_0      18506.0             5855.0                           True
+ qwen25_3b hin_Latn  f16      12015.0            13517.0                           True
+ qwen25_3b hin_Latn q8_0      22616.0            13517.0                           True
+ qwen25_3b hin_Latn q4_0      42720.0            13517.0                           True
+ phi4_mini eng_Latn  f16       6692.0            34661.0                          False
+ phi4_mini eng_Latn q8_0      12597.0            65245.0                          False
+ phi4_mini eng_Latn q4_0      23794.0           107074.0                           True
+ phi4_mini hin_Deva  f16       4279.0            22164.0                          False
+ phi4_mini hin_Deva q8_0       8055.0            41720.0                          False
+ phi4_mini hin_Deva q4_0      15215.0            68467.0                           True
+ phi4_mini hin_Latn  f16       3812.0            19745.0                          False
+ phi4_mini hin_Latn q8_0       7176.0            37167.0                          False
+ phi4_mini hin_Latn q4_0      13555.0            60995.0                           True
+llama31_8b eng_Latn  f16       6627.0            20798.0                          False
+llama31_8b eng_Latn q8_0      12474.0            39150.0                          False
+llama31_8b eng_Latn q4_0      23563.0            73950.0                          False
+llama31_8b hin_Deva  f16       2620.0             8221.0                          False
+llama31_8b hin_Deva q8_0       4931.0            15476.0                          False
+llama31_8b hin_Deva q4_0       9314.0            29232.0                          False
+llama31_8b hin_Latn  f16       3452.0            10834.0                          False
+llama31_8b hin_Latn q8_0       6498.0            20394.0                          False
+llama31_8b hin_Latn q4_0      12274.0            38522.0                          False

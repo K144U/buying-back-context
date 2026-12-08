@@ -1,0 +1,6 @@
+# D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\llama-bench.exe -m D:\my research papers\piyush2\mpcon2027-kv-hindi\models\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -p 512 -n 128 -d 4096 -r 3 -o csv
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8191 MiB):
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes, VRAM: 8191 MiB
+load_backend: loaded CUDA backend from D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\ggml-cuda.dll
+load_backend: loaded RPC backend from D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\ggml-rpc.dll
+load_backend: loaded CPU backend from D:\my research papers\piyush2\mpcon2027-kv-hindi\bin\llama-b12977\ggml-cpu-haswell.dll

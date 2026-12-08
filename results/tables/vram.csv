@@ -1,0 +1,5 @@
+model,baseline_mib,after_load_mib,kv_mib_at_1024,total_mib,fixed_mib,margin_mib,verify_ctx,verify_kv,verify_loaded,verify_n_ctx_log,verify_used_mib,verify_layers_on_gpu,verify_layers_total,verify_ok
+llama32_3b,1871,4114,112.0,8192,2131.0,307.2,126208,q4_0,True,126208,7624,29,29,True
+qwen25_3b,1027,3122,36.0,8192,2059.0,307.2,32768,q4_0,True,32768,3452,37,37,True
+phi4_mini,1027,3736,128.0,8192,2581.0,307.2,121600,q4_0,True,121600,7626,33,33,True
+llama31_8b,211,5010,128.0,8192,4671.0,307.2,85248,q4_0,True,85248,7968,33,33,True
