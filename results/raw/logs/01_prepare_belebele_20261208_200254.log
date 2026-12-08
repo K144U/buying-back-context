@@ -1,0 +1,4 @@
+20:02:54 INFO 01_prepare_belebele: eng_Latn: 900 rows, sha256 15af884c2b59
+20:02:54 INFO 01_prepare_belebele: hin_Deva: 900 rows, sha256 41d34aab7f8f
+20:02:54 INFO 01_prepare_belebele: hin_Latn: 900 rows, sha256 f93c3c827f38
+20:02:54 ERROR check: CHECK FAILED: hin_Latn: 13 passage keys have more than one text, e.g. ['https://en.wikibooks.org/wiki/Golf', 'https://en.wikibooks.org/wiki/High_School_Biology/Nature_of_Science']

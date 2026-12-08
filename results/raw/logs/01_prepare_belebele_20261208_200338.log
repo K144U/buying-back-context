@@ -1,0 +1,26 @@
+20:03:38 INFO 01_prepare_belebele: eng_Latn: 900 rows, sha256 15af884c2b59
+20:03:38 INFO 01_prepare_belebele: hin_Deva: 900 rows, sha256 41d34aab7f8f
+20:03:38 INFO 01_prepare_belebele: hin_Latn: 900 rows, sha256 f93c3c827f38
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Golf q[2]: text belongs to another passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn High_School_Biology/Nature_of_Science q[1]: text belongs to another passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn The_Cold_War/Hungarian_Revolution q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Wikijunior:How_Things_Work/Flush_Toilet q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Wikijunior:How_Things_Work/Laser q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Funeral_of_Pope_John_Paul_II_takes_place q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Gas_explosion_reported_in_Hammersmith,_London q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn German_judge_orders_life_sentence_for_nation%27s_%27first_Islamic-motivated_terror_attack%27 q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Golf_and_rugby_set_to_return_to_the_Olympic_Games q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Modern_radio_drama_Paranoria,_TX_releases_100th_episode q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Gambling q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Past_events/Wikimania_2018_Cape_Town_Guidebook q[2]: different transliteration of the same passage
+20:03:38 WARNING 01_prepare_belebele: passage fix: hin_Latn Phone_service q[2]: different transliteration of the same passage
+20:03:40 INFO 01_prepare_belebele: alignment OK: 900 questions, 488 passages, same keys and answers in eng_Latn, hin_Deva, hin_Latn
+20:03:40 INFO 01_prepare_belebele: long groups: 12 groups, sizes [40, 41], EEW per group 3013 to 3434
+20:03:40 INFO 01_prepare_belebele: wrote data\belebele\eng_Latn.jsonl (900 records)
+20:03:40 INFO 01_prepare_belebele: wrote data\belebele\hin_Deva.jsonl (900 records)
+20:03:40 INFO 01_prepare_belebele: wrote data\belebele\hin_Latn.jsonl (900 records)
+20:03:40 INFO 01_prepare_belebele: wrote data\text\eng_Latn.txt (488 passages, 233232 bytes)
+20:03:40 INFO 01_prepare_belebele: wrote data\text\hin_Deva.txt (488 passages, 592958 bytes)
+20:03:40 INFO 01_prepare_belebele: wrote data\text\hin_Latn.txt (488 passages, 265284 bytes)
+20:03:41 INFO 01_prepare_belebele: wrote data\long_groups.json
+20:03:41 INFO 01_prepare_belebele: EEW: 38331 words over 488 passages (mean 78.5 per passage)

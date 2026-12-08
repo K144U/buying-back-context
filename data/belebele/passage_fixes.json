@@ -1,0 +1,162 @@
+[
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikibooks.org/wiki/Golf",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "text also appears under another passage key",
+  "other_passage_keys": [
+   "https://en.wikibooks.org/wiki/High_School_Biology/Nature_of_Science"
+  ],
+  "kept_chars": 501,
+  "replaced_chars": 499
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikibooks.org/wiki/High_School_Biology/Nature_of_Science",
+  "kept_text_of_question": 2,
+  "replaced_questions": [
+   1
+  ],
+  "reason": "text also appears under another passage key",
+  "other_passage_keys": [
+   "https://en.wikibooks.org/wiki/Golf"
+  ],
+  "kept_chars": 435,
+  "replaced_chars": 499
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikibooks.org/wiki/The_Cold_War/Hungarian_Revolution",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 481,
+  "replaced_chars": 480
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikibooks.org/wiki/Wikijunior:How_Things_Work/Flush_Toilet",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 441,
+  "replaced_chars": 439
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikibooks.org/wiki/Wikijunior:How_Things_Work/Laser",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 627,
+  "replaced_chars": 625
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikinews.org/wiki/Funeral_of_Pope_John_Paul_II_takes_place",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 485,
+  "replaced_chars": 483
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikinews.org/wiki/Gas_explosion_reported_in_Hammersmith,_London",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 495,
+  "replaced_chars": 493
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikinews.org/wiki/German_judge_orders_life_sentence_for_nation%27s_%27first_Islamic-motivated_terror_attack%27",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 549,
+  "replaced_chars": 549
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikinews.org/wiki/Golf_and_rugby_set_to_return_to_the_Olympic_Games",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 618,
+  "replaced_chars": 614
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikinews.org/wiki/Modern_radio_drama_Paranoria,_TX_releases_100th_episode",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 501,
+  "replaced_chars": 502
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikivoyage.org/wiki/Gambling",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 557,
+  "replaced_chars": 557
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikivoyage.org/wiki/Past_events/Wikimania_2018_Cape_Town_Guidebook",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 478,
+  "replaced_chars": 482
+ },
+ {
+  "script": "hin_Latn",
+  "passage_key": "https://en.wikivoyage.org/wiki/Phone_service",
+  "kept_text_of_question": 1,
+  "replaced_questions": [
+   2
+  ],
+  "reason": "different transliteration of the same passage",
+  "other_passage_keys": [],
+  "kept_chars": 452,
+  "replaced_chars": 451
+ }
+]
