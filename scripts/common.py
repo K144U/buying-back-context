@@ -479,6 +479,9 @@ def parse_kv_log(text: str) -> dict:
     if m:
         info["n_rot_v"] = int(m.group(1))
     info["kv_rotation"] = "init_rotation" in text
+    m = re.search(r"offloaded\s+(\d+)/(\d+)\s+layers to GPU", text)
+    if m:
+        info["layers_on_gpu"], info["layers_total"] = int(m.group(1)), int(m.group(2))
     m = re.search(r"n_swa\s*=\s*(\d+)", text)
     if m:
         info["n_swa"] = int(m.group(1))
