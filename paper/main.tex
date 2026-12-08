@@ -1,0 +1,90 @@
+% Skeleton for the MPCON 2027 paper. Structure and page budget follow PLAN.md section 8.
+% Rule: every number comes from results/tables/. Every [bracket] is a placeholder.
+% Writing rules: simple language; no em dashes or en dashes as punctuation.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Buying Back Context: What a Quantized KV Cache\\Costs Hindi on 8\,GB Consumer Hardware}
+
+% Check on CMT whether review is blind. If it is, remove names before submitting.
+\author{\IEEEauthorblockN{Sankalp Pathak}
+\IEEEauthorblockA{\todo{Department}, Dr. A.P.J. Abdul Kalam Technical University (AKTU)\\
+Lucknow, India\\
+\todo{email}}}
+
+\maketitle
+
+\begin{abstract}
+\todo{150 to 200 words. Use the abstract skeleton in PLAN.md section 8. Fill every number from results/tables/.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+on-device language models, KV cache quantization, Hindi, tokenization, llama.cpp, efficient inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+% 0.7 page. Memory sets context on laptops. Hindi token premium. KV cache
+% quantization as the one-line fix. The question. Three contributions. Headline numbers.
+\todo{Introduction}
+
+\section{Background and Related Work}
+% 0.6 page.
+\subsection{The KV cache and its quantization in llama.cpp}
+\todo{q8\_0 and q4\_0 block formats; Ollama exposes f16, q8\_0, q4\_0 \cite{llamacpp,ollamafaq}}
+\subsection{The token tax}
+\todo{\cite{petrov2023tokenizers,ahia2023languages,arimbur2026indic,pramod2026efficiency}. Read ahia2023languages before citing a specific finding.}
+\subsection{Quantization across languages}
+\todo{\cite{marchisio2024quantization,soualhi2026quantization}}
+\subsection{KV cache compression and its evaluation}
+\todo{\cite{hooper2024kvquant,liu2024kivi,chen2026kvcore,disentangle2026kvlowres,dutta2024accuracy}}
+
+\section{Method}
+% 1.2 pages.
+\subsection{Hardware and software}
+\todo{RTX 3060 Ti 8 GB; llama.cpp build; flash attention on in every run}
+\subsection{Models}
+\todo{Table I}
+\subsection{Data}
+\todo{Belebele in eng\_Latn, hin\_Deva, hin\_Latn \cite{bandarkar2024belebele}; passages from FLORES-200 \cite{nllb2022}}
+\subsection{Cache settings}
+\todo{f16, q8\_0, q4\_0 for both K and V}
+\subsection{Metrics}
+\todo{EEW, t\_ew, premium; KL per token and per EEW; accuracy, flips, DiD}
+\subsection{Long-context construction}
+\todo{12 groups of 40 or 41 articles; questions about Article k}
+\subsection{Statistics}
+\todo{Wilson intervals; McNemar; cluster bootstrap over passages; Holm}
+
+\section{Results}
+% 2 pages.
+\subsection{Context cost}
+\todo{Fig. 1 and Table III}
+\subsection{Fidelity}
+\todo{Fig. 2}
+\subsection{Task accuracy and flips}
+\todo{Table II and Fig. 3}
+
+\section{Discussion and Practical Guidance}
+% 0.5 page.
+\todo{What a Hindi user on an 8 GB machine should set}
+
+\section{Limitations}
+% 0.25 page.
+\todo{See PLAN.md section 8, item VI}
+
+\section{Conclusion}
+% 0.15 page.
+\todo{Conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

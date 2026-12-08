@@ -1,0 +1,24 @@
+# Large or temporary files
+bin/
+models/
+*.gguf
+results/kld/
+*.kld
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

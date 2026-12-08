@@ -1,0 +1,158 @@
+% refs.bib for "Buying Back Context" (MPCON 2027)
+% All DOIs below were resolved on 8 December 2026. Author lists come from the
+% Crossref record (ACL Anthology papers) or the paper's own first page (arXiv).
+% Lines starting with % are comments and do not print.
+% STATUS tags: read = main text read; NOT READ IN FULL = read it before citing a
+% specific finding from it.
+
+% ---------------------------------------------------------------- token tax
+
+% STATUS: read
+@inproceedings{petrov2023tokenizers,
+  title     = {Language Model Tokenizers Introduce Unfairness Between Languages},
+  author    = {Petrov, Aleksandar and La Malfa, Emanuele and Torr, Philip H. S. and Bibi, Adel},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2305.15425}
+}
+
+% STATUS: NOT READ IN FULL
+@inproceedings{ahia2023languages,
+  title     = {Do All Languages Cost the Same? {T}okenization in the Era of Commercial Language Models},
+  author    = {Ahia, Orevaoghene and Kumar, Sachin and Gonen, Hila and Kasai, Jungo and Mortensen, David R. and Smith, Noah A. and Tsvetkov, Yulia},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {9904--9923},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.614}
+}
+
+% STATUS: read (preprint)
+@misc{arimbur2026indic,
+  title        = {The {Indic} Token Tax in 2026: Measuring Tokenizer Disparity and Its Cost for the Languages of {India}},
+  author       = {Arimbur, Johin Johny and Ghosh, Ankur Ashit and Sam, Shervin},
+  howpublished = {arXiv preprint arXiv:2611.13058},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2611.13058}
+}
+
+% STATUS: read (preprint; workshop paper per its acknowledgements)
+@misc{pramod2026efficiency,
+  title        = {Efficiency Measured in {E}nglish: Tokeniser Coverage Bounds Small Language Models on {Indic} Scripts},
+  author       = {Pramod, Anna},
+  howpublished = {arXiv preprint arXiv:2610.24818},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2610.24818}
+}
+
+% ------------------------------------------------ quantization across languages
+
+% STATUS: read
+@inproceedings{marchisio2024quantization,
+  title     = {How Does Quantization Affect Multilingual {LLM}s?},
+  author    = {Marchisio, Kelly and Dash, Saurabh and Chen, Hongyu and Aumiller, Dennis and {\"U}st{\"u}n, Ahmet and Hooker, Sara and Ruder, Sebastian},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
+  pages     = {15928--15947},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.findings-emnlp.935}
+}
+
+% STATUS: read (preprint)
+@misc{soualhi2026quantization,
+  title        = {The Multilingual Quantization Tax: Structural Collapse and Typological Fragility in Edge {SLMs}},
+  author       = {Soualhi, Mohammad Wathiq},
+  howpublished = {arXiv preprint arXiv:2608.09941},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2608.09941}
+}
+
+% -------------------------------------------------- KV cache quantization methods
+
+% STATUS: read
+@inproceedings{hooper2024kvquant,
+  title     = {{KVQuant}: Towards 10 Million Context Length {LLM} Inference with {KV} Cache Quantization},
+  author    = {Hooper, Coleman and Kim, Sehoon and Mohammadzadeh, Hiva and Mahoney, Michael W. and Shao, Yakun Sophia and Keutzer, Kurt and Gholami, Amir},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2401.18079}
+}
+
+% STATUS: read
+@inproceedings{liu2024kivi,
+  title     = {{KIVI}: A Tuning-Free Asymmetric 2bit Quantization for {KV} Cache},
+  author    = {Liu, Zirui and Yuan, Jiayi and Jin, Hongye and Zhong, Shaochen and Xu, Zhaozhuo and Braverman, Vladimir and Chen, Beidi and Hu, Xia},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2402.02750}
+}
+
+% ------------------------------------------------ KV compression across languages
+
+% STATUS: read (preprint)
+@misc{chen2026kvcore,
+  title        = {{KV-CoRE}: Benchmarking Data-Dependent Low-Rank Compressibility of {KV}-Caches in {LLMs}},
+  author       = {Chen, Jian and Wang, Zhuoran and Qin, Jiayu and Li, Ming and Wang, Meng and Chen, Changyou and Chen, Yin and Weng, Qizhen and Liu, Yirui},
+  howpublished = {arXiv preprint arXiv:2602.05929},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2602.05929}
+}
+
+% STATUS: README only (GitHub project, no paper link)
+@misc{disentangle2026kvlowres,
+  title        = {Cross-Lingual Calibration Bias in Low-Rank {KV}-Cache Compression for Low-Resource Languages},
+  author       = {{Disentangle Lab}},
+  howpublished = {\url{https://github.com/Disentangle-Lab/kv-cache-low-resources}},
+  note         = {GitHub repository, accessed Dec. 2026}
+}
+
+% ------------------------------------------------------- measuring compression
+
+% STATUS: read. Check whether a NeurIPS 2024 version exists and cite it if so.
+@misc{dutta2024accuracy,
+  title        = {Accuracy is Not All You Need},
+  author       = {Dutta, Abhinav and Krishnan, Sanjeev and Kwatra, Nipun and Ramjee, Ramachandran},
+  howpublished = {arXiv preprint arXiv:2407.09141},
+  year         = {2024},
+  doi          = {10.48550/arXiv.2407.09141}
+}
+
+% -------------------------------------------------------------------- data
+
+% STATUS: relevant sections read (dataset description, romanized variants, statistics)
+@inproceedings{bandarkar2024belebele,
+  title     = {The {Belebele} Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants},
+  author    = {Bandarkar, Lucas and Liang, Davis and Muller, Benjamin and Artetxe, Mikel and Shukla, Satya Narayan and Husa, Donald and Goyal, Naman and Krishnan, Abhinandan and Zettlemoyer, Luke and Khabsa, Madian},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {749--775},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.acl-long.44}
+}
+
+% STATUS: NOT READ IN FULL. Cite only as the source of FLORES-200.
+@misc{nllb2022,
+  title        = {No Language Left Behind: Scaling Human-Centered Machine Translation},
+  author       = {{NLLB Team}},
+  howpublished = {arXiv preprint arXiv:2207.04672},
+  year         = {2022},
+  doi          = {10.48550/arXiv.2207.04672}
+}
+
+% ---------------------------------------------------------------- software
+
+% TODO: put the exact llama.cpp build number used in the note.
+@misc{llamacpp,
+  title        = {llama.cpp: {LLM} Inference in {C/C++}},
+  author       = {Gerganov, Georgi and {llama.cpp contributors}},
+  howpublished = {\url{https://github.com/ggml-org/llama.cpp}},
+  note         = {Accessed Dec. 2026},
+  year         = {2026}
+}
+
+@misc{ollamafaq,
+  title        = {Ollama {FAQ}: How Can {I} Set the Quantization Type for the {K/V} Cache?},
+  author       = {{Ollama}},
+  howpublished = {\url{https://github.com/ollama/ollama/blob/main/docs/faq.md}},
+  note         = {Accessed Dec. 2026},
+  year         = {2026}
+}

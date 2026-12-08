@@ -1,0 +1,115 @@
+# Experiment configuration for "Buying Back Context" (see PLAN.md).
+# Fill every TODO in Phase 0. Scripts read this file; do not hardcode these values elsewhere.
+
+project: buying-back-context
+seed: 20261208
+
+machine:
+  gpu: "NVIDIA RTX 3060 Ti"
+  vram_gib: 8
+  vram_margin_gib: 0.3        # safety margin for the 8 GB capacity estimate
+
+paths:
+  llama_cpp_bin: "TODO: folder that holds llama-server, llama-bench, llama-perplexity"
+  models_dir: "models"
+  data_dir: "data"
+  results_dir: "results"
+  kld_dir: "results/kld"
+  figures_dir: "figures"
+
+# Core models (Exp 0 to Exp 3). Swap per PLAN.md section 4.3 if a selection rule fails.
+models:
+  - id: llama32_3b
+    name: "Llama-3.2-3B-Instruct"
+    gguf: "TODO: models/<file>.gguf"
+    hf_repo: "TODO"
+    sha256: "TODO"
+    quant: "Q4_K_M"
+    uses_chat_template: true
+  - id: qwen25_3b
+    name: "Qwen2.5-3B-Instruct"
+    gguf: "TODO: models/<file>.gguf"
+    hf_repo: "TODO"
+    sha256: "TODO"
+    quant: "Q4_K_M"
+    uses_chat_template: true
+  - id: phi4_mini
+    name: "Phi-4-mini-instruct"
+    gguf: "TODO: models/<file>.gguf"
+    hf_repo: "TODO"
+    sha256: "TODO"
+    quant: "Q4_K_M"
+    uses_chat_template: true
+
+# Cost-only model (Exp 1, and Exp 4 if time allows).
+cost_only_models:
+  - id: llama31_8b
+    name: "Llama-3.1-8B-Instruct"
+    gguf: "TODO: models/<file>.gguf"
+    hf_repo: "TODO"
+    sha256: "TODO"
+    quant: "Q4_K_M"
+
+# Backups, only if a core model fails a selection rule.
+backup_models:
+  - id: gemma3_4b
+    name: "Gemma-3-4B-it"
+    note: "sliding-window layers: measure KV memory from logs, not the formula"
+  - id: sarvam1
+    name: "Sarvam-1 (2B, base)"
+    note: "base model: no chat template; Indic tokenizer"
+
+kv_types: [f16, q8_0, q4_0]   # same type for K and V; never mixed
+flash_attn: "on"
+
+scripts: [eng_Latn, hin_Deva, hin_Latn]
+reference_script: eng_Latn
+
+belebele:
+  hf_repo: "facebook/belebele"
+  repo_type: "dataset"
+  files:
+    eng_Latn: "data/eng_Latn.jsonl"
+    hin_Deva: "data/hin_Deva.jsonl"
+    hin_Latn: "data/hin_Latn.jsonl"
+  expected_questions: 900
+  expected_passages: 488
+
+pilot:
+  n_questions: 100
+  min_hin_deva_accuracy: 0.40   # chance is 0.25
+
+long_context:
+  n_groups: 12                  # 488 passages -> groups of 40 or 41
+  shuffle_seed: 20261208
+  ctx_headroom_tokens: 512
+  ctx_round_to: 1024
+
+server:
+  host: "127.0.0.1"
+  port: 8089
+  parallel_slots: 1
+  n_probs: 50
+  temperature: 0
+  assistant_prefill: "Answer: ("
+
+kl:
+  c1_matched_tokens:
+    - {ctx: 512, chunks: 32}
+    - {ctx: 4096, chunks: 4}
+  c2_matched_content:
+    english_ctx: 1024
+    chunks: 8
+    round_to: 256
+  max_base_file_gb: 6           # halve chunks if the estimate is larger
+
+bench:
+  n_prompt: 512
+  n_gen: 128
+  depths: [0, 4096, 16384]
+  repetitions: 3
+
+analysis:
+  bootstrap_reps: 10000
+  ci_level: 0.95
+  primary_tests: "flips DiD, q4_0 vs f16, long condition, (hin_Deva, hin_Latn) minus eng_Latn, per model; Holm corrected"

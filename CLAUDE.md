@@ -1,0 +1,67 @@
+# CLAUDE.md: Buying Back Context (MPCON 2027 paper)
+
+Read PLAN.md before doing any work. It holds the study design, the run order and the paper outline. This file holds the working rules and the status list. At the start of each session, read the Status section below and continue from the first unchecked item.
+
+## Goal and deadline
+
+- **Paper:** "Buying Back Context: What a Quantized KV Cache Costs Hindi on 8 GB Consumer Hardware" (working title). Author: Sankalp Pathak.
+- **Question:** quantizing the KV cache (llama.cpp / Ollama q8_0 and q4_0) buys back the context that the tokenizer takes from Hindi users. What does it cost them in quality, compared with English, on the same content?
+- **Venue:** IEEE MPCON 2027, Indore. Paper deadline **Thursday 10 December 2026** on Microsoft CMT (check the exact cut-off time there). At most 6 pages, IEEE two-column.
+- **Results freeze:** Wednesday 9 December, 22:00 IST. No new runs on Thursday.
+
+## Machine
+
+- NVIDIA RTX 3060 Ti, 8 GB VRAM, Windows. All speed numbers in the paper come from this GPU (plus an optional CPU-only laptop run, labelled as such).
+- Write cross-platform Python: pathlib, no hardcoded path separators, `.exe` handled for Windows binaries.
+- Google Colab may be used for extra KL or task runs only. Keep every run of one model on one machine. Never report Colab speed.
+- Ask Sankalp for the llama.cpp binary folder and the models folder if `configs/experiment.yaml` still has placeholders.
+
+## Hard rules
+
+1. **Never invent, estimate or fill in a number for the paper.** Every number in `paper/` must trace to a file in `results/` written by a script in `scripts/`.
+2. Every run writes a JSON sidecar: command line, llama.cpp build, model file and SHA256, cache types, flash attention setting, context size, windows, seed, time, machine (PLAN.md section 12).
+3. Keep raw outputs (logs, raw JSON, per-question JSONL) in `results/raw/`. Never edit them by hand. Tables are always regenerated from raw outputs.
+4. Between compared runs, **only the KV cache type changes.** Same GGUF, same weight quantization, same prompts, same request order, flash attention on, same context size, same build.
+5. Matched K/V types only: f16/f16, q8_0/q8_0, q4_0/q4_0. No mixed types.
+6. Do not delete or overwrite results without asking. The one exception: KL base logit files (`results/kld/*.kld`) are deleted right after their comparison runs, because they are huge.
+7. If a check fails (alignment, KV size, null KL, invalid answers), stop and report. Do not silently skip configs.
+8. Commit PLAN.md to git before running Exp 3, so the hypotheses are fixed in advance.
+
+## Writing rules (for paper/ and any text drafted for Sankalp)
+
+- Simple language. Short sentences. Define a term the first time it appears.
+- **No em dashes or en dashes as punctuation.** Use commas, colons or periods. Hyphens inside compound words and paper titles are fine. In prose, write ranges as "17 to 19". Page ranges in `refs.bib` stay in normal BibTeX form (`pages = {749--775}`).
+- Every claim needs backing: a results file, a figure, or a checked reference in `paper/refs.bib`. Track this in `paper/claims.csv`.
+- Cite only entries in `paper/refs.bib`. Entries marked "not read in full" must be read before citing a specific finding from them.
+- Mark 2026 arXiv papers as preprints in the text where it matters.
+- Before submission, run the finishing checklist in PLAN.md section 13: simple language pass, reference check, claim-backing pass, AvoidAIWriting pass (`D:\AvoidAIWriting\SKILL.md`, or `SKILL.full.md`).
+
+## Layout
+
+See PLAN.md section 11. Scripts are numbered and run in order: `00_check_env.py` to `08_figures.py`, with shared code in `scripts/common.py`.
+
+## Status
+
+Update this list as work finishes. Add the date and time and one line on the outcome.
+
+- [ ] Phase 0: llama.cpp CUDA build downloaded, `--version` recorded
+- [ ] Phase 0: Python environment ready (requests, numpy, pandas, scipy, matplotlib, pyyaml, huggingface_hub, gguf)
+- [ ] Phase 0: GGUFs downloaded, SHA256 recorded in `configs/experiment.yaml`
+- [ ] Phase 0: Belebele eng_Latn, hin_Deva, hin_Latn downloaded and aligned (900 keys)
+- [ ] Phase 0: git initialised, PLAN.md committed
+- [ ] Exp 0: smoke tests pass for every model (q4_0 K and V in the log, flash attention on, n_swa 0)
+- [ ] Exp 0: pilot done, final model list written to `configs/experiment.yaml`
+- [ ] Exp 1: tokens, premium, t_ew
+- [ ] Exp 1: KV bytes per token (formula agrees with logs within 2%)
+- [ ] Exp 1: capacity table (including llama31_8b)
+- [ ] Exp 1: llama-bench GPU speed
+- [ ] Exp 1: optional CPU-only laptop speed
+- [ ] Exp 2: KL runs (C1 512, C1 4096, C2) with null floor checks
+- [ ] Exp 3: pilot timing confirmed
+- [ ] Exp 3: 54 runs plus 18 null reruns
+- [ ] Analysis: task summary, DiD, KL summary
+- [ ] Figures 1 to 3, Tables I to III
+- [ ] Results frozen (git tag `results-v1`)
+- [ ] Paper drafted
+- [ ] Finishing checklist done
+- [ ] Submitted on CMT, submitted PDF saved
