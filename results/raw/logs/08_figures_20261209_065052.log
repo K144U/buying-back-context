@@ -1,0 +1,4 @@
+06:50:55 INFO 08_figures: wrote figures\fig1_capacity.pdf
+06:50:55 INFO 08_figures: fig2: null KL is exactly 0 (not drawn on the log axis) for ['llama32_3b eng_Latn', 'llama32_3b hin_Deva', 'llama32_3b hin_Latn', 'qwen25_3b eng_Latn', 'qwen25_3b hin_Deva', 'qwen25_3b hin_Latn', 'phi4_mini eng_Latn', 'phi4_mini hin_Deva', 'phi4_mini hin_Latn']: say so in the caption
+06:50:56 INFO 08_figures: wrote figures\fig2_fidelity.pdf
+06:50:56 INFO 08_figures: wrote figures\fig3_did.pdf

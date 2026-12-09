@@ -106,7 +106,7 @@ def fig1(cfg: dict, log) -> None:
     models = [m["id"] for m in C.all_models(cfg, include_cost_only=True) if m["id"] in set(df.model)]
     scripts, kvs = cfg["scripts"], cfg["kv_types"]
     off = dict(zip(scripts, [0.22, 0.0, -0.22]))
-    fig, ax = plt.subplots(figsize=(COL_W, 0.62 * len(models) + 0.7))
+    fig, ax = plt.subplots(figsize=(COL_W, 0.5 * len(models) + 0.6))
     for i, m in enumerate(models):
         y0 = len(models) - 1 - i
         eng_f16 = df[(df.model == m) & (df.script == "eng_Latn") & (df.kv == "f16")].eew_per_gib.iloc[0]
@@ -152,7 +152,7 @@ def fig2(cfg: dict, log) -> None:
     models = [m for m in cfg["final_models"] if m in set(df.model)]
     scripts = cfg["scripts"]
     rows = [(m, s) for m in models for s in scripts if not df[(df.model == m) & (df.script == s)].empty]
-    fig, ax = plt.subplots(figsize=(COL_W, 0.2 * len(rows) + 0.9))
+    fig, ax = plt.subplots(figsize=(COL_W, 0.17 * len(rows) + 0.75))
     yt, yl = [], []
     null_zero = []
     for j, (m, s) in enumerate(rows):
@@ -206,7 +206,7 @@ def fig3(cfg: dict, log) -> None:
             "fig3: f16 rerun DiD is not exactly 0; draw it")
     comps = [c for c in ["q8_0", "q4_0"] if c in set(df.comparison)]
     hindi = [s for s in cfg["scripts"] if s != cfg["reference_script"]]
-    fig, ax = plt.subplots(figsize=(COL_W, 0.42 * len(models) * len(comps) + 0.8))
+    fig, ax = plt.subplots(figsize=(COL_W, 0.32 * len(models) * len(comps) + 0.7))
     yt, yl = [], []
     y = 0.0
     for m in models:
