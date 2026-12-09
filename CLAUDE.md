@@ -42,6 +42,8 @@ See PLAN.md section 11. Scripts are numbered and run in order: `00_check_env.py`
 
 ## Status
 
+Note, 2026-12-09: git history was rewritten to drop the co-author trailers and force-pushed to github.com/K144U/buying-back-context (public). Commit hashes quoted below are from before the rewrite; `results-v1` now points to 936f3c3. Commits from now on: author K144U, no co-author trailer.
+
 Update this list as work finishes. Add the date and time and one line on the outcome.
 
 - [x] Phase 0: llama.cpp CUDA build downloaded, `--version` recorded. 2026-12-08 20:02: b12977 (= v1.1.1, commit 1579b0254), win-cuda-12.4, in `bin/llama-b12977`; CUDA0 = RTX 3060 Ti seen. Note: llama-bench takes `-fa on` (not `-fa 1`); server runs with `--cache-ram 0 -np 1`.
