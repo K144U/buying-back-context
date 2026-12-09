@@ -49,8 +49,8 @@ def table1(cfg, td) -> str:
     scripts = cfg["scripts"]
     hindi = [s for s in scripts if s != cfg["reference_script"]]
     lines = [r"\begin{table*}[t]", r"\centering",
-             r"\caption{Models (all Q4\_K\_M weights). KV: bytes of K and V cache per token at f16. "
-             r"$t_{ew}$: passage tokens per English word. Premium: passage tokens over English tokens.}",
+             r"\caption{Models. KV: f16 cache per token. $t_{ew}$: tokens per English word. "
+             r"Premium: tokens relative to English.}",
              r"\label{tab:models}", r"\small",
              r"\begin{tabular}{l r r r r r r r " + "r " * len(scripts) + "r " * len(hindi) + "}",
              r"\toprule",
@@ -80,7 +80,7 @@ def table2(cfg, td) -> str:
     rr = ts[ts.run == "rerun"]
     C.check(len(rr) > 0, "no f16 null reruns in task_summary.csv")
     null_max = float(rr.flip_rate.max())
-    null_txt = ("the f16 rerun changed no answer (flip rate 0 in every cell)" if null_max == 0
+    null_txt = ("the f16 rerun changed no answer" if null_max == 0
                 else f"the f16 rerun flip rate is at most {100 * null_max:.1f}\\%")
 
     def get(m, kv, s, c, col):
@@ -88,10 +88,12 @@ def table2(cfg, td) -> str:
         C.check(len(x) == 1, f"task_summary: {m} {kv} {s} {c} has {len(x)} rows")
         return float(x[col].iloc[0])
 
+    nq = int(ts.n.iloc[0])
+    C.check(bool((ts.n == nq).all()), "runs differ in size")
     lines = [r"\begin{table*}[t]", r"\centering",
-             r"\caption{Belebele accuracy at f16 and the effect of the quantized cache (900 questions per cell, "
-             r"percent). $\Delta$: change in accuracy, in points. Flips: questions whose correctness changed. "
-             r"S: one passage. L: 40 to 41 passages. As a null check, " + null_txt + r".}",
+             r"\caption{Belebele accuracy at f16 and change under quantized caches (percent, %d questions per cell). "
+             r"$\Delta$: accuracy change in points. S: one passage. L: about 40 passages. "
+             % nq + null_txt[0].upper() + null_txt[1:] + r".}",
              r"\label{tab:task}", r"\small",
              r"\begin{tabular}{l l r r r r r r r r r r}", r"\toprule",
              r"& & \multicolumn{2}{c}{f16 accuracy} & \multicolumn{4}{c}{q8\_0} & \multicolumn{4}{c}{q4\_0} \\",
@@ -130,12 +132,9 @@ def table3(cfg, td) -> str:
         return float(x.tokens_per_s.iloc[0])
 
     lines = [r"\begin{table}[t]", r"\centering",
-             r"\caption{Speed on the RTX 3060 Ti (llama-bench, tokens per second, mean of 3). "
-             r"Prefill: %d-token prompt; decode: %d tokens; after %s or %s tokens already in the cache. "
-             r"TTFT: measured seconds to the first token for one 40-article prompt in Devanagari Hindi "
-             r"(median of 12 prompts). Divide tokens per second by $t_{ew}$ (Table~\ref{tab:models}) "
-             r"for English-equivalent words per second.}"
-             % (cfg["bench"]["n_prompt"], cfg["bench"]["n_gen"], thousands(lo), thousands(hi)),
+             r"\caption{GPU speed in tokens per second after %s and %s cached tokens, "
+             r"and time to first token (TTFT) for one long Devanagari prompt.}"
+             % (thousands(lo), thousands(hi)),
              r"\label{tab:speed}", r"\small", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{l l r r r r r}", r"\toprule",
              r"& & \multicolumn{2}{c}{Prefill} & \multicolumn{2}{c}{Decode} & \\",

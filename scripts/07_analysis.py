@@ -139,7 +139,7 @@ def boot_weights(cfg: dict, df: pd.DataFrame) -> tuple[np.ndarray, dict]:
 
 def p_two_sided(boot: np.ndarray) -> float:
     boot = boot[np.isfinite(boot)]
-    return max(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot))
+    return min(1.0, max(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot)))   # all-zero boot: 1
 
 
 def did_table(cfg: dict, df: pd.DataFrame) -> pd.DataFrame:

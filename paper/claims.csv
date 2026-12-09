@@ -1,0 +1,55 @@
+id,section,claim,kind,source,status
+C01,Abstract/IV.A,Devanagari premium 1.56 to 4.45 on the three core models,result,numbers.csv prem.min.deva prem.max.deva <- results/tables/tokens.csv,generated
+C02,Abstract/II.A,q8_0 holds 1.88x and q4_0 3.56x the tokens of f16 per byte,result,numbers.csv ratio.qeight ratio.qfour <- results/tables/kv_bytes.csv; matches 16/8.5 and 16/4.5 from the block formats,generated
+C03,Abstract/IV.A,Llama-3.1-8B holds 29232 EEW of Devanagari context with q4_0 on the 8 GB card; English f16 holds 20798,result,numbers.csv cap.llamaeight.deva.qfour cap.llamaeight.eng.f16 <- results/tables/capacity.csv (dedicated scenario),generated
+C04,Abstract/IV.C,q8_0 changes accuracy by -0.7 to +0.4 points in every script,result,numbers.csv qeight.dacc.min qeight.dacc.max <- results/tables/task_summary.csv,generated
+C05,Abstract/IV.C,q4_0 flips 5.0 to 9.6 points more Hindi answers than English on Llama and Phi (long),result,numbers.csv lp.did.min lp.did.max <- results/tables/did.csv (primary rows),generated
+C06,Abstract/IV.C,No extra loss of Hindi accuracy under q4_0 for Llama and Phi: accuracy DiD -1.1 to +0.7 and every 95% interval covers 0,result,numbers.csv lp.didacc.min lp.didacc.max; interval check in 10_numbers.py <- results/tables/did.csv,generated
+C07,Abstract/IV.C,Extra Hindi flips are tied to low-confidence answers (exploratory): adjusted DiD -2.8 to +1.0 with every interval covering 0,result,numbers.csv lp.adj.min lp.adj.max; interval check in 10_numbers.py <- results/tables/conf_did.csv,generated
+C08,Abstract/IV.B/IV.C,q4_0 breaks Qwen2.5-3B in every language,result,results/tables/kl.csv (C2 q4_0 KL > 1 nat per token in all scripts; same top token 34.0 to 59.2%) and task_summary.csv (English long 77.9 -> 39.8),generated
+C09,Abstract,We release code and per-question outputs,promise,repository not yet public: add the URL or drop the sentence before submission,OPEN
+C10,I,Same text can need up to 15 times as many tokens in one language as another,literature,petrov2023tokenizers (PLAN.md section 3: read),checked in PLAN
+C11,I,Hindi on FLORES-200: 1.57x tokens with GPT-4o and 4.43x with Qwen2.5,literature,arimbur2026indic (PLAN.md section 3: read; preprint),checked in PLAN
+C12,I,TinyLlama 2048-token window holds 1528 English words and 307 Devanagari words,literature,pramod2026efficiency (PLAN.md section 3: read; preprint),checked in PLAN
+C13,I,Ollama FAQ: q8_0 about half the memory of f16 with very small precision loss; q4_0 about a quarter with small to medium loss more noticeable at larger contexts,literature,ollamafaq (paraphrase of the FAQ; recheck the wording on Thursday),recheck
+C14,I/II.D,KV quantization methods evaluated on English-heavy benchmarks,literature,hooper2024kvquant liu2024kivi (PLAN.md section 3: Wikitext-2/C4/LongBench; CoQA/TruthfulQA/GSM8K/LongBench),checked in PLAN
+C15,I/II.C,Cross-language quantization studies quantize weights and activations not the KV cache,literature,marchisio2024quantization soualhi2026quantization (PLAN.md section 3),checked in PLAN
+C16,I/II.D,KV-CoRE uses low-rank compression on about 15 languages none Indic; non-English less sensitive than English on Qwen3-4B,literature,chen2026kvcore (PLAN.md section 3: read; preprint),checked in PLAN
+C17,I/II.D,Disentangle-Lab project studies low-rank KV compression for low-resource languages,literature,disentangle2026kvlowres (README only),checked in PLAN
+C18,II.A,q8_0 block = 32 values in 34 bytes (8.5 bits); q4_0 = 32 values in 18 bytes (4.5 bits); one scale per block,literature,llamacpp (ggml block formats); consistent with measured kv_bytes.csv,checked against results
+C19,II.A,Ollama offers exactly f16 q8_0 and q4_0 cache types,literature,ollamafaq,recheck
+C20,II.B,Petrov: unequal tokenization raises cost and latency and shrinks usable context,literature,petrov2023tokenizers,checked in PLAN
+C21,II.B,Ahia et al. studied the gap for commercial APIs (general mention only; no specific finding),literature,ahia2023languages (NOT READ IN FULL: general mention allowed; do not add a specific finding),checked in PLAN
+C22,II.B,Arimbur: nine tokenizers on 25 languages of India; priced as API cost,literature,arimbur2026indic,checked in PLAN
+C23,II.B,Pramod left the accuracy cost to future work,literature,pramod2026efficiency,checked in PLAN
+C24,II.C,Marchisio: non-Latin-script languages lose more; automatic metrics understate human-rated loss,literature,marchisio2024quantization,checked in PLAN
+C25,II.C,Soualhi: 4-bit weights on small models in eight languages including Hindi,literature,soualhi2026quantization,checked in PLAN
+C26,II.D,KVQuant: per-channel keys before RoPE and outlier handling; KIVI: 2-bit cache with keys per channel and values per token,literature,hooper2024kvquant liu2024kivi,checked in PLAN
+C27,II.D,KIVI counted needle-test haystack length in words,literature,liu2024kivi,checked in PLAN
+C28,II.D,Dutta: accuracy can hold while answers flip; proposes flips and KL,literature,dutta2024accuracy,checked in PLAN
+C29,II.D,First measurement of deployed KV cache quantization across languages and first for an Indic language,novelty,search of 8 Dec 2026 (PLAN.md section 3); rerun the search on Thursday,recheck
+C30,III.A,RTX 3060 Ti 8 GB; llama.cpp build 12977; Ryzen 7 5800X for the CPU run,setup,results/raw/env.json; numbers.csv build cpu.threads; bench_cpu.csv,generated
+C31,III.A,The build rotates K and V before storing them in q8_0/q4_0 by default; kept on and recorded,setup,server logs (init_rotation) in results/raw/logs; kv_rotation column of results/tables/kv_bytes.csv,checked against results
+C32,III.B,All models plain GQA with full KV cache in every layer (n_swa 0),setup,results/raw/exp0/*_smoke.json and results/tables/exp0_smoke.csv,checked against results
+C33,III.B,Each model scored well above chance on 100 Devanagari pilot questions,result,results/tables/pilot.csv (0.57 to 0.62; chance 0.25),checked against results
+C34,III.C,Belebele: 900 questions on 488 FLORES-200 passages in 122 variants; romanized Hindi by annotator transliteration,literature+data,bandarkar2024belebele nllb2022; numbers.csv questions passages,checked in PLAN
+C35,III.C,13 romanized passages with differing text; 13 questions flagged,result,numbers.csv latnfixed latnfixedq <- data/belebele/passage_fixes.json,generated
+C36,III.E,B_tok formula agrees exactly with the server log for every model and cache type,result,results/tables/kv_bytes.csv (rel_err 0 for all 12 rows),checked against results
+C37,III.E,0.3 GiB margin; llama-bench 512-token prefill and 128 tokens at depths 0/4096/16384 with 3 repetitions,design,configs/experiment.yaml (vram_margin_gib; bench),checked against config
+C38,III.E,KL conditions: C1 512x32 and 4096x4; C2 English 1024 tokens; others 1024 x premium rounded up to 256; 8 windows,design,configs/experiment.yaml (kl),checked against config
+C39,III.E,Letters from the top 50 tokens after the prefill Answer: (,design,configs/experiment.yaml (n_probs 50; assistant_prefill),checked against config
+C40,III.E,Invalid answers at most 2.6% of any run,result,numbers.csv invalidmax <- results/tables/task_summary.csv,generated
+C41,III.F,12 groups of 40 or 41 articles; same groups and order everywhere,design,numbers.csv groups articlesmin articlesmax <- data/long_groups.json,generated
+C42,III.G,10000 cluster-bootstrap resamples; Holm over 6 primary tests with bootstrap p; chosen after the runs; paired test agrees,design+result,numbers.csv reps holm.max paired.max <- configs/experiment.yaml results/tables/did.csv; decision recorded in CLAUDE.md,generated
+C43,III.G,f16 reruns changed no answer,result,results/tables/task_summary.csv (run rerun: flip_rate and answer_change_rate 0; checked in 10_numbers.py),generated
+C44,IV.A,Romanized Hindi cheaper than Devanagari on Llama and Qwen2.5 but dearer on Phi (H4 holds for 2 of 3 tokenizers),result,results/tables/tokens.csv (premium hin_Latn vs hin_Deva),checked against results
+C45,IV.A,Llama-3.2-3B and Phi-4-mini reach their 131072-token window with q4_0; Qwen2.5-3B capped at 32768 with every cache type,result,results/tables/capacity.csv dedicated_capped_by_ctx_train; numbers.csv ctxtrain.llama ctxtrain.qwen,checked against results
+C46,IV.A,Quantized cache adds 3 to 6% to TTFT; prefill 2 to 6% slower; decode at 16384 6 to 12% slower (29% Qwen),result,numbers.csv ttft.inc.* gpu.pp.slow.* gpu.tg.slow.* <- ttft.csv bench_gpu.csv,generated
+C47,IV.A,CPU: q8_0 prefill at 4096 depth 38 vs 113 tokens/s with f16; decode 6.5 to 6.8,result,numbers.csv cpu.* <- results/tables/bench_cpu.csv,generated
+C48,IV.B,Null KL exactly 0 in every cell; q4_0 KL 11 to 31 times q8_0 on Llama and Phi,result,numbers.csv kl.nullmax klqratio.* <- results/tables/kl.csv,generated
+C49,IV.B,H2 second part fails: Phi has the smallest premium but a per-EEW gap as large as Llama's (3.5 vs 3.2),result,numbers.csv kleewratio.phi.deva kleewratio.llama.deva prem.phi.deva prem.llama.deva,generated
+C50,IV.C,All models answer English far better than Hindi at f16,result,paper/tables/table2.tex <- results/tables/task_summary.csv,checked against results
+C51,IV.C,H3 fails as written: q8_0 flips 0.3 to 3.8% against an exact 0 null,result,numbers.csv qeight.flip.min qeight.flip.max <- results/tables/task_summary.csv,generated
+C52,IV.C,Qwen negative DiD is a floor effect: romanized long accuracy falls to 22.8% (chance 25%),result,numbers.csv acc.qwen.latn.long.qfour,generated
+C53,V,Romanized Hindi: lower f16 accuracy than Devanagari on every model and larger KL per token under q4_0,result,results/tables/task_summary.csv and kl.csv (C2 mean_kld hin_Latn > hin_Deva for all three models),checked against results
+C54,V,Phi vs Qwen premium difference is larger than what q8_0 gives (4.45/1.56 = 2.85 > 1.88),result,numbers.csv prem.phi.deva prem.qwen.deva ratio.qeight,checked against results

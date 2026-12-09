@@ -200,7 +200,11 @@ def fig3(cfg: dict, log) -> None:
         log.warning("fig3 skipped: no long-condition flip DiD yet")
         return
     models = [m for m in cfg["final_models"] if m in set(df.model)]
-    comps = [c for c in ["q8_0", "q4_0", "f16_rerun"] if c in set(df.comparison)]
+    # the f16 rerun DiD is exactly 0 (deterministic reruns): checked, stated in the caption, not drawn
+    rr = df[df.comparison == "f16_rerun"]
+    C.check(not rr.empty and bool((rr.did == 0).all() & (rr.ci_low == 0).all() & (rr.ci_high == 0).all()),
+            "fig3: f16 rerun DiD is not exactly 0; draw it")
+    comps = [c for c in ["q8_0", "q4_0"] if c in set(df.comparison)]
     hindi = [s for s in cfg["scripts"] if s != cfg["reference_script"]]
     fig, ax = plt.subplots(figsize=(COL_W, 0.42 * len(models) * len(comps) + 0.8))
     yt, yl = [], []

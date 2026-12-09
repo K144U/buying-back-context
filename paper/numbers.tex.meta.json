@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-09T06:18:18+05:30",
+  "script": "10_numbers.py",
+  "argv": [
+    "scripts\\10_numbers.py"
+  ],
+  "git_commit": "b02064742bad4b394214e1d4f77fc45fc59e9148-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "n_numbers": 684
+}
