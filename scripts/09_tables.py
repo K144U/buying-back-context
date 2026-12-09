@@ -50,8 +50,7 @@ def table1(cfg, td) -> str:
     scripts = cfg["scripts"]
     hindi = [s for s in scripts if s != cfg["reference_script"]]
     lines = [r"\begin{table*}[t]", r"\centering",
-             r"\caption{Models. KV: f16 cache per token. $t_{ew}$: tokens per English word. "
-             r"Premium: tokens relative to English.}",
+             r"\caption{Models with their f16 KV cache per token, tokens per English word ($t_{ew}$) and premium.}",
              r"\label{tab:models}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{l r r r r r r r " + "r " * len(scripts) + "r " * len(hindi) + "}",
              r"\toprule",
@@ -92,9 +91,7 @@ def table2(cfg, td) -> str:
     nq = int(ts.n.iloc[0])
     C.check(bool((ts.n == nq).all()), "runs differ in size")
     lines = [r"\begin{table*}[t]", r"\centering",
-             r"\caption{Belebele accuracy at f16 and change under quantized caches (percent, %d questions per cell). "
-             r"$\Delta$: accuracy change in points. S: one passage. L: about 40 passages. "
-             % nq + null_txt[0].upper() + null_txt[1:] + r".}",
+             r"\caption{Belebele accuracy at f16 and its change under quantized caches, in percent.}",
              r"\label{tab:task}", r"\small",
              r"\begin{tabular}{l l r r r r r r r r r r}", r"\toprule",
              r"& & \multicolumn{2}{c}{f16 accuracy} & \multicolumn{4}{c}{q8\_0} & \multicolumn{4}{c}{q4\_0} \\",
@@ -113,7 +110,10 @@ def table2(cfg, td) -> str:
                 cells += [num(100 * get(m, kv, s, c, "delta_accuracy"), signed=True) for c in ("short", "long")]
                 cells += [num(100 * get(m, kv, s, c, "flip_rate")) for c in ("short", "long")]
             lines.append(" & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    lines += [r"\bottomrule",
+              r"\multicolumn{12}{l}{\footnotesize %d questions per cell. S: one passage. L: about 40 passages. "
+              r"$\Delta$: change in points. %s.}" % (nq, null_txt[0].upper() + null_txt[1:]),
+              r"\end{tabular}", r"\end{table*}"]
     return "\n".join(lines) + "\n"
 
 
@@ -133,9 +133,7 @@ def table3(cfg, td) -> str:
         return float(x.tokens_per_s.iloc[0])
 
     lines = [r"\begin{table}[t]", r"\centering",
-             r"\caption{GPU speed in tokens per second after %s and %s cached tokens, "
-             r"and time to first token (TTFT) for one long Devanagari prompt.}"
-             % (thousands(lo), thousands(hi)),
+             r"\caption{GPU speed in tokens per second and time to first token (TTFT).}",
              r"\label{tab:speed}", r"\small", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{l l r r r r r}", r"\toprule",
              r"& & \multicolumn{2}{c}{Prefill} & \multicolumn{2}{c}{Decode} & \\",
@@ -152,7 +150,10 @@ def table3(cfg, td) -> str:
                      thousands(ts(m, kv, pp, lo)), thousands(ts(m, kv, pp, hi)),
                      num(ts(m, kv, tg, lo), 0), num(ts(m, kv, tg, hi), 0), ttft]
             lines.append(" & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    lines += [r"\bottomrule",
+              r"\multicolumn{7}{@{}p{0.97\columnwidth}@{}}{\footnotesize Column heads 0 and 16{,}384: tokens already "
+              r"in the cache. TTFT: one long Devanagari prompt.}",
+              r"\end{tabular}", r"\end{table}"]
     return "\n".join(lines) + "\n"
 
 

@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{GPU speed in tokens per second after 0 and 16{,}384 cached tokens, and time to first token (TTFT) for one long Devanagari prompt.}
+\caption{GPU speed in tokens per second and time to first token (TTFT).}
 \label{tab:speed}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -26,5 +26,6 @@ Llama-3.1-8B & f16 & 2{,}790 & 1{,}676 & 79 & 55 & n/a \\
  & q8\_0 & 2{,}724 & 1{,}621 & 77 & 49 & n/a \\
  & q4\_0 & 2{,}736 & 1{,}628 & 78 & 48 & n/a \\
 \bottomrule
+\multicolumn{7}{@{}p{0.97\columnwidth}@{}}{\footnotesize Column heads 0 and 16{,}384: tokens already in the cache. TTFT: one long Devanagari prompt.}
 \end{tabular}
 \end{table}
