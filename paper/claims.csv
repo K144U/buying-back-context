@@ -7,7 +7,7 @@ C05,Abstract/IV.C,q4_0 flips 5.0 to 9.6 points more Hindi answers than English o
 C06,Abstract/IV.C,No extra loss of Hindi accuracy under q4_0 for Llama and Phi: accuracy DiD -1.1 to +0.7 and every 95% interval covers 0,result,numbers.csv lp.didacc.min lp.didacc.max; interval check in 10_numbers.py <- results/tables/did.csv,generated
 C07,Abstract/IV.C,Extra Hindi flips are tied to low-confidence answers (exploratory): adjusted DiD -2.8 to +1.0 with every interval covering 0,result,numbers.csv lp.adj.min lp.adj.max; interval check in 10_numbers.py <- results/tables/conf_did.csv,generated
 C08,Abstract/IV.B/IV.C,q4_0 breaks Qwen2.5-3B in every language,result,results/tables/kl.csv (C2 q4_0 KL > 1 nat per token in all scripts; same top token 34.0 to 59.2%) and task_summary.csv (English long 77.9 -> 39.8),generated
-C09,Abstract,We release code and per-question outputs,promise,repository not yet public: add the URL or drop the sentence before submission,OPEN
+C09,Abstract,Code and per-question outputs at github.com/K144U/buying-back-context,repository,pushed 2026-12-09 (main and tag results-v1); check it is public before submission,done
 C10,I,Same text can need up to 15 times as many tokens in one language as another,literature,petrov2023tokenizers (PLAN.md section 3: read),checked in PLAN
 C11,I,Hindi on FLORES-200: 1.57x tokens with GPT-4o and 4.43x with Qwen2.5,literature,arimbur2026indic (PLAN.md section 3: read; preprint),checked in PLAN
 C12,I,TinyLlama 2048-token window holds 1528 English words and 307 Devanagari words,literature,pramod2026efficiency (PLAN.md section 3: read; preprint),checked in PLAN
