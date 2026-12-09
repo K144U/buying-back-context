@@ -28,6 +28,7 @@ import common as C
 MODEL_LABEL = {"llama32_3b": "Llama-3.2-3B", "qwen25_3b": "Qwen2.5-3B", "phi4_mini": "Phi-4-mini",
                "llama31_8b": "Llama-3.1-8B"}
 SCRIPT_LABEL = {"eng_Latn": "English", "hin_Deva": "Hindi (Deva.)", "hin_Latn": "Hindi (rom.)"}
+SCRIPT_SHORT = {"eng_Latn": "Eng.", "hin_Deva": "Deva.", "hin_Latn": "Rom."}
 
 
 def num(x: float, nd: int = 1, signed: bool = False) -> str:
@@ -51,14 +52,14 @@ def table1(cfg, td) -> str:
     lines = [r"\begin{table*}[t]", r"\centering",
              r"\caption{Models. KV: f16 cache per token. $t_{ew}$: tokens per English word. "
              r"Premium: tokens relative to English.}",
-             r"\label{tab:models}", r"\small",
+             r"\label{tab:models}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{l r r r r r r r " + "r " * len(scripts) + "r " * len(hindi) + "}",
              r"\toprule",
              r"& & & & & & & & \multicolumn{%d}{c}{$t_{ew}$} & \multicolumn{%d}{c}{Premium} \\" % (len(scripts), len(hindi)),
              r"\cmidrule(lr){9-%d} \cmidrule(lr){%d-%d}" % (8 + len(scripts), 9 + len(scripts), 8 + len(scripts) + len(hindi)),
-             "Model & Params (B) & Vocab & Layers & KV heads & Head size & KV (KiB/tok) & File (GiB) & "
-             + " & ".join(SCRIPT_LABEL[s] for s in scripts) + " & "
-             + " & ".join(SCRIPT_LABEL[s] for s in hindi) + r" \\", r"\midrule"]
+             r"Model & Params (B) & Vocab & Layers & KV heads & Head & KV (KiB/tok) & File (GiB) & "
+             + " & ".join(SCRIPT_SHORT[s] for s in scripts) + " & "
+             + " & ".join(SCRIPT_SHORT[s] for s in hindi) + r" \\", r"\midrule"]
     for _, r in mo.iterrows():
         t = tok[tok.model == r.model].set_index("script")
         C.check(set(scripts) <= set(t.index), f"tokens.csv lacks scripts for {r.model}")

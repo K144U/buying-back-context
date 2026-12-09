@@ -2,12 +2,13 @@
 \centering
 \caption{Models. KV: f16 cache per token. $t_{ew}$: tokens per English word. Premium: tokens relative to English.}
 \label{tab:models}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{l r r r r r r r r r r r r }
 \toprule
 & & & & & & & & \multicolumn{3}{c}{$t_{ew}$} & \multicolumn{2}{c}{Premium} \\
 \cmidrule(lr){9-11} \cmidrule(lr){12-13}
-Model & Params (B) & Vocab & Layers & KV heads & Head size & KV (KiB/tok) & File (GiB) & English & Hindi (Deva.) & Hindi (rom.) & Hindi (Deva.) & Hindi (rom.) \\
+Model & Params (B) & Vocab & Layers & KV heads & Head & KV (KiB/tok) & File (GiB) & Eng. & Deva. & Rom. & Deva. & Rom. \\
 \midrule
 Llama-3.2-3B & 3.21 & 128{,}256 & 28 & 8 & 128 & 112 & 1.88 & 1.24 & 3.13 & 2.37 & 2.53 & 1.92 \\
 Qwen2.5-3B & 3.09 & 151{,}936 & 36 & 2 & 128 & 36 & 1.80 & 1.26 & 5.60 & 2.42 & 4.45 & 1.93 \\
