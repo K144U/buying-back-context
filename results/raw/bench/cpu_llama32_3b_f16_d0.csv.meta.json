@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-09T06:03:40+05:30",
+  "script": "04_bench.py",
+  "argv": [
+    "scripts\\04_bench.py",
+    "--cpu"
+  ],
+  "git_commit": "a1f3c5cb032d326b4cb05e638de9f2ebf2065420-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "command_line": "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\bin\\llama-b12977\\llama-bench.exe -m D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf -ngl 0 -fa on -ctk f16 -ctv f16 -p 512 -n 128 -d 0 -r 3 -o csv -dev none -t 8",
+  "returncode": 0,
+  "ok": true,
+  "model": {
+    "model_id": "llama32_3b",
+    "model_name": "Llama-3.2-3B-Instruct",
+    "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "gguf": "models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+    "quant": "Q4_K_M"
+  },
+  "kv_type": "f16",
+  "depth": 0,
+  "cpu": true,
+  "threads": 8,
+  "env_LLAMA_ATTN_ROT_DISABLE": null
+}

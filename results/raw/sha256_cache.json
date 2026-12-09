@@ -5,5 +5,11 @@
  "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Qwen2.5-3B-Instruct-Q4_K_M.gguf|1929903264|1796741374": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
  "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf|2019377696|1796741463": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
  "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\microsoft_Phi-4-mini-instruct-Q4_K_M.gguf|2491874688|1796741970": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
- "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf|4920739232|1796747089": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\models\\Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf|4920739232|1796747089": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\models.csv|535|1796758875": "b38ab28af26291bfa4616e7647405a234e2abb7793c058d91c6aebeeb4070383",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\tokens.csv|2762|1796747150": "00992e0ebc4017f5c15338decc204af976638b7b91e0da06acd343c46ea671f1",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\task_summary.csv|12870|1796776784": "3e934b066ab4e33675d0adb92bcbf3e6ee8c187f6ba707caa3575bb828ebbca4",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\bench_gpu.csv|24039|1796759214": "ece3e7eced410b84e086bb1050d70f7acbf9502f5d682fa76e22a68bfe0f554d",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\ttft.csv|27024|1796758702": "6feb13be2966104ba555a6574b4812ce3ddba7e54421855d38f1e5f0a348ca31",
+ "D:\\my research papers\\piyush2\\mpcon2027-kv-hindi\\results\\tables\\ttft.csv|27024|1796776821": "96fc0440d90f6e80bb64ea82bfe20b9167080ed1578bfe115a240883a6184458"
 }

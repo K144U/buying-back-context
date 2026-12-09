@@ -6,8 +6,11 @@ GPU (default): for each model, cache type (matched K/V) and depth, one call
 failure without losing the others). Note: on b12977 llama-bench takes
 '-fa on', not '-fa 1'.
 
-CPU (--cpu): one model, -ngl 0 -t <physical cores>, f16 and q8_0, depths 0 and
-4096. Only on the laptop, plugged in, performance power mode.
+CPU (--cpu): one model, -ngl 0 -dev none -t <physical cores>, f16 and q8_0,
+depths 0 and 4096. '-dev none' hides the GPU from the CUDA build, so no layer
+and no large-batch matmul runs on it (with -ngl 0 alone, llama.cpp still sends
+big prompt batches to the GPU). Run on the study desktop (Ryzen 7 5800X, 8
+cores), nothing else running; the paper labels it CPU-only.
 
 Tokens per second become English-equivalent words per second by dividing by
 t_ew (tokens.csv, passages), per script.
@@ -45,11 +48,13 @@ def run_bench(cfg: dict, m: dict, kv: str, depth: int, cpu: bool, threads: int, 
             "-ctk", kv, "-ctv", kv, "-p", str(b["n_prompt"]), "-n", str(b["n_gen"]),
             "-d", str(depth), "-r", str(b["repetitions"]), "-o", "csv"]
     if cpu:
-        args += ["-t", str(threads)]
+        args += ["-dev", "none", "-t", str(threads)]
     log.info("%s", " ".join(args))
     p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace")
     out_csv.with_suffix(".log").write_text("# " + " ".join(args) + "\n" + p.stderr, encoding="utf-8")
     ok = p.returncode == 0 and "avg_ts" in p.stdout
+    if ok and cpu:
+        C.check(int(pd.read_csv(io.StringIO(p.stdout)).n_gpu_layers.max()) == 0, f"{m['id']} {kv}: CPU run used GPU layers")
     if ok:
         out_csv.write_text(p.stdout, encoding="utf-8", newline="\n")
     C.write_sidecar(out_csv, C.run_meta(cfg, command_line=" ".join(args), returncode=p.returncode, ok=ok,
@@ -65,7 +70,7 @@ def run_bench(cfg: dict, m: dict, kv: str, depth: int, cpu: bool, threads: int, 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="*", help="default: GPU all models; CPU the first core model")
-    ap.add_argument("--cpu", action="store_true", help="CPU-only run (laptop)")
+    ap.add_argument("--cpu", action="store_true", help="CPU-only run (GPU hidden with -dev none)")
     ap.add_argument("--threads", type=int, help="CPU threads (default: physical cores)")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
@@ -108,7 +113,7 @@ def main() -> None:
             base = {"model": mid, "kv": r.type_k, "kv_v": r.type_v, "depth": int(r.n_depth), "test": test,
                     "tokens_per_s": float(r.avg_ts), "tokens_per_s_sd": float(r.stddev_ts),
                     "n_gpu_layers": int(r.n_gpu_layers), "flash_attn": r.flash_attn, "threads": int(r.n_threads),
-                    "build": r.get("build_number")}
+                    "devices": r.get("devices"), "build": r.get("build_number")}
             for _, t in tok[tok.model == mid].iterrows():
                 rows.append({**base, "script": t.script, "t_ew": t.t_ew, "eew_per_s": base["tokens_per_s"] / t.t_ew})
     failed = [s for s in status if not s["ok"]]

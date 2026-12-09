@@ -105,8 +105,10 @@ def build_ttft(cfg: dict, log) -> None:
         for m in C.all_models(cfg, include_cost_only=True):
             if f.name.startswith(m["id"] + "_"):
                 model = m["id"]
-                kv, script = f.name[len(model) + 1:-len("_long.jsonl")].split("_", 1)
-        if model is None:
+                rest = f.name[len(model) + 1:-len("_long.jsonl")]
+                kv = next((k for k in cfg["kv_types"] if rest.startswith(k + "_")), None)   # kv names hold "_"
+                script = rest[len(kv) + 1:] if kv else None
+        if model is None or kv is None or script not in cfg["scripts"]:
             continue
         for r in C.read_jsonl(f):
             if r["fresh_prefill"]:

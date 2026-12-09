@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Models (all Q4\_K\_M weights). KV: bytes of K and V cache per token at f16. $t_{ew}$: passage tokens per English word. Premium: passage tokens over English tokens.}
+\label{tab:models}
+\small
+\begin{tabular}{l r r r r r r r r r r r r }
+\toprule
+& & & & & & & & \multicolumn{3}{c}{$t_{ew}$} & \multicolumn{2}{c}{Premium} \\
+\cmidrule(lr){9-11} \cmidrule(lr){12-13}
+Model & Params (B) & Vocab & Layers & KV heads & Head size & KV (KiB/tok) & File (GiB) & English & Hindi (Deva.) & Hindi (rom.) & Hindi (Deva.) & Hindi (rom.) \\
+\midrule
+Llama-3.2-3B & 3.21 & 128{,}256 & 28 & 8 & 128 & 112 & 1.88 & 1.24 & 3.13 & 2.37 & 2.53 & 1.92 \\
+Qwen2.5-3B & 3.09 & 151{,}936 & 36 & 2 & 128 & 36 & 1.80 & 1.26 & 5.60 & 2.42 & 4.45 & 1.93 \\
+Phi-4-mini & 3.84 & 200{,}064 & 32 & 8 & 128 & 128 & 2.32 & 1.22 & 1.91 & 2.15 & 1.56 & 1.76 \\
+Llama-3.1-8B$^\dagger$ & 8.03 & 128{,}256 & 32 & 8 & 128 & 128 & 4.58 & 1.24 & 3.13 & 2.37 & 2.53 & 1.92 \\
+\bottomrule
+\multicolumn{13}{l}{\footnotesize $^\dagger$Used for the memory cost only.}
+\end{tabular}
+\end{table*}

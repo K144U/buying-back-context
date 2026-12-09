@@ -19,7 +19,8 @@ did.csv, one row per (model, comparison, cond, Hindi script, metric):
     a sampled passage kept; the same resamples for every DiD, and the same
     passages in both scripts (Belebele is parallel).
     p_boot: two-sided bootstrap p, 2 x min(share of DiD* <= 0, share >= 0),
-    floored at 1/reps. ANALYSIS DECISION (not fixed in PLAN.md): this p feeds
+    floored at 1/reps. ANALYSIS DECISION (not fixed in PLAN.md; confirmed by
+    Sankalp Pathak on 2026-12-09, after Exp 3 had run): this p feeds
     the Holm correction over the 6 primary tests (3 models x hin_Deva,
     hin_Latn; q4_0; long; flips). p_paired is a check: exact binomial test on
     questions that flipped in exactly one of the two scripts (ignores the
@@ -30,6 +31,23 @@ kl_summary.csv: kl.csv with the null floor alongside each quantized row.
 acc_by_distance.csv (secondary): long condition, accuracy and flip rate by
 quartile of tokens between the gold article and the question, per model,
 script and cache type.
+
+EXPLORATORY (added 2026-12-09 after the Exp 3 results, not in PLAN.md; no
+multiple-testing correction): does Hindi flip more only because the model is
+less sure of its Hindi answers? Confidence = the f16 margin of a question
+(log-probability of the top letter minus the runner-up, nats; no runner-up in
+the top-n list counts as the most confident; f16-invalid answers are left out).
+Bands = quartiles of the f16 margins pooled over the three scripts, per model
+and condition, so a band holds questions of equal confidence in every script.
+conf_bands.csv: per (model, comparison, cond, script, band): n, margin range,
+    f16 accuracy, flip rate, answer-change rate.
+conf_did.csv: per (model, comparison, cond, Hindi script, metric): the raw DiD
+    on the questions kept, and the confidence-adjusted DiD
+    sum_b w_b (rate_Hindi,b - rate_English,b), w_b = share of band b among the
+    Hindi and English questions together (direct standardisation). 95% interval
+    and p_boot from the same passage resamples as did.csv (resampled weights
+    and rates in each replicate). If the adjusted DiD stays near the raw DiD,
+    lower confidence does not explain the Hindi excess.
 """
 from __future__ import annotations
 
@@ -80,6 +98,7 @@ def load_runs(cfg: dict) -> pd.DataFrame:
             rows.append({"model": side["model_id"], "kv": side["kv_type_k"], "script": side["script_name"],
                          "cond": side["cond"], "run": run, "qkey": r["qkey"], "correct": bool(r["correct"]),
                          "pred": r["pred"], "invalid": bool(r["invalid"]),
+                         "margin": (np.inf if r.get("margin") is None and r.get("pred") else r.get("margin")),
                          "gap": r.get("gold_to_question_tokens"), "passage_replaced": bool(r.get("passage_replaced"))})
     df = pd.DataFrame(rows)
     df["passage_key"] = df.qkey.str.rsplit("#", n=1).str[0]
@@ -109,14 +128,26 @@ def task_summary(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def boot_weights(cfg: dict, df: pd.DataFrame) -> tuple[np.ndarray, dict]:
+    """Passage resample counts (reps x passages), identical for every analysis."""
+    reps = int(cfg["analysis"]["bootstrap_reps"])
+    rng = np.random.default_rng(cfg["seed"])
+    passages = sorted(df.passage_key.unique())
+    W = rng.multinomial(len(passages), np.full(len(passages), 1 / len(passages)), size=reps)   # reps x P
+    return W, {p: i for i, p in enumerate(passages)}
+
+
+def p_two_sided(boot: np.ndarray) -> float:
+    boot = boot[np.isfinite(boot)]
+    return max(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot))
+
+
 def did_table(cfg: dict, df: pd.DataFrame) -> pd.DataFrame:
     ref = cfg["reference_script"]
     hindi = [s for s in cfg["scripts"] if s != ref]
     reps = int(cfg["analysis"]["bootstrap_reps"])
-    rng = np.random.default_rng(cfg["seed"])
-    passages = sorted(df.passage_key.unique())
-    pidx = {p: i for i, p in enumerate(passages)}
-    W = rng.multinomial(len(passages), np.full(len(passages), 1 / len(passages)), size=reps)   # reps x P
+    W, pidx = boot_weights(cfg, df)
+    passages = list(pidx)
 
     def key(m, kv, s, c, run):
         g = df[(df.model == m) & (df.kv == kv) & (df.script == s) & (df.cond == c) & (df.run == run)]
@@ -150,7 +181,7 @@ def did_table(cfg: dict, df: pd.DataFrame) -> pd.DataFrame:
                         boot = (W @ S) / (W @ N)
                         est = d.mean()
                         lo, hi = np.quantile(boot, [0.025, 0.975])
-                        p_boot = max(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / reps)
+                        p_boot = p_two_sided(boot)
                         p_paired = None
                         if metric == "flip_rate":
                             fh, fe = per[h][metric].astype(bool), per[ref][metric].astype(bool)
@@ -204,6 +235,91 @@ def acc_by_distance(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+BANDS = ["B1 (least sure)", "B2", "B3", "B4 (most sure)"]
+
+
+def confidence_tables(cfg: dict, df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Exploratory: flips within bands of f16 confidence (see the module docstring)."""
+    ref = cfg["reference_script"]
+    hindi = [s for s in cfg["scripts"] if s != ref]
+    W, pidx = boot_weights(cfg, df)
+    P_all = len(pidx)
+    band_rows, did_rows = [], []
+    for m in sorted(df.model.unique()):
+        for c in sorted(df.cond.unique()):
+            base = {s: df[(df.model == m) & (df.kv == "f16") & (df.script == s) & (df.cond == c) & (df.run == "main")]
+                    .set_index("qkey").sort_index() for s in cfg["scripts"]}
+            if any(b.empty for b in base.values()):
+                continue
+            pooled = pd.concat([b.margin.astype(float) for b in base.values()]).dropna()
+            edges = np.quantile(pooled[np.isfinite(pooled)], [.25, .5, .75])
+            band = {s: pd.Series(np.searchsorted(edges, base[s].margin.astype(float), side="right"),
+                                 index=base[s].index).where(base[s].margin.notna()) for s in cfg["scripts"]}
+            for comp, kv in [("q8_0", "q8_0"), ("q4_0", "q4_0")]:
+                cur = {s: df[(df.model == m) & (df.kv == kv) & (df.script == s) & (df.cond == c) & (df.run == "main")]
+                       .set_index("qkey").sort_index() for s in cfg["scripts"]}
+                if any(x.empty for x in cur.values()):
+                    continue
+                per = {}
+                for s in cfg["scripts"]:
+                    b, x = base[s], cur[s].loc[base[s].index]
+                    keep = band[s].notna().to_numpy()
+                    per[s] = {"band": band[s].to_numpy()[keep].astype(int),
+                              "P": np.array([pidx[q.rsplit("#", 1)[0]] for q in b.index[keep]]),
+                              "flip_rate": (b.correct != x.correct).to_numpy(float)[keep],
+                              "answer_change": (b.pred != x.pred).to_numpy(float)[keep],
+                              "f16_correct": b.correct.to_numpy(float)[keep],
+                              "margin": b.margin.astype(float).to_numpy()[keep]}
+                    for k in range(4):
+                        sel = per[s]["band"] == k
+                        mg = per[s]["margin"][sel]
+                        band_rows.append({"model": m, "comparison": comp, "cond": c, "script": s, "band": BANDS[k],
+                                          "n": int(sel.sum()),
+                                          "margin_min": float(mg.min()) if sel.any() else np.nan,
+                                          "margin_max": float(mg.max()) if sel.any() else np.nan,
+                                          "f16_accuracy": per[s]["f16_correct"][sel].mean() if sel.any() else np.nan,
+                                          "flip_rate": per[s]["flip_rate"][sel].mean() if sel.any() else np.nan,
+                                          "answer_change_rate": per[s]["answer_change"][sel].mean() if sel.any() else np.nan})
+                for h in hindi:
+                    for metric in ["flip_rate", "answer_change"]:
+                        # per (script, band): passage sums of events and counts, then resampled
+                        n_sb, e_sb, bn_sb, be_sb = {}, {}, {}, {}
+                        for s in (h, ref):
+                            for k in range(4):
+                                sel = per[s]["band"] == k
+                                cn = np.bincount(per[s]["P"][sel], minlength=P_all).astype(float)
+                                ce = np.bincount(per[s]["P"][sel], weights=per[s][metric][sel], minlength=P_all)
+                                n_sb[s, k], e_sb[s, k] = cn.sum(), ce.sum()
+                                bn_sb[s, k], be_sb[s, k] = W @ cn, W @ ce
+
+                        def adjusted(n, e):
+                            tot = sum(n[s, k] for s in (h, ref) for k in range(4))
+                            out = 0.0
+                            for k in range(4):
+                                w = (n[h, k] + n[ref, k]) / tot
+                                with np.errstate(invalid="ignore", divide="ignore"):
+                                    out = out + w * (e[h, k] / n[h, k] - e[ref, k] / n[ref, k])
+                            return out
+
+                        def raw(n, e):
+                            return (sum(e[h, k] for k in range(4)) / sum(n[h, k] for k in range(4))
+                                    - sum(e[ref, k] for k in range(4)) / sum(n[ref, k] for k in range(4)))
+
+                        est, boot = adjusted(n_sb, e_sb), adjusted(bn_sb, be_sb)
+                        ok = np.isfinite(boot)
+                        lo, hi = np.quantile(boot[ok], [0.025, 0.975])
+                        did_rows.append({"model": m, "comparison": comp, "cond": c, "hindi_script": h, "metric": metric,
+                                         "raw_did": raw(n_sb, e_sb), "adjusted_did": est, "ci_low": lo, "ci_high": hi,
+                                         "p_boot": p_two_sided(boot), "reps_used": int(ok.sum()),
+                                         "n_hindi": int(sum(n_sb[h, k] for k in range(4))),
+                                         "n_english": int(sum(n_sb[ref, k] for k in range(4))),
+                                         "band_edges": " ".join(f"{e:.4g}" for e in edges),
+                                         "hindi_share_low_bands": (n_sb[h, 0] + n_sb[h, 1]) / sum(n_sb[h, k] for k in range(4)),
+                                         "english_share_low_bands": (n_sb[ref, 0] + n_sb[ref, 1]) / sum(n_sb[ref, k] for k in range(4)),
+                                         "exploratory": True})
+    return pd.DataFrame(band_rows), pd.DataFrame(did_rows)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.parse_args()
@@ -212,8 +328,10 @@ def main() -> None:
     td = C.tables_dir(cfg)
     df = load_runs(cfg)
     C.check(not df.empty, "no Belebele results yet")
+    cb, cd = confidence_tables(cfg, df)
     outs = {"task_summary.csv": task_summary(df), "did.csv": did_table(cfg, df),
-            "kl_summary.csv": kl_summary(cfg), "acc_by_distance.csv": acc_by_distance(df)}
+            "kl_summary.csv": kl_summary(cfg), "acc_by_distance.csv": acc_by_distance(df),
+            "conf_bands.csv": cb, "conf_did.csv": cd}
     present = sorted({(m, kv, run) for m, kv, run in df[["model", "kv", "run"]].itertuples(index=False)})
     for name, t in outs.items():
         t.to_csv(td / name, index=False)

@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-09T06:10:34+05:30",
+  "script": "09_tables.py",
+  "argv": [
+    "scripts\\09_tables.py"
+  ],
+  "git_commit": "a1f3c5cb032d326b4cb05e638de9f2ebf2065420-dirty",
+  "machine": {
+    "hostname": "TANK",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "ram_bytes": 34279559168,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_mem_mib": 8192,
+    "gpu_driver": "617.42"
+  },
+  "seed": 20261208,
+  "llama_cpp_build": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "inputs": {
+    "models.csv": "b38ab28af26291bfa4616e7647405a234e2abb7793c058d91c6aebeeb4070383",
+    "tokens.csv": "00992e0ebc4017f5c15338decc204af976638b7b91e0da06acd343c46ea671f1"
+  }
+}
