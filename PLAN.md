@@ -146,7 +146,7 @@ Use this section for the related work. "Read" means the main text was read on 8 
 
 ### Positioning sentence for the paper
 
-"To our knowledge, this is the first measurement of deployed KV cache quantization (llama.cpp q8_0 and q4_0) across languages, and the first for an Indic language." A search of alphaXiv, Lacuna and the web on 8 December 2026 found no such study. Re-run a quick search on Thursday before submitting.
+"To our knowledge, this is the first measurement of deployed KV cache quantization (llama.cpp q8_0 and q4_0) across languages, and the first for an Indic language." A search of alphaXiv, Lacuna and the web on 8 December 2026 found no such study. Re-run on 9 December 2026 (arXiv abstract search and web search): still no such study.
 
 ---
 
