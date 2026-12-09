@@ -1,9 +1,10 @@
-% MPCON 2027 paper. Structure and page budget follow PLAN.md section 8.
+% MPCON 2027 paper. Structure and page budget follow PLAN.md section 8 (limit: 5 pages).
 % Rule: every number from results/ is a macro \R{key} from numbers.tex
 % (scripts/10_numbers.py; the source of each key is in numbers.csv). Numbers
 % from the literature and from the design are tracked in claims.csv.
-% Writing rules: simple language; no em dashes or en dashes as punctuation;
-% no comma before "and".
+% Writing rules: simple language; no em dashes or en dashes; no comma before
+% "and" or "or"; headings on their own lines; one-line captions; "Figure~\ref"
+% in full; citations right after the authors' names.
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
@@ -17,23 +18,26 @@
 \newcommand{\qf}{q4\_0}
 \newcommand{\hd}{Devanagari Hindi}
 \newcommand{\hl}{romanized Hindi}
-\newcommand{\pp}[1]{#1~points}
 \newcommand{\ci}[2]{[#1, #2]}
 
 \begin{document}
 
 \title{Buying Back Context: What a Quantized KV Cache\\Costs Hindi on 8\,GB Consumer Hardware}
 
-% Check on CMT whether review is blind. If it is, remove names before submitting.
-\author{\IEEEauthorblockN{Sankalp Pathak}
+\author{\IEEEauthorblockN{Piyush Kumar Singh}
 \IEEEauthorblockA{Jaypee University of Engineering and Technology\\
 Guna, Madhya Pradesh, India\\
-\todo{email}}}
+piyishsingh5629@gmail.com}
+\and
+\IEEEauthorblockN{Sankalp Pathak}
+\IEEEauthorblockA{Jaypee University of Engineering and Technology\\
+Guna, Madhya Pradesh, India\\
+pathaksankalp04@gmail.com}}
 
 \maketitle
 
 \begin{abstract}
-Many people in India run language models on their own computers, where memory limits how much text a model can read. For the same content, Hindi in Devanagari script needs \R{prem.min.deva} to \R{prem.max.deva} times as many tokens as English on the three open models we test. Storing the key-value (KV) cache in 8-bit (\qe) or 4-bit (\qf) blocks, a one-line setting in llama.cpp and Ollama, fits \R{ratio.qeight} or \R{ratio.qfour} times as many tokens in the same memory. We measure what this costs Hindi users on an 8\,GB consumer GPU, with the parallel Belebele benchmark in English, Devanagari Hindi and romanized Hindi. With \qf, Llama-3.1-8B holds \R{cap.llamaeight.deva.qfour} English-equivalent words of Hindi context on the card, more than English gets with a full-precision cache. The 8-bit cache changes accuracy by \R{qeight.dacc.min} to \R{qeight.dacc.max} points in every script. The 4-bit cache flips \R{lp.did.min} to \R{lp.did.max} points more Hindi answers than English ones on two models, yet we see no extra loss of Hindi accuracy. An exploratory analysis ties the extra flips to answers the model was already unsure of. On Qwen2.5-3B the 4-bit cache fails in every language. Code and per-question outputs: \url{https://github.com/K144U/buying-back-context}.
+Tools such as llama.cpp and Ollama run language models on personal computers, where memory limits how much text a model can read. For the same content, Hindi in Devanagari script needs \R{prem.min.deva} to \R{prem.max.deva} times as many tokens as English on the three open models we test. Storing the key-value (KV) cache in 8-bit (\qe) or 4-bit (\qf) blocks is one setting in these tools and fits \R{ratio.qeight} or \R{ratio.qfour} times as many tokens in the same memory. We measure what this costs Hindi users on an 8\,GB consumer GPU with the parallel Belebele benchmark in English, Devanagari Hindi and romanized Hindi. With \qf, Llama-3.1-8B holds \R{cap.llamaeight.deva.qfour} English-equivalent words of Hindi context on the card, more than English gets with a full-precision cache. The 8-bit cache changes accuracy by less than one point in every script. The 4-bit cache flips more Hindi answers than English ones on two models, yet we see no extra loss of Hindi accuracy. An exploratory analysis ties the extra flips to answers the model was already unsure of. On Qwen2.5-3B the 4-bit cache fails in every language. Code and per-question outputs: \url{https://github.com/K144U/buying-back-context}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -41,21 +45,22 @@ on-device language models, KV cache quantization, Hindi, tokenization, llama.cpp
 \end{IEEEkeywords}
 
 \section{Introduction}
+\label{sec:intro}
 
-Language models now run on laptops and on desktop GPUs with 8\,GB of memory. On such a machine the model weights take a fixed share of memory. The rest holds the key-value (KV) cache: the keys and values that the model stores for every token it has read. The cache grows with each token, so free memory sets how much text the model can read at once.
+Tools such as llama.cpp and Ollama run language models on personal computers, including desktop GPUs with 8\,GB of memory \cite{llamacpp,ollamafaq}. On such a machine the model weights take a fixed share of memory. The rest holds the key-value (KV) cache: the keys and values that the model stores for every token it has read. The cache grows with each token, so free memory sets how much text the model can read at once. An 8\,GB card is what many students like us can afford, so what fits on it decides what a Hindi user can do.
 
-Hindi users get less from this memory. Tokenizers split Hindi into more tokens than English for the same content. Petrov et al.\ found that the same text can need up to 15 times as many tokens in one language as in another \cite{petrov2023tokenizers}. On FLORES-200, Hindi needs 1.57 times as many tokens as English with GPT-4o's tokenizer and 4.43 times with Qwen2.5's \cite{arimbur2026indic}. With TinyLlama's 2,048-token window, an English reader gets 1,528 words of context and a Devanagari reader gets 307 \cite{pramod2026efficiency}.
+Hindi users get less from this memory, because tokenizers split Hindi into more tokens than English for the same content. Petrov et al.~\cite{petrov2023tokenizers} found that the same text can need up to 15 times as many tokens in one language as in another. Arimbur et al.~\cite{arimbur2026indic} found that on FLORES-200 Hindi needs 1.57 times as many tokens as English with GPT-4o's tokenizer and 4.43 times with Qwen2.5's. Pramod~\cite{pramod2026efficiency} showed that TinyLlama's 2,048-token window holds 1,528 English words but only 307 Devanagari words.
 
-Local inference tools offer a simple fix. llama.cpp and Ollama can store the KV cache in 8-bit (\qe) or 4-bit (\qf) blocks instead of 16-bit floats (f16) \cite{llamacpp,ollamafaq}. Ollama's documentation says \qe{} uses about half the memory of f16 with a very small loss in precision, and \qf{} about a quarter with a small to medium loss that may be more noticeable at larger context sizes \cite{ollamafaq}. A quantized cache could therefore buy back the context that the tokenizer takes from Hindi users.
+Local inference tools offer a simple fix. llama.cpp and Ollama can store the KV cache in 8-bit (\qe) or 4-bit (\qf) blocks instead of 16-bit floats (f16) \cite{llamacpp,ollamafaq}. Ollama's documentation~\cite{ollamafaq} says that \qe{} uses about half the memory of f16 with a very small loss in precision. It says that \qf{} uses about a quarter, with a small to medium loss that may be more noticeable at larger context sizes. A quantized cache could therefore buy back the context that the tokenizer takes from Hindi users.
 
-Nobody has measured what this costs Hindi. KV cache quantization methods were tested on English-heavy benchmarks \cite{hooper2024kvquant,liu2024kivi}. Studies of quantization across languages quantize weights and activations, not the KV cache \cite{marchisio2024quantization,soualhi2026quantization}. Work on KV compression across languages uses low-rank projection, not the block formats people run, and covers no Indic language \cite{chen2026kvcore,disentangle2026kvlowres}. The answer is not obvious either. Quantization error enters at every cached token, and Hindi content fills more tokens, so Hindi could lose more. But KV-CoRE found non-English text less sensitive to low-rank KV compression than English text \cite{chen2026kvcore}.
+We found no measurement of what this costs Hindi. KV cache quantization methods were tested on English-heavy benchmarks \cite{hooper2024kvquant,liu2024kivi}. Studies of quantization across languages quantize weights and activations, not the KV cache \cite{marchisio2024quantization,soualhi2026quantization}. Work on KV compression across languages uses low-rank projection instead of the block formats people run; it covers no Indic language \cite{chen2026kvcore,disentangle2026kvlowres}. The answer is not obvious either. Quantization error enters at every cached token. Hindi content fills more tokens, so Hindi could lose more. But Chen et al.~\cite{chen2026kvcore} found non-English text less sensitive to low-rank KV compression than English text.
 
-We run the comparison on one 8\,GB GPU with three open 3B to 4B models, plus an 8B model for memory cost. We use Belebele \cite{bandarkar2024belebele}, which asks the same \R{questions} questions in English, \hd{} and \hl. This lets us compare scripts on the same content. For each script we measure the cost in context and speed, the fidelity of next-token predictions and the effect on answers, with hypotheses fixed before the task runs.
-The 8-bit cache costs almost nothing in any script. The 4-bit cache makes Hindi answers less stable than English ones on two models, but we find no sign that it lowers Hindi accuracy more than English accuracy.
+We run the comparison on one 8\,GB GPU with three open 3B to 4B models, plus an 8B model for memory cost. We use Belebele~\cite{bandarkar2024belebele}, which asks the same \R{questions} questions in English, \hd{} and \hl. For each script we measure the cost in context and speed, the fidelity of next-token predictions and the effect on answers, with hypotheses fixed before the task runs. The 8-bit cache costs almost nothing in any script. The 4-bit cache makes Hindi answers less stable than English ones on two models, but we find no sign that it lowers Hindi accuracy more than English accuracy.
 
-Section~II covers background and related work. Section~III describes the method. Section~IV gives the results. Section~V turns them into advice for Hindi users. Sections~VI and VII give the limitations and the conclusion.
+Section~\ref{sec:background} covers background and related work. The method follows in Section~\ref{sec:method} and the results in Section~\ref{sec:results}. Section~\ref{sec:discussion} turns the results into advice for Hindi users; Sections~\ref{sec:limitations} and~\ref{sec:conclusion} give the limitations and the conclusion.
 
 \section{Background and Related Work}
+\label{sec:background}
 
 \subsection{The KV cache and its quantization in llama.cpp}
 
@@ -67,27 +72,28 @@ where $d_k$ and $d_v$ are the key and value sizes and $b$ is the bytes per store
 
 \subsection{The token tax}
 
-Petrov et al.\ showed that tokenizers treat languages unequally and that this raises cost and latency and shrinks the usable context \cite{petrov2023tokenizers}. Ahia et al.\ studied the same gap for commercial APIs \cite{ahia2023languages}. Arimbur et al.\ measured nine tokenizers on 25 languages of India and priced the gap as API cost \cite{arimbur2026indic}. Pramod showed that a small model's context window holds far fewer Devanagari words than English words, and left the accuracy cost to future work \cite{pramod2026efficiency}. The last two are 2026 preprints.
+Petrov et al.~\cite{petrov2023tokenizers} showed that tokenizers treat languages unequally; this raises cost and latency and shrinks the usable context. Ahia et al.~\cite{ahia2023languages} studied the same gap for commercial APIs. Arimbur et al.~\cite{arimbur2026indic} measured nine tokenizers on 25 languages of India and priced the gap as API cost. Pramod~\cite{pramod2026efficiency} showed that a small model's context window holds far fewer Devanagari words than English words. That work left the accuracy cost to future work. Both 2026 papers are preprints.
 
 \subsection{Quantization across languages}
 
-Marchisio et al.\ quantized the weights and activations of Command~R, Command~R+ and Aya~23 and found that languages in non-Latin scripts lose more. They also found that automatic metrics understate the loss that human raters see \cite{marchisio2024quantization}. Soualhi tested 4-bit weights on small models in eight languages including Hindi \cite{soualhi2026quantization}. Neither study quantizes the KV cache.
+Marchisio et al.~\cite{marchisio2024quantization} quantized the weights and activations of Command~R, Command~R+ and Aya~23. Languages in non-Latin scripts lost more. Automatic metrics also understated the loss that human raters saw. Soualhi~\cite{soualhi2026quantization} tested 4-bit weights on small models in eight languages including Hindi. Neither study quantizes the KV cache.
 
 \subsection{KV cache compression and how to measure damage}
 
-KVQuant quantizes keys per channel before the rotary position embedding and handles outliers separately \cite{hooper2024kvquant}. KIVI stores a 2-bit cache with keys per channel and values per token \cite{liu2024kivi}. Both were evaluated on English-heavy benchmarks. Low-rank KV compression has been studied across languages, but not for any Indic language \cite{chen2026kvcore,disentangle2026kvlowres}. Dutta et al.\ showed that compressed models can keep accuracy while many answers flip, and proposed flips and KL divergence as metrics \cite{dutta2024accuracy}. We use both.
+KVQuant~\cite{hooper2024kvquant} quantizes keys per channel before the rotary position embedding and handles outliers separately. KIVI~\cite{liu2024kivi} stores a 2-bit cache with keys per channel and values per token. Both were evaluated on English-heavy benchmarks. Low-rank KV compression has been studied across languages but not for any Indic language \cite{chen2026kvcore,disentangle2026kvlowres}. Dutta et al.~\cite{dutta2024accuracy} showed that compressed models can keep accuracy while many answers flip. They proposed flips and KL divergence as metrics. We use both.
 
 To our knowledge, this is the first measurement of deployed KV cache quantization across languages and the first for an Indic language.
 
 \section{Method}
+\label{sec:method}
 
 \subsection{Hardware and software}
 
-All runs use one desktop with an NVIDIA RTX 3060 Ti (8\,GB), the memory of common laptop GPUs. We use llama.cpp build \R{build} with CUDA: llama-server for the task, llama-perplexity for fidelity and llama-bench for speed \cite{llamacpp}. Flash attention is on in every run, including f16, so the cache type is the only setting that changes between compared runs. The server runs with one slot and a fixed seed. This build rotates keys and values before it stores them in \qe{} or \qf{}, by default. We kept this default, as a user would, and recorded it for every run. One extra speed run uses only the CPU (an AMD Ryzen 7 5800X, \R{cpu.threads} threads) with the GPU hidden. We compare f16, \qe{} and \qf{} caches, always with the same type for keys and values.
+All runs use one desktop with an NVIDIA RTX 3060 Ti (8\,GB). We use llama.cpp build \R{build} with CUDA: llama-server for the task, llama-perplexity for fidelity and llama-bench for speed \cite{llamacpp}. Flash attention is on in every run, including f16, so the cache type is the only setting that changes between compared runs. The server runs with one slot and a fixed seed. By default this build rotates keys and values before it stores them in \qe{} or \qf. We kept this default, as a user would; every run records it. One extra speed run uses only the CPU (an AMD Ryzen 7 5800X, \R{cpu.threads} threads) with the GPU hidden. We compare f16, \qe{} and \qf{} caches, always with the same type for keys and values.
 
 \subsection{Models}
 
-Table~\ref{tab:models} lists the models: Llama-3.2-3B-Instruct, Qwen2.5-3B-Instruct and Phi-4-mini-instruct, plus Llama-3.1-8B-Instruct for memory cost only. All use the same Q4\_K\_M weight quantization. All use grouped-query attention with a full KV cache in every layer, so memory grows linearly with context. Their tokenizers differ, so their Hindi premiums differ. Each model scored well above chance on 100 \hd{} questions in a pilot.
+Table~\ref{tab:models} lists the models: Llama-3.2-3B-Instruct, Qwen2.5-3B-Instruct and Phi-4-mini-instruct, plus Llama-3.1-8B-Instruct for memory cost only. All use the same Q4\_K\_M weight quantization. All use grouped-query attention with a full KV cache in every layer, so memory grows linearly with context. Each model scored well above chance on 100 \hd{} questions in a pilot.
 
 \input{tables/table1}
 
@@ -95,13 +101,17 @@ Table~\ref{tab:models} lists the models: Llama-3.2-3B-Instruct, Qwen2.5-3B-Instr
 
 Belebele has \R{questions} multiple-choice reading questions on \R{passages} passages from FLORES-200, translated in parallel into 122 language variants \cite{bandarkar2024belebele,nllb2022}. Each question has four options. We use English, \hd{} and \hl. Annotators made the romanized Hindi by transliterating the Devanagari text \cite{bandarkar2024belebele}. In \R{latnfixed} romanized passages, the two questions on a passage carry different versions of the passage text. We keep one text per passage and flag the \R{latnfixedq} affected questions.
 
-\subsection{Metrics}
+\subsection{Cost metrics}
 
-\textit{Cost.} An English-equivalent word (EEW) is one word of the parallel English text. Since Belebele is parallel, a passage has the same content in every script. For a model and script, $t_{ew}$ is the number of tokens of that script's passages divided by the number of English words. The premium is the number of tokens divided by the English token count. The cache holds $2^{30} / (B_{\mathrm{tok}} \cdot t_{ew})$ EEW per GiB. We checked $B_{\mathrm{tok}}$ against the cache size the server prints at startup; they agree exactly for every model and cache type. For the 8\,GB case, we fill the memory left after loading the model, less a 0.3\,GiB margin, with cache and confirm that the server starts at that context size. We measure speed with llama-bench: a 512-token prefill and 128 generated tokens, after 0, 4,096 or 16,384 tokens already in the cache, three repetitions. Time to first token (TTFT) comes from the task runs.
+An English-equivalent word (EEW) is one word of the parallel English text. Since Belebele is parallel, a passage has the same content in every script. For a model and script, $t_{ew}$ is the number of tokens of that script's passages divided by the number of English words. The premium is the number of tokens divided by the English token count. The cache holds $2^{30} / (B_{\mathrm{tok}} \cdot t_{ew})$ EEW per GiB. We checked $B_{\mathrm{tok}}$ against the cache size the server prints at startup; they agree exactly for every model and cache type. For the 8\,GB case, we fill the memory left after loading the model, less a 0.3\,GiB margin, with cache. We then confirm that the server starts at that context size. We measure speed with llama-bench: a 512-token prefill and 128 generated tokens after 0, 4,096 or 16,384 tokens already in the cache, with three repetitions. Time to first token (TTFT) comes from the task runs.
 
-\textit{Fidelity.} We concatenate all passages of a script in a fixed order. llama-perplexity first stores the f16 model's next-token distributions on this text. It then reruns the text with a \qe{} or \qf{} cache and reports the mean KL divergence from the f16 distribution per token. A second f16 run gives the null. We use two conditions. C1 matches tokens: windows of 512 tokens (32 windows) and of 4,096 tokens (4 windows) in every script. C2 matches content: English windows of 1,024 tokens and, in the other scripts, 1,024 times the premium, rounded up to a multiple of 256, with 8 windows each. KL per EEW is the KL per token times $t_{ew}$.
+\subsection{Fidelity metrics}
 
-\textit{Task.} The prompt gives English instructions, the passage, the question and options (A) to (D), in the model's chat template. We append ``Answer: ('' and read the probabilities of the next token. Each letter's probability sums its variants among the top 50 tokens. The prediction is the most likely letter. An answer with no letter counts as wrong; such answers were at most \R{invalidmax}\% of any run. A flip is a question whose correctness changes between f16 and the quantized cache \cite{dutta2024accuracy}.
+We concatenate all passages of a script in a fixed order. llama-perplexity first stores the f16 model's next-token distributions on this text. It then reruns the text with a \qe{} or \qf{} cache and reports the mean KL divergence from the f16 distribution per token. A second f16 run gives the null. Condition C1 matches tokens: windows of 512 tokens (32 windows) and of 4,096 tokens (4 windows) in every script. Condition C2 matches content: English windows of 1,024 tokens and, in the other scripts, 1,024 times the premium rounded up to a multiple of 256, with 8 windows each. KL per EEW is the KL per token times $t_{ew}$.
+
+\subsection{Task metrics}
+
+The prompt gives English instructions, the passage, the question and options (A) to (D) in the model's chat template. We append ``Answer: ('' and read the probabilities of the next token. Each letter's probability sums its variants among the top 50 tokens. The prediction is the most likely letter. An answer with no letter counts as wrong; such answers were at most \R{invalidmax}\% of any run. A flip is a question whose correctness changes between f16 and the quantized cache \cite{dutta2024accuracy}.
 
 \subsection{Long-context construction}
 
@@ -109,82 +119,88 @@ In the long condition, the \R{passages} passages are shuffled once and split int
 
 \subsection{Statistics}
 
-For each script and condition, $\Delta$ is the flip rate (or accuracy change) of a quantized cache against f16 on the same questions. The difference in differences (DiD) is $\Delta$ for a Hindi script minus $\Delta$ for English. We get 95\% intervals from a cluster bootstrap over passages (\R{reps} resamples, all questions of a sampled passage kept, the same resamples everywhere). We committed four hypotheses before the task runs. H1: under \qf{} in the long condition, Hindi flips rise more than English flips. H2: under \qf, the KL per EEW is larger for Hindi, and the gap grows with the premium. H3: \qe{} stays within the f16 noise floor. H4 (exploratory): romanized Hindi costs less than Devanagari but more than English. The primary tests are the flip DiD under \qf{} in the long condition, for three models and two Hindi scripts. We apply the Holm correction to these six tests, using the two-sided bootstrap p-value. We chose this p-value after the runs; an exact paired test on the flips gives the same conclusions. Each run was repeated at f16 in a fresh server. These reruns changed no answer, so the null flip rate is exactly 0.
+For each script and condition, $\Delta$ is the flip rate (or accuracy change) of a quantized cache against f16 on the same questions. The difference in differences (DiD) is $\Delta$ for a Hindi script minus $\Delta$ for English. We get 95\% intervals from a cluster bootstrap over passages (\R{reps} resamples, the same in every analysis). We committed four hypotheses before the task runs. H1: under \qf{} in the long condition, Hindi flips rise more than English flips. H2: under \qf, the KL per EEW is larger for Hindi and the gap grows with the premium. H3: \qe{} stays within the f16 noise floor. H4 (exploratory): romanized Hindi costs less than Devanagari but more than English. The primary tests are the flip DiD under \qf{} in the long condition for three models and two Hindi scripts. We apply the Holm correction to these six tests with the two-sided bootstrap p-value. We chose this p-value after the runs; an exact paired test on the flips gives the same conclusions. Each run was repeated at f16 in a fresh server. These reruns changed no answer, so the null flip rate and its DiD are exactly 0.
 
 \section{Results}
+\label{sec:results}
 
-\subsection{Context cost}
+\subsection{A quantized cache buys back Hindi context}
 
-Hindi needs more tokens for the same content on every model (Table~\ref{tab:models}). The \hd{} premium runs from \R{prem.min.deva} on Phi-4-mini to \R{prem.max.deva} on Qwen2.5-3B. Romanized Hindi needs \R{prem.min.latn} to \R{prem.max.latn} times the English tokens. It is cheaper than Devanagari on Llama and Qwen2.5 but dearer on Phi-4-mini, so H4 holds for two of the three tokenizers.
+Table~\ref{tab:models} shows that Hindi needs more tokens for the same content on every model. The \hd{} premium runs from \R{prem.min.deva} on Phi-4-mini to \R{prem.max.deva} on Qwen2.5-3B. Romanized Hindi needs \R{prem.min.latn} to \R{prem.max.latn} times the English tokens. It is cheaper than Devanagari on Llama and Qwen2.5 but dearer on Phi-4-mini, so H4 holds for two of the three tokenizers.
 
-Fig.~\ref{fig:capacity} converts this into words. On Llama-3.2-3B, one GiB of f16 cache holds \R{eewgib.llama.eng.f16} EEW of English and \R{eewgib.llama.deva.f16} of \hd. A \qf{} cache raises the Hindi figure to \R{eewgib.llama.deva.qfour}, above English at f16. On Phi-4-mini, whose premium is smallest, \qe{} already brings Hindi past English at f16 (\R{eewgib.phi.deva.qeight} against \R{eewgib.phi.eng.f16}). On Qwen2.5-3B, even \qf{} falls short (\R{eewgib.qwen.deva.qfour} against \R{eewgib.qwen.eng.f16}): its premium of \R{prem.qwen.deva} is larger than the \R{ratio.qfour}-fold gain of \qf.
+Figure~\ref{fig:capacity} converts this into words. On Llama-3.2-3B, one GiB of f16 cache holds \R{eewgib.llama.eng.f16} EEW of English and \R{eewgib.llama.deva.f16} of \hd. A \qf{} cache raises the Hindi figure to \R{eewgib.llama.deva.qfour}, above English at f16. On Phi-4-mini, whose premium is smallest, \qe{} already brings Hindi past English at f16 (\R{eewgib.phi.deva.qeight} against \R{eewgib.phi.eng.f16}). On Qwen2.5-3B, even \qf{} falls short (\R{eewgib.qwen.deva.qfour} against \R{eewgib.qwen.eng.f16}): its premium of \R{prem.qwen.deva} is larger than the \R{ratio.qfour}-fold gain of \qf.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../figures/fig1_capacity.pdf}
-\caption{EEW of context per GiB of KV cache. Dashed line: English with f16.}
+\caption{EEW of context per GiB of KV cache; the dashed line marks English with f16.}
 \label{fig:capacity}
 \end{figure}
 
-The 8\,GB card shows where this matters. Llama-3.1-8B leaves \R{freekv.llamaeight}\,GiB for the cache. With f16 that holds \R{cap.llamaeight.eng.f16} EEW of English context but only \R{cap.llamaeight.deva.f16} of \hd. \qe{} raises the Hindi context to \R{cap.llamaeight.deva.qeight} EEW and \qf{} to \R{cap.llamaeight.deva.qfour}. The smaller models hit a different limit. With \qf, Llama-3.2-3B and Phi-4-mini reach their trained window of \R{ctxtrain.llama} tokens before the card is full, and Qwen2.5-3B stops at its \R{ctxtrain.qwen}-token window with any cache type.
+On the 8\,GB card, Llama-3.1-8B leaves \R{freekv.llamaeight}\,GiB for the cache. With f16 that holds \R{cap.llamaeight.eng.f16} EEW of English context but only \R{cap.llamaeight.deva.f16} of \hd. \qe{} raises the Hindi context to \R{cap.llamaeight.deva.qeight} EEW and \qf{} to \R{cap.llamaeight.deva.qfour}. The smaller models hit a different limit. With \qf, Llama-3.2-3B and Phi-4-mini reach their trained window of \R{ctxtrain.llama} tokens before the card is full. Qwen2.5-3B stops at its \R{ctxtrain.qwen}-token window with any cache type.
 
-Hindi users also wait longer for the same content. With f16, reading 1,000 EEW of \hd{} before the first token takes \R{ttftratio.llama.deva} times as long as English on Llama-3.2-3B and \R{ttftratio.qwen.deva} times on Qwen2.5-3B (\R{ttft.qwen.deva}\,s against \R{ttft.qwen.eng}\,s). A quantized cache does not close this gap: it adds \R{ttft.inc.min} to \R{ttft.inc.max}\% to the time to first token. Table~\ref{tab:speed} shows the GPU speeds. Prefill is \R{gpu.pp.slow.min} to \R{gpu.pp.slow.max}\% slower with a quantized cache. Generation after \R{depthmax} cached tokens is \R{gpu.tg.slow.nq.min} to \R{gpu.tg.slow.nq.max}\% slower, and \R{gpu.tg.slow.qwen.qfour}\% slower on Qwen2.5-3B. On the CPU the cost is larger. With \R{cpu.depth} tokens in the cache, Llama-3.2-3B prefills \R{cpu.pp.f16.d4096} tokens per second with f16 but \R{cpu.pp.qeight.d4096} with \qe, while generation stays at about \R{cpu.tg.f16.d4096} to \R{cpu.tg.qeight.d4096} tokens per second.
+Hindi users also wait longer for the same content. With f16, reading 1,000 EEW of \hd{} before the first token takes \R{ttftratio.llama.deva} times as long as English on Llama-3.2-3B and \R{ttftratio.qwen.deva} times on Qwen2.5-3B (\R{ttft.qwen.deva}\,s against \R{ttft.qwen.eng}\,s). A quantized cache does not close this gap: it adds \R{ttft.inc.min} to \R{ttft.inc.max}\% to the time to first token. Table~\ref{tab:speed} gives the GPU speeds. Prefill is \R{gpu.pp.slow.min} to \R{gpu.pp.slow.max}\% slower with a quantized cache. Generation after \R{depthmax} cached tokens is \R{gpu.tg.slow.nq.min} to \R{gpu.tg.slow.nq.max}\% slower; on Qwen2.5-3B it is \R{gpu.tg.slow.qwen.qfour}\% slower. On the CPU the cost is larger. With \R{cpu.depth} tokens in the cache, Llama-3.2-3B prefills \R{cpu.pp.f16.d4096} tokens per second with f16 but \R{cpu.pp.qeight.d4096} with \qe. Generation stays at about \R{cpu.tg.f16.d4096} to \R{cpu.tg.qeight.d4096} tokens per second.
 
 \input{tables/table3}
 
-\subsection{Fidelity}
+\subsection{The 4-bit cache moves Hindi predictions more}
 
-The f16 null run gives a KL of exactly \R{kl.nullmax} in every cell, so any KL comes from the cache type. On Llama-3.2-3B and Phi-4-mini, \qf{} moves predictions \R{klqratio.min} to \R{klqratio.max} times as much as \qe{}.
+The f16 null run gives a KL of exactly \R{kl.nullmax} in every cell, so any KL comes from the cache type; Figure~\ref{fig:fidelity} therefore does not draw the null. On Llama-3.2-3B and Phi-4-mini, \qf{} moves predictions \R{klqratio.min} to \R{klqratio.max} times as much as \qe.
 
-Per token, \qf{} moves Hindi predictions more than English ones. At matched content (C2), the KL per token of \hd{} is \R{kltokratio.llama.deva} times the English value on Llama-3.2-3B and \R{kltokratio.phi.deva} times on Phi-4-mini. Romanized Hindi is hit hardest: \R{kltokratio.llama.latn} and \R{kltokratio.phi.latn} times. Per EEW, the premium multiplies these gaps (Fig.~\ref{fig:fidelity}). The KL per EEW of \hd{} is \R{kleewratio.llama.deva} times the English value on Llama-3.2-3B and \R{kleewratio.phi.deva} times on Phi-4-mini. This supports the first part of H2. The second part, that the gap grows with the premium, does not hold: Phi-4-mini has the smallest premium but a gap as large as Llama-3.2-3B's.
+Per token, \qf{} moves Hindi predictions more than English ones. At matched content (C2), the KL per token of \hd{} is \R{kltokratio.llama.deva} times the English value on Llama-3.2-3B and \R{kltokratio.phi.deva} times on Phi-4-mini. Romanized Hindi is hit hardest: \R{kltokratio.llama.latn} and \R{kltokratio.phi.latn} times. Per EEW the premium multiplies these gaps, as Figure~\ref{fig:fidelity} shows. The KL per EEW of \hd{} is \R{kleewratio.llama.deva} times the English value on Llama-3.2-3B and \R{kleewratio.phi.deva} times on Phi-4-mini. This supports the first part of H2. The second part, that the gap grows with the premium, does not hold: Phi-4-mini has the smallest premium but a gap as large as Llama-3.2-3B's.
 
-On Qwen2.5-3B, \qf{} breaks the model in every script. The KL per token is above one nat in every script, and the f16 and \qf{} runs agree on the top token for only \R{same.qwen.latn.qfour} to \R{same.qwen.eng.qfour}\% of tokens. Its \qe{} cache behaves like the others.
+On Qwen2.5-3B, \qf{} breaks the model: the KL per token is above one nat in every script. The f16 and \qf{} runs agree on the top token for only \R{same.qwen.latn.qfour} to \R{same.qwen.eng.qfour}\% of tokens. Its \qe{} cache behaves like the others.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../figures/fig2_fidelity.pdf}
-\caption{KL divergence per EEW at matched content (C2). The f16 null is exactly 0 and is not drawn.}
+\caption{KL divergence per EEW at matched content (C2).}
 \label{fig:fidelity}
 \end{figure}
 
-\subsection{Task accuracy and flips}
+\subsection{The 8-bit cache changes almost no answers}
 
-Table~\ref{tab:task} gives the accuracy at f16 and the change under each cache type. All models answer English far better than Hindi.
+Table~\ref{tab:task} gives the accuracy at f16 and the change under each cache type. All models answer English far better than Hindi. \qe{} changes accuracy by \R{qeight.dacc.min} to \R{qeight.dacc.max} points and flips \R{qeight.flip.min} to \R{qeight.flip.max}\% of answers. Because the f16 rerun flips nothing, these small changes are still above the null, so H3 fails as written. Figure~\ref{fig:did} shows that on Phi-4-mini and Qwen2.5-3B Hindi flips slightly more than English. The largest DiD is \R{did.qwen.latn.short.qeight} points \ci{\R{didlo.qwen.latn.short.qeight}}{\R{didhi.qwen.latn.short.qeight}}, for \hl{} with one passage.
 
 \input{tables/table2}
 
-\textit{The 8-bit cache.} \qe{} changes accuracy by \R{qeight.dacc.min} to \R{qeight.dacc.max} points and flips \R{qeight.flip.min} to \R{qeight.flip.max}\% of answers. Because the f16 rerun flips nothing, these small changes are still above the null, so H3 fails as written. On Phi-4-mini and Qwen2.5-3B, Hindi flips slightly more than English (Fig.~\ref{fig:did}); the largest DiD is \R{did.qwen.latn.short.qeight} points \ci{\R{didlo.qwen.latn.short.qeight}}{\R{didhi.qwen.latn.short.qeight}}, for \hl{} with one passage.
+\subsection{The 4-bit cache flips more Hindi answers}
 
-\textit{The 4-bit cache.} H1 holds for Llama-3.2-3B and Phi-4-mini. In the long condition, \qf{} flips \R{flip.llama.deva.long.qfour}\% of \hd{} answers on Llama-3.2-3B against \R{flip.llama.eng.long.qfour}\% of English answers, a DiD of \R{did.llama.deva.long.qfour} points \ci{\R{didlo.llama.deva.long.qfour}}{\R{didhi.llama.deva.long.qfour}}. On Phi-4-mini the DiD is \R{did.phi.deva.long.qfour} points \ci{\R{didlo.phi.deva.long.qfour}}{\R{didhi.phi.deva.long.qfour}}. Romanized Hindi gives \R{did.llama.latn.long.qfour} and \R{did.phi.latn.long.qfour} points. All six primary tests stay significant after the Holm correction (adjusted $p \le \R{holm.max}$). But the flips go both ways. Accuracy under \qf{} falls by \R{lpqfour.dacc.max} to \R{lpqfour.dacc.min} points, and the accuracy DiD lies between \R{lp.didacc.min} and \R{lp.didacc.max} points, with every interval covering zero. Hindi answers change more often, but we see no sign that Hindi loses more accuracy than English.
+H1 holds for Llama-3.2-3B and Phi-4-mini. In the long condition, \qf{} flips \R{flip.llama.deva.long.qfour}\% of \hd{} answers on Llama-3.2-3B against \R{flip.llama.eng.long.qfour}\% of English answers, a DiD of \R{did.llama.deva.long.qfour} points \ci{\R{didlo.llama.deva.long.qfour}}{\R{didhi.llama.deva.long.qfour}}. On Phi-4-mini the DiD is \R{did.phi.deva.long.qfour} points \ci{\R{didlo.phi.deva.long.qfour}}{\R{didhi.phi.deva.long.qfour}}. Romanized Hindi gives \R{did.llama.latn.long.qfour} and \R{did.phi.latn.long.qfour} points. All six primary tests stay significant after the Holm correction (adjusted $p \le \R{holm.max}$). But the flips go both ways. Accuracy under \qf{} falls by \R{lpqfour.dacc.max} to \R{lpqfour.dacc.min} points. The accuracy DiD lies between \R{lp.didacc.min} and \R{lp.didacc.max} points, with every interval covering zero. Hindi answers change more often, but we see no sign that Hindi loses more accuracy than English.
 
-On Qwen2.5-3B, \qf{} lowers English long-context accuracy from \R{acc.qwen.eng.long.f16}\% to \R{acc.qwen.eng.long.qfour}\%. Romanized Hindi falls to \R{acc.qwen.latn.long.qfour}\%, about chance. The negative DiD for this model (Fig.~\ref{fig:did}) is a floor effect: Hindi had less accuracy to lose.
+On Qwen2.5-3B, \qf{} lowers English long-context accuracy from \R{acc.qwen.eng.long.f16}\% to \R{acc.qwen.eng.long.qfour}\%. Romanized Hindi falls to \R{acc.qwen.latn.long.qfour}\%, about chance. The negative DiD for this model in Figure~\ref{fig:did} is a floor effect: Hindi had less accuracy to lose.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../figures/fig3_did.pdf}
-\caption{Flip-rate DiD (Hindi minus English) in the long condition, with 95\% intervals. The f16 rerun gives exactly 0.}
+\caption{Flip-rate DiD, Hindi minus English, in the long condition with 95\% intervals.}
 \label{fig:did}
 \end{figure}
 
-\textit{Why Hindi flips more (exploratory).} We added this analysis after seeing the results. We measure the model's confidence in each f16 answer as the gap in log-probability between its top two letters. We split all answers of a model into four bands of equal confidence, pooled over scripts. Under \qf{}, almost all flips on Llama-3.2-3B and Phi-4-mini come from unsure answers: \R{lp.lowband.flipmin} to \R{lp.lowband.flipmax}\% of the least confident answers flip, against at most \R{lp.topband.flipmax}\% of the most confident. Hindi has many more unsure answers: \R{lp.lowshare.hin.min} to \R{lp.lowshare.hin.max}\% of Hindi answers fall in the two lower bands, against \R{lp.lowshare.eng.min} to \R{lp.lowshare.eng.max}\% of English answers. When we compare Hindi and English within bands and reweight to a common mix, the flip DiD falls to \R{lp.adj.min} to \R{lp.adj.max} points, and every interval covers zero. At equal confidence, we cannot tell Hindi and English flip rates apart. On Qwen2.5-3B, \R{qwen.band.flipmin} to \R{qwen.band.flipmax}\% of long-context answers flip in every band, which fits a broken cache rather than fragile answers.
+\subsection{Unsure answers explain the extra flips}
+
+This analysis is exploratory: we added it after seeing the results. We measure the model's confidence in each f16 answer as the gap in log-probability between its top two letters. We split all answers of a model into four bands of equal confidence, pooled over scripts. Under \qf{}, almost all flips on Llama-3.2-3B and Phi-4-mini come from unsure answers. \R{lp.lowband.flipmin} to \R{lp.lowband.flipmax}\% of the least confident answers flip, against at most \R{lp.topband.flipmax}\% of the most confident. Hindi has many more unsure answers: \R{lp.lowshare.hin.min} to \R{lp.lowshare.hin.max}\% of Hindi answers fall in the two lower bands, against \R{lp.lowshare.eng.min} to \R{lp.lowshare.eng.max}\% of English answers. We then compare Hindi and English within bands and reweight to a common mix. The flip DiD falls to \R{lp.adj.min} to \R{lp.adj.max} points; every interval covers zero. At equal confidence, we cannot tell Hindi and English flip rates apart. On Qwen2.5-3B, \R{qwen.band.flipmin} to \R{qwen.band.flipmax}\% of long-context answers flip in every band. This points to a broken cache rather than to unsure answers.
 
 \section{Discussion and Practical Guidance}
+\label{sec:discussion}
 
-\textit{Turn on the 8-bit cache.} It gives \R{ratio.qeight} times the context and moves accuracy by less than one point in every script. On a GPU it costs some speed at long context (up to \R{gpu.tg.slow.qwen.qeight}\%); on a CPU, prefill at long context was much slower.
+Hindi users should turn on the 8-bit cache. It gives \R{ratio.qeight} times the context and moves accuracy by less than one point in every script. On a GPU it costs some speed at long context (up to \R{gpu.tg.slow.qwen.qeight}\%); on a CPU, prefill at long context was much slower.
 
-\textit{Treat the 4-bit cache as model-specific.} On Llama-3.2-3B and Phi-4-mini, \qf{} gives \R{ratio.qfour} times the context. Accuracy drops by up to \R{lpqfour.dacc.min} points, and Hindi answers become less stable. On Qwen2.5-3B, \qf{} fails in every language.
+Whether to use the 4-bit cache depends on the model. On Llama-3.2-3B and Phi-4-mini, \qf{} gives \R{ratio.qfour} times the context. Accuracy drops by up to \R{lpqfour.dacc.min} points; Hindi answers become less stable. On Qwen2.5-3B it fails.
 
-\textit{The tokenizer matters as much as the cache.} Phi-4-mini's \hd{} premium of \R{prem.phi.deva} against Qwen2.5-3B's \R{prem.qwen.deva} is a larger difference than \qe{} makes. A Hindi user who can pick a model should look at its premium first.
+The choice of tokenizer can change the context more than the cache type does. Phi-4-mini's \hd{} premium of \R{prem.phi.deva} against Qwen2.5-3B's \R{prem.qwen.deva} is a larger difference than \qe{} makes. A Hindi user who can pick a model should look at its premium first.
 
-\textit{Devanagari or romanized input.} Romanized Hindi saves tokens on Llama and Qwen2.5 but not on Phi-4-mini. On every model it gave lower f16 accuracy than Devanagari and a larger KL per token under \qf. Romanizing is not a free way to save context.
+Romanized input is not a free way to save context. It saves tokens on Llama and Qwen2.5 but not on Phi-4-mini. On every model it gave lower f16 accuracy than Devanagari and a larger KL per token under \qf.
 
 \section{Limitations}
+\label{sec:limitations}
 
-We test three small models and one 8B model for memory cost, on one GPU and one llama.cpp build. The rotation of keys and values in this build may make its quantized caches behave differently from older builds. Belebele is translated, formal text, and its romanized Hindi is an annotator's transliteration, not natural Hinglish. We score multiple-choice answers from one next-token distribution, not free generation; Marchisio et al.\ found that automatic metrics understate quantization damage \cite{marchisio2024quantization}. Instructions were in English. The confidence analysis was added after the results and is not corrected for multiple tests. We did not run the planned fixed-memory trade-off experiment.
+We test three small models and one 8B model for memory cost, on one GPU and one llama.cpp build. The rotation of keys and values in this build may make its quantized caches behave differently from older builds. Belebele is translated formal text. Its romanized Hindi is an annotator's transliteration, not natural Hinglish. We score multiple-choice answers from one next-token distribution, not free generation; Marchisio et al.~\cite{marchisio2024quantization} found that automatic metrics understate quantization damage. Instructions were in English. The confidence analysis was added after the results and is not corrected for multiple tests. We did not run the planned fixed-memory trade-off experiment.
 
 \section{Conclusion}
+\label{sec:conclusion}
 
-A quantized KV cache buys back most of the context that tokenizers take from Hindi users. With \qe{} the cost is close to zero in every script. With \qf{} Hindi answers flip more than English ones, because more of them are unsure, but we see no extra loss of Hindi accuracy; on one model \qf{} fails outright. Hindi users on 8\,GB machines can turn on \qe{} today and should test \qf{} on their own model first.
+A quantized KV cache buys back most of the context that tokenizers take from Hindi users. With \qe{} the cost is close to zero; with \qf{} the cost depends on the model. Hindi users on 8\,GB machines can turn on \qe{} today and should test \qf{} on their own model first.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
